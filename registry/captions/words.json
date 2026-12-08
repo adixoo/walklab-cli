@@ -1,0 +1,11 @@
+{
+  "label": "Word by word",
+  "description": "Each word pops in on its own, karaoke style, no box.",
+  "fontSize": 56,
+  "fontWeight": 800,
+  "color": "#ffffff",
+  "background": null,
+  "stroke": 6,
+  "strokeColor": "#000000",
+  "animation": "words"
+}

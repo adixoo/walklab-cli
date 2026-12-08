@@ -1,0 +1,11 @@
+{
+  "label": "Glass",
+  "description": "Frosted light panel with dark text.",
+  "fontSize": 44,
+  "fontWeight": 600,
+  "color": "#0f172a",
+  "background": "rgba(255, 255, 255, 0.72)",
+  "blur": 18,
+  "radius": 22,
+  "animation": "rise"
+}

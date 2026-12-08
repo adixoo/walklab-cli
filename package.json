@@ -1,0 +1,36 @@
+{
+  "name": "walklab",
+  "version": "0.1.0",
+  "description": "Turn your web app into a narrated walkthrough video. A local dashboard for people, an MCP server for AI agents.",
+  "keywords": ["walkthrough", "demo video", "screen recording", "remotion", "mcp", "product tour", "ai agent"],
+  "license": "MIT",
+  "type": "module",
+  "bin": { "walklab": "dist/cli.js" },
+  "files": ["dist", "!dist/**/*.test.*", "web", "remotion", "registry", "remotion.config.ts", "README.md", "LICENSE"],
+  "engines": { "node": "^22.13.0 || >=24" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p web/tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p web/tsconfig.json --noEmit && tsc -p remotion/tsconfig.json",
+    "test": "npm run build && node --test \"dist/**/*.test.js\"",
+    "dev": "npm run build && node dist/cli.js",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.1",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/media": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "playwright-core": "1.65.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "@types/react": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

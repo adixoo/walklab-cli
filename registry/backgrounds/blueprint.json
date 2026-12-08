@@ -1,0 +1,8 @@
+{
+  "label": "Blueprint",
+  "description": "Flat app colour with a technical line grid.",
+  "solid": true,
+  "glows": 0,
+  "pattern": "grid",
+  "patternOpacity": 0.6
+}

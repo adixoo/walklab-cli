@@ -1,0 +1,7 @@
+{
+  "label": "Mesh",
+  "description": "Three bright drifting glows over the app colour, no pattern.",
+  "glows": 3,
+  "glowOpacity": 0.5,
+  "pattern": "none"
+}

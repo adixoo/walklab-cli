@@ -1,0 +1,11 @@
+{
+  "label": "Brand pill",
+  "description": "A pill in the app colour that rises into place.",
+  "fontSize": 44,
+  "fontWeight": 600,
+  "color": "brandText",
+  "background": "brand",
+  "radius": 999,
+  "paddingX": 44,
+  "animation": "rise"
+}

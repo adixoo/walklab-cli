@@ -1,0 +1,8 @@
+{
+  "label": "Paper",
+  "description": "Warm off-white with a dot grid and dark text. Good for light apps.",
+  "color": "#f4f1ea",
+  "glows": 0,
+  "pattern": "dots",
+  "patternOpacity": 0.7
+}

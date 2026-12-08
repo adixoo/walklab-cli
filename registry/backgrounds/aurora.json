@@ -1,0 +1,6 @@
+{
+  "label": "Aurora",
+  "description": "App-colour gradient with two slow-drifting glows and a faint dot grid. The default.",
+  "glows": 2,
+  "pattern": "dots"
+}

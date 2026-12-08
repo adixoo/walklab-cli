@@ -1,0 +1,10 @@
+{
+  "label": "Classic box",
+  "description": "Dark rounded box, white text, gentle fade. The default.",
+  "fontSize": 46,
+  "fontWeight": 500,
+  "color": "#ffffff",
+  "background": "rgba(10, 14, 20, 0.84)",
+  "radius": 18,
+  "animation": "fade"
+}

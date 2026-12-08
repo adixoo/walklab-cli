@@ -1,0 +1,14 @@
+{
+  "label": "Bold pop",
+  "description": "Heavy uppercase with a black outline that pops in. Shorts and Reels style.",
+  "fontSize": 58,
+  "fontWeight": 800,
+  "uppercase": true,
+  "letterSpacing": 0.01,
+  "color": "#ffffff",
+  "background": null,
+  "stroke": 7,
+  "strokeColor": "#000000",
+  "shadow": "0 6px 0 rgba(0,0,0,0.35)",
+  "animation": "pop"
+}
