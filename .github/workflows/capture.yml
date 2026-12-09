@@ -1,0 +1,28 @@
+# Builds the native recorder (capture/, Windows only) and keeps the exe as a downloadable artifact of the run.
+name: Native recorder
+
+on:
+  push:
+    branches: [master]
+    paths: ["capture/**", ".github/workflows/capture.yml"]
+  pull_request:
+    paths: ["capture/**", ".github/workflows/capture.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust stable
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: Build walklab-capture.exe
+        run: npm run build:capture
+      - uses: actions/upload-artifact@v4
+        with:
+          name: walklab-capture-${{ github.sha }}
+          path: capture/bin/walklab-capture.exe
+          if-no-files-found: error
