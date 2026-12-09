@@ -9,28 +9,50 @@ terminal commands.
                auto zoom · captions · voice · music · pointer and clicks
 ```
 
-## Quick start
+## Install
 
-In your app's folder:
+You need [Node.js](https://nodejs.org) 22.13+ or 24+ (check with `node --version`). Windows, macOS and Linux all work;
+on Windows walklab records with its own native recorder, which comes in the package.
+
+**Install it globally** (recommended: later starts are instant):
 
 ```sh
-npx walklab
+npm i -g walklab        # or: pnpm add -g walklab · yarn global add walklab · bun add -g walklab
+walklab --version
 ```
 
-That opens the dashboard and adds the folder as a project. Then give your agent the **walklab skill** once: it
-explains the commands, the workflow and the script format. The skill lives in its own folder, `walklab-skill`, whose
-README shows how to add it to Claude Code (as a plugin), Codex, Cursor and other agents.
+Update later with `npm i -g walklab@latest`.
+
+**Or run it without installing**, by putting `npx` in front of every command:
+
+```sh
+npx -y walklab --version
+```
+
+The first `npx` run downloads walklab and Remotion's renderer (a few hundred MB), so it takes a while; later runs use
+the cache.
+
+> **Windows PowerShell says "running scripts is disabled on this system"?** Use `npm.cmd` and `npx.cmd` instead of
+> `npm` and `npx` (for example `npm.cmd i -g walklab`). They do the same thing without changing any Windows setting.
+
+## Quick start
+
+1. In your app's folder, open the dashboard: `walklab` (or `npx -y walklab`). It adds the folder as a project.
+2. Give your agent the **walklab skill** once. It explains the commands, the workflow and the script format. In
+   Claude Code:
+
+   ```sh
+   claude plugin marketplace add adixoo/walklab-skill
+   claude plugin install walklab@walklab
+   ```
+
+   For Codex, Cursor and other agents, see the [skill's README](https://github.com/adixoo/walklab-skill#readme).
+3. Ask your agent: *"Make a walkthrough video of this app with walklab."*
 
 With the skill, the agent reads your app first, tells you what it thinks the app does and proposes one video: who it is
 for, the one job it follows and the screens it shows. It writes the script only after you agree, and voices, records or
-renders only after you approve the script. Agents without the skill get a short version of this in `walklab help`.
-
-Then ask your agent: *"Make a walkthrough video of this app with walklab."*
-
-Installing globally (`npm i -g walklab`, or pnpm, yarn or bun) makes later starts instant, because the
-first `npx` run downloads Remotion and its renderer (a few hundred MB).
-
-Needs Node.js 22.13+ or 24+ (for the built-in SQLite).
+renders only after you approve the script. If walklab is not installed yet, the skill asks you before installing it.
+Agents without the skill get a short version of this in `walklab help`.
 
 ## How it works
 
