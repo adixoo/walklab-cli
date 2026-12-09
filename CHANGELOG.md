@@ -1,5 +1,15 @@
 # walklab
 
+## 1.2.0
+
+### Minor Changes
+
+- A changed script or settings is saved as a version right away, before it is rendered; the render that follows adds its video to that version instead of making another one. In the voice picker you can star voices: starred ones are kept in this browser and listed first, under Favorites. The Sarvam language list shows language names ("Hindi") instead of codes ("hi-IN").
+
+### Patch Changes
+
+- 6530c1b: `walklab help` now ends with the short version of the agent workflow: read the app, tell the user what it does and propose one video (who it is for, the one job it follows, the screens), and wait for their OK before writing the script, and again before voice, record or make. It also says how to word the lines: what the viewer gets, not what the screen is. `walklab script` reminds the agent to show the script to the user before voice or record. This matches the walklab skill's new storytelling guide.
+
 ## 1.1.0
 
 ### Minor Changes

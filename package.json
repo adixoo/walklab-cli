@@ -1,6 +1,6 @@
 {
   "name": "walklab",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Turn your web app into a narrated walkthrough video. A local dashboard for people, CLI commands for AI agents.",
   "keywords": [
     "walkthrough",
