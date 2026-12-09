@@ -1,58 +1,99 @@
+<div align="center">
+
 # walklab
 
-Turn your web app into a narrated walkthrough video. You pick the look in a local dashboard; your AI agent writes the
-script and runs the steps with walklab's commands. Works with Claude Code, Codex, Cursor or any agent that can run
-terminal commands.
+**Turn your web app into a narrated walkthrough video.**<br>
+Your AI agent writes the script and runs the steps. You pick the look in a local dashboard.
+
+[![npm version](https://img.shields.io/npm/v/walklab?color=2f6fed&label=npm)](https://www.npmjs.com/package/walklab)
+[![node](https://img.shields.io/node/v/walklab?color=339933)](https://nodejs.org)
+[![license](https://img.shields.io/npm/l/walklab?color=6e40c9)](LICENSE)
+[![platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-555)](#install)
+
+[Install](#install) · [Quick start](#quick-start) · [Features](#features) · [Commands](#commands) · [Why walklab](#why-walklab)
+
+</div>
 
 ```
  intro card  →  your app, recorded in a browser frame  →  outro card
                auto zoom · captions · voice · music · pointer and clicks
 ```
 
+Works with Claude Code, Codex, Cursor or any agent that can run terminal commands.
+
 ## Install
 
-You need [Node.js](https://nodejs.org) 22.13+ or 24+ (check with `node --version`). Windows, macOS and Linux all work;
-on Windows walklab records with its own native recorder, which comes in the package.
+You need [Node.js](https://nodejs.org) 22.13+ or 24+ (check with `node --version`).
 
-**Install it globally** (recommended: later starts are instant):
+### For people
 
-```sh
-npm i -g walklab        # or: pnpm add -g walklab · yarn global add walklab · bun add -g walklab
-walklab --version
-```
+| | Command | When |
+|---|---|---|
+| **Global install** (recommended) | `npm i -g walklab` | Later starts are instant. Then run `walklab --version` |
+| **No install** | `npx -y walklab` | Try it once. The first run downloads a few hundred MB; later runs use the cache |
+| **Update** | `npm i -g walklab@latest` | Get the newest version |
 
-Update later with `npm i -g walklab@latest`.
+pnpm, yarn and bun work too: `pnpm add -g walklab` · `yarn global add walklab` · `bun add -g walklab`.
 
-**Or run it without installing**, by putting `npx` in front of every command:
-
-```sh
-npx -y walklab --version
-```
-
-The first `npx` run downloads walklab and Remotion's renderer (a few hundred MB), so it takes a while; later runs use
-the cache.
-
-> **Windows PowerShell says "running scripts is disabled on this system"?** Use `npm.cmd` and `npx.cmd` instead of
+> 💡 **Windows PowerShell says "running scripts is disabled on this system"?** Use `npm.cmd` and `npx.cmd` instead of
 > `npm` and `npx` (for example `npm.cmd i -g walklab`). They do the same thing without changing any Windows setting.
+
+### For AI agents
+
+Give your agent the **walklab skill** once. It teaches the commands, the workflow and the script format, and if walklab
+is not installed it asks you first, then installs only the `walklab` package from npm (globally, or with `npx`).
+
+**Claude Code**
+
+```sh
+claude plugin marketplace add adixoo/walklab-skill
+claude plugin install walklab@walklab
+```
+
+**Codex, Cursor, Windsurf, Copilot, Gemini CLI and others:** follow the
+[skill's README](https://github.com/adixoo/walklab-skill#readme). It shows where each agent keeps skills or
+instructions.
+
+**No skill?** Paste this into any agent that can run terminal commands:
+
+```text
+Install the walklab CLI from npm (npm i -g walklab, or use npx -y walklab), run "walklab help",
+then make a walkthrough video of this app with walklab.
+```
+
+`walklab help` gives agents a short version of the skill's workflow.
 
 ## Quick start
 
-1. In your app's folder, open the dashboard: `walklab` (or `npx -y walklab`). It adds the folder as a project.
-2. Give your agent the **walklab skill** once. It explains the commands, the workflow and the script format. In
-   Claude Code:
+1. **Open the dashboard** in your app's folder: `walklab` (or `npx -y walklab`). It adds the folder as a project.
+2. **Pick the look** there if you like: shape, frame, captions, font, background, voice and music.
+3. **Ask your agent:** *"Make a walkthrough video of this app with walklab."*
 
-   ```sh
-   claude plugin marketplace add adixoo/walklab-skill
-   claude plugin install walklab@walklab
-   ```
+The agent reads your app first, tells you what it thinks the app does and proposes one video: who it is for, the one
+job it follows and the screens it shows. It writes the script only after you agree, and voices, records or renders only
+after you approve the script.
 
-   For Codex, Cursor and other agents, see the [skill's README](https://github.com/adixoo/walklab-skill#readme).
-3. Ask your agent: *"Make a walkthrough video of this app with walklab."*
+## Features
 
-With the skill, the agent reads your app first, tells you what it thinks the app does and proposes one video: who it is
-for, the one job it follows and the screens it shows. It writes the script only after you agree, and voices, records or
-renders only after you approve the script. If walklab is not installed yet, the skill asks you before installing it.
-Agents without the skill get a short version of this in `walklab help`.
+| | |
+|---|---|
+| 🎬 **Written by your agent** | It reads your app, finds the one job worth showing and writes natural narration |
+| 🖥️ **Real recording** | Your production build, clicked through in a real browser, with loading time cut out |
+| 🔍 **Auto zoom and spotlight** | The camera follows each click and dims the screen around what matters |
+| 💬 **Captions, voice and music** | Many caption styles, free offline voices (Piper) or ElevenLabs and Sarvam (Indian languages) |
+| 📐 **Any shape** | 16:9, 9:16 or 1:1, in a browser, app, laptop or desktop frame |
+| ⚡ **Fixes without starting over** | A change reruns only what it touches: a caption fix never records again |
+| 🕘 **Versions** | Every render is kept as v1, v2, ... with the script and settings that made it |
+| 🔒 **Local and open source** | Runs on your computer, MIT licensed. Your code stays with you |
+
+## Why walklab
+
+I got the idea from [Replix](https://replix.pro), which turns an app into a product video. I liked it a lot. The one
+thing I wasn't comfortable with was sharing my code to get there. So I built walklab and made it open source: it runs on
+your own computer, and your code, recordings and videos stay there.
+
+The only things that leave your machine are the ones you choose: the spoken lines, if you pick a paid voice (ElevenLabs
+or Sarvam), and whatever your AI agent already sends its own provider when it reads your code.
 
 ## How it works
 
@@ -65,7 +106,10 @@ Agents without the skill get a short version of this in `walklab help`.
 One background server runs the dashboard for all your projects, and every agent command talks to it, so a choice
 you make in the dashboard is what the agent sees, and the other way round.
 
-### Projects and settings
+More detail:
+
+<details>
+<summary><b>Projects and settings</b></summary>
 
 Each app folder is a project. The sidebar lists them all; add one with **+** (a folder on this computer, or clone a
 repo: it uses GitHub CLI when it is signed in, so private repos work, and git otherwise), or by running `npx walklab`
@@ -79,7 +123,10 @@ with **Use global** to hand it back. Anything nobody chose uses the built-in def
 Projects and settings are stored in a SQLite database, `studio.db`, in your user folder (see API keys below). They
 are per computer and are not written into your project.
 
-### Preview and quality before the render
+</details>
+
+<details>
+<summary><b>Preview and quality before the render</b></summary>
 
 Rendering is the slow part, so before it the project page shows how long the video will be and how long a render takes
 on this computer at each quality:
@@ -96,7 +143,10 @@ The project page's **Preview** plays the video at once with Remotion's player: n
 change to the script or settings, so a caption fix shows up without a new render. Agents open it with `walklab`
 and ask which quality to render at.
 
-### Versions and out-of-date steps
+</details>
+
+<details>
+<summary><b>Versions and out-of-date steps</b></summary>
 
 Every finished render becomes the project's next version: v1, v2, and so on. Each keeps its own copy of the video,
 the script and settings that made it, and a note of what changed since the one before. The project page shows which
@@ -117,12 +167,18 @@ A step started on its own that is already up to date is skipped (agents can pass
 always run). Agents see the same in `walklab state`, and `walklab script` / `walklab set` reply with what is now out of
 date, so a fix never means starting over.
 
-### Files in your project
+</details>
+
+<details>
+<summary><b>Files in your project</b></summary>
 
 - `.walklab/`: script, recordings and the rendered video. Added to `.gitignore` for you.
 - `.walklab/versions/`: the video of each version (`v1.mp4`, `v2.mp4`, ...).
 
-### API keys
+</details>
+
+<details>
+<summary><b>API keys</b></summary>
 
 Paid voices (ElevenLabs, Sarvam) need a key. In the dashboard's Settings, pick the provider, give the key a name
 and paste it. You can save several keys per provider: mark one as in use there, or pick a different one in a
@@ -132,7 +188,10 @@ project's Voice setting. Keys are saved in your user folder
 variables `ELEVENLABS_API_KEY` and `SARVAM_API_KEY` are used when no key is saved for that provider. No key is needed for
 "No voice" or Piper (free, offline).
 
-### Recording browser
+</details>
+
+<details>
+<summary><b>Recording browser</b></summary>
 
 walklab records with Chrome Headless Shell when it is downloaded (one click in the dashboard, about 100 MB,
 also downloaded on the first render). Otherwise it uses an installed Chrome, Edge, Brave or Chromium. Safari and
@@ -142,6 +201,8 @@ On Windows, when Chrome, Edge or Brave is installed, walklab records the
 app in its own window instead, at a steady 60 fps: a browser window opens on your screen while it records. Leave it open
 and don't resize or minimize it. The page is drawn as large as the screen allows, up to 2×; if the screen is smaller than
 the video's page, walklab falls back to the headless recording above.
+
+</details>
 
 ## Commands
 
