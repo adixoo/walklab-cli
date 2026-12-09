@@ -1,0 +1,10 @@
+{
+  "label": "Neon",
+  "description": "Bright white text with a cyan glow that pops in. Good on dark screens.",
+  "fontSize": 50,
+  "fontWeight": 800,
+  "color": "#ffffff",
+  "background": null,
+  "shadow": "0 0 8px #22d3ee, 0 0 22px #22d3ee, 0 0 44px rgba(34,211,238,0.7), 0 2px 4px rgba(0,0,0,0.8)",
+  "animation": "pop"
+}

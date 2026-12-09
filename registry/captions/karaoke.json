@@ -1,0 +1,11 @@
+{
+  "label": "Brand karaoke",
+  "description": "A pill in the app colour where each word pops in as it is said.",
+  "fontSize": 46,
+  "fontWeight": 800,
+  "color": "brandText",
+  "background": "brand",
+  "radius": 999,
+  "paddingX": 40,
+  "animation": "words"
+}

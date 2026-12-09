@@ -1,0 +1,8 @@
+{
+  "label": "Graphite",
+  "description": "Neutral charcoal with a faint line grid. Lets the app's own colours lead.",
+  "color": "#2b2e35",
+  "glows": 0,
+  "pattern": "grid",
+  "patternOpacity": 0.35
+}

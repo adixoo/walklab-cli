@@ -1,0 +1,13 @@
+{
+  "label": "Brand sticker",
+  "description": "Heavy capitals in the app colour with a thick white outline that pops in.",
+  "fontSize": 54,
+  "fontWeight": 800,
+  "uppercase": true,
+  "color": "brand",
+  "background": null,
+  "stroke": 9,
+  "strokeColor": "#ffffff",
+  "shadow": "0 5px 0 rgba(0,0,0,0.25)",
+  "animation": "pop"
+}

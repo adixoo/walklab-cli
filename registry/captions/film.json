@@ -1,0 +1,13 @@
+{
+  "label": "Film subtitle",
+  "description": "Yellow text with a thin black outline, like cinema and TV subtitles.",
+  "fontSize": 46,
+  "fontWeight": 600,
+  "color": "#ffd60a",
+  "background": null,
+  "stroke": 3,
+  "strokeColor": "#000000",
+  "shadow": "0 3px 6px rgba(0,0,0,0.6)",
+  "animation": "fade",
+  "letterSpacing": 0.01
+}

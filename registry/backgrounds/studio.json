@@ -1,0 +1,8 @@
+{
+  "label": "Studio",
+  "description": "Soft light grey with one faint app-colour glow, like a product photo.",
+  "color": "#e6e8ec",
+  "glows": 1,
+  "glowOpacity": 0.25,
+  "pattern": "none"
+}

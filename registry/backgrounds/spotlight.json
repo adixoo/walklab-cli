@@ -1,0 +1,8 @@
+{
+  "label": "Spotlight",
+  "description": "Near-black stage lit by one soft app-colour light from the top corner. Dramatic.",
+  "color": "#06070a",
+  "glows": 1,
+  "glowOpacity": 0.6,
+  "pattern": "none"
+}

@@ -1,0 +1,12 @@
+{
+  "label": "Lime pill",
+  "description": "Heavy black text on a bright lime pill that pops in. Playful, readable on any screen.",
+  "fontSize": 46,
+  "fontWeight": 800,
+  "color": "#0a0a0a",
+  "background": "#bef264",
+  "radius": 999,
+  "paddingX": 40,
+  "paddingY": 14,
+  "animation": "pop"
+}

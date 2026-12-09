@@ -1,0 +1,14 @@
+{
+  "label": "Retro",
+  "description": "Bold capitals with an outline and a pink drop shadow, like an 80s poster.",
+  "fontSize": 52,
+  "fontWeight": 800,
+  "uppercase": true,
+  "letterSpacing": 0.03,
+  "color": "#ffffff",
+  "background": null,
+  "stroke": 3,
+  "strokeColor": "#111111",
+  "shadow": "6px 6px 0 #ff3d71",
+  "animation": "pop"
+}

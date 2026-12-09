@@ -1,0 +1,11 @@
+{
+  "label": "Smoke",
+  "description": "Dark frosted panel with white text. Like Glass, for light screens.",
+  "fontSize": 44,
+  "fontWeight": 500,
+  "color": "#ffffff",
+  "background": "rgba(15, 23, 42, 0.55)",
+  "blur": 20,
+  "radius": 24,
+  "animation": "rise"
+}

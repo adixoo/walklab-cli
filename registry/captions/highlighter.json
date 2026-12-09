@@ -1,0 +1,12 @@
+{
+  "label": "Highlighter",
+  "description": "Black text on a yellow marker block that pops in. Readable on any screen.",
+  "fontSize": 46,
+  "fontWeight": 800,
+  "color": "#111111",
+  "background": "#ffd60a",
+  "radius": 8,
+  "paddingX": 26,
+  "paddingY": 10,
+  "animation": "pop"
+}

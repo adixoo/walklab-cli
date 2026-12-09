@@ -1,0 +1,13 @@
+{
+  "label": "Mega",
+  "description": "Huge outlined capitals, one word at a time. Made for Shorts and Reels.",
+  "fontSize": 72,
+  "fontWeight": 800,
+  "uppercase": true,
+  "color": "#ffffff",
+  "background": null,
+  "stroke": 9,
+  "strokeColor": "#000000",
+  "shadow": "0 6px 0 rgba(0,0,0,0.4)",
+  "animation": "words"
+}

@@ -1,0 +1,14 @@
+{
+  "label": "Red label",
+  "description": "White capitals on a square red label that rises in. Grabs attention.",
+  "fontSize": 38,
+  "fontWeight": 800,
+  "uppercase": true,
+  "letterSpacing": 0.04,
+  "color": "#ffffff",
+  "background": "#dc2626",
+  "radius": 0,
+  "paddingX": 28,
+  "paddingY": 12,
+  "animation": "rise"
+}

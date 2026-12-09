@@ -1,0 +1,9 @@
+{
+  "label": "Dusk",
+  "description": "Deep violet evening with two app-colour glows and a faint dot grid.",
+  "color": "#2a1d45",
+  "glows": 2,
+  "glowOpacity": 0.3,
+  "pattern": "dots",
+  "patternOpacity": 0.3
+}

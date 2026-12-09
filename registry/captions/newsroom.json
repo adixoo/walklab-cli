@@ -1,0 +1,14 @@
+{
+  "label": "Newsroom",
+  "description": "Square black bar with spaced-out capitals, like a news lower third.",
+  "fontSize": 36,
+  "fontWeight": 600,
+  "uppercase": true,
+  "letterSpacing": 0.06,
+  "color": "#ffffff",
+  "background": "#000000",
+  "radius": 0,
+  "paddingX": 30,
+  "paddingY": 14,
+  "animation": "rise"
+}
