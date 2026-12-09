@@ -18,7 +18,7 @@ export function Overview({ row, state }: { row: ProjectRow; state: ProjectState 
         <Rise className="rounded-2xl p-[30px] [background:var(--gradient-violet)]">
           <h2 className="mb-[15px] text-[26px] tracking-[-0.04em]">Ask your AI agent to start on {row.name}</h2>
           <p className="mb-3 max-w-[60ch]">The agent reads your code, picks what to show and writes the script. Open Claude Code, Codex, Cursor or any agent that can run terminal commands in this project's folder, and paste:</p>
-          <CopyRow text={agentPrompt(row)} className="mb-[15px]" />
+          <CopyRow text={agentPrompt(row)} prose className="mb-[15px]" />
           <p className="text-[13px]">The agent runs walklab's commands in a terminal. Add the walklab skill to it once, and it knows the whole workflow.</p>
         </Rise>
       )}

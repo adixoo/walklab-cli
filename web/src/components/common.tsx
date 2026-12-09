@@ -19,10 +19,11 @@ export function PageHeader({ title, sub, actions }: { title: string; sub?: React
 }
 
 /** A command or prompt with a copy button. */
-export function CopyRow({ text, className }: { text: string; className?: string }) {
+/** A text with a Copy button. prose: a sentence to paste (wraps, in the body font); otherwise a one-line command in code. */
+export function CopyRow({ text, prose = false, className }: { text: string; prose?: boolean; className?: string }) {
   return (
-    <div className={cn("flex items-center gap-2 rounded-full bg-scrim py-1.5 pr-1.5 pl-3.5", className)}>
-      <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap">{text}</code>
+    <div className={cn("flex gap-2 bg-scrim py-1.5 pr-1.5 pl-3.5", prose ? "items-start rounded-2xl py-3 pr-3 pl-4" : "items-center rounded-full", className)}>
+      {prose ? <p className="min-w-0 flex-1 text-[15px] leading-relaxed [overflow-wrap:anywhere]">{text}</p> : <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap">{text}</code>}
       <Button variant="default" size="sm" onClick={() => void copy(text)}>
         Copy
       </Button>
