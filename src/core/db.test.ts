@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DEFAULT_SETTINGS } from "../engine/plan.js";
-import { effectiveSettings } from "./config.js";
+import { checkSettings, effectiveSettings } from "./config.js";
 import { Store } from "./db.js";
 
 test("a folder becomes one project, however often it is added", () => {
@@ -46,4 +46,9 @@ test("removing a project drops its overrides but not other projects' or global s
   assert.deepEqual(store.settings(a.id), {});
   assert.deepEqual(store.settings(b.id), { frame: "app" });
   assert.deepEqual(store.settings("global"), { zoom: "strong" });
+});
+
+test("checkSettings rejects names that are not settings, so typos are not stored", () => {
+  assert.throws(() => checkSettings({ aspect: "9:16", bogus: 1 }), /bogus/);
+  assert.doesNotThrow(() => checkSettings({ aspect: "9:16", music: null }));
 });

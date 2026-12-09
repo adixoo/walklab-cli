@@ -6,7 +6,7 @@
 // --click <selector> (repeatable) clicks through to screens that have no URL before printing the outline.
 // Write the path without its leading slash ("reports", not "/reports"): Git Bash on Windows turns "/reports" into a folder path.
 import { existsSync, statSync } from "node:fs";
-import { pathToFileURL } from "node:url";
+import { runMain } from "./main.js";
 import { startApp } from "./app.js";
 import { openPage } from "./browser.js";
 import { screenFor } from "./plan.js";
@@ -82,12 +82,9 @@ export async function snapshot(target: string, aspect = "16:9", route = "", clic
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+runMain(import.meta.url, () => {
   const argv = process.argv.slice(2);
   const clicks = argv.flatMap((a, i) => (argv[i - 1] === "--click" ? [a] : []));
   const positional = argv.filter((a, i) => a !== "--click" && argv[i - 1] !== "--click");
-  snapshot(positional[0], positional[1], positional[2], clicks).catch((err: Error) => {
-    console.error(`✗ ${err.message}`);
-    process.exitCode = 1;
-  });
-}
+  return snapshot(positional[0], positional[1], positional[2], clicks);
+});

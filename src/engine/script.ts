@@ -2,7 +2,7 @@
 // Usage: node script.js <videoDir>
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { runMain } from "./main.js";
 import { cardMs, clock, estimateMs, INTRO_MIN_MS, OUTRO_MIN_MS, speakMs, stepMs, validateVideo, wantsHighlight, type Action, type Step, type Video, type VoiceMap } from "./plan.js";
 
 const DOES: Record<Action, (s: Step) => string> = {
@@ -56,11 +56,4 @@ export function script(videoDir: string): string {
   return scriptText(video, existsSync(voiceFile) ? (JSON.parse(readFileSync(voiceFile, "utf8")) as VoiceMap) : null);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  try {
-    console.log(script(process.argv[2]));
-  } catch (err) {
-    console.error(`✗ ${(err as Error).message}`);
-    process.exitCode = 1;
-  }
-}
+runMain(import.meta.url, () => console.log(script(process.argv[2])));

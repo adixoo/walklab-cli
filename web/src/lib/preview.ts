@@ -1,4 +1,5 @@
 // CSS previews of caption and background presets, so people choose by sight without a render.
+import type { CSSProperties } from "react";
 // shortcut: mix/isLight/palette mirror remotion/theme.ts by hand; share one module if they ever drift.
 
 const toRgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -60,7 +61,7 @@ export function backdropCss(style: Style, brand: string): string {
 }
 
 /** Inline styles for a sample caption drawn with a caption preset, scaled down for a tile. */
-export function captionCss(style: Style, brand: string, scale = 0.32): Partial<CSSStyleDeclaration> {
+export function captionCss(style: Style, brand: string, scale = 0.32): CSSProperties {
   const p = palette(brand);
   const colour = (c: unknown) => (c === "brand" ? p.brand : c === "brandText" ? p.text : str(c));
   const bg = colour(style.background);
@@ -75,8 +76,8 @@ export function captionCss(style: Style, brand: string, scale = 0.32): Partial<C
     textTransform: style.uppercase ? "uppercase" : "none",
     letterSpacing: style.letterSpacing ? `${num(style.letterSpacing, 0)}em` : "normal",
     textShadow: str(style.shadow)?.replace(/(\d+(?:\.\d+)?)px/g, (_, n: string) => `${(parseFloat(n) * scale).toFixed(1)}px`) ?? "none",
-    webkitTextStroke: stroke ? `${Math.max(1, stroke * scale)}px ${str(style.strokeColor) ?? "#000"}` : "",
+    WebkitTextStroke: stroke ? `${Math.max(1, stroke * scale)}px ${str(style.strokeColor) ?? "#000"}` : undefined,
     paintOrder: "stroke fill",
-    backdropFilter: style.blur ? `blur(${num(style.blur, 0) * scale}px)` : "",
+    backdropFilter: style.blur ? `blur(${num(style.blur, 0) * scale}px)` : undefined,
   };
 }

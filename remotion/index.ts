@@ -1,4 +1,4 @@
 import { registerRoot } from "remotion";
-import { RemotionRoot } from "./Root";
+import { WalkthroughComposition } from "./Walkthrough";
 
-registerRoot(RemotionRoot);
+registerRoot(WalkthroughComposition);

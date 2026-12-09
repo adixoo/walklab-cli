@@ -1,5 +1,5 @@
 // Settings resolution (defaults < global < project) and each project's work folder (.walklab/, git-ignored).
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { DEFAULT_SETTINGS, validateVideo } from "../engine/plan.js";
 import type { Settings, Store } from "./db.js";
@@ -20,6 +20,8 @@ export const effectiveSettings = (store: Store, id: number): Settings => ({ ...D
  * so the dashboard and the renderer can never disagree about what is allowed.
  */
 export function checkSettings(settings: Settings): void {
+  const unknown = Object.keys(settings).filter((k) => !(k in DEFAULT_SETTINGS));
+  if (unknown.length) throw new Error(`Unknown setting ${unknown.join(", ")}. Settings are: ${Object.keys(DEFAULT_SETTINGS).join(", ")}`);
   validateVideo({ url: "/", app: { name: "check" }, steps: [{ action: "goto" }], settings });
 }
 
@@ -38,11 +40,17 @@ export function writeScript(project: string, script: Settings, settings: Setting
   return merged;
 }
 
+/** The script as the next run will see it: video.json with the current settings applied. Null before there is one. */
+export function currentScript(project: string, settings: Settings): Settings | null {
+  const script = readScript(project);
+  return script && withSettings(project, script, settings);
+}
+
 /** Re-applies the settings to video.json before each run, so dashboard changes always win. */
 export function syncScript(project: string, settings: Settings): void {
-  const script = readScript(project);
+  const script = currentScript(project, settings);
   if (!script) throw new Error("No script yet. Ask your AI agent to write one (MCP tool save_script).");
-  writeJson(videoFile(project), withSettings(project, script, settings));
+  writeJson(videoFile(project), script);
 }
 
 function withSettings(project: string, script: Settings, own: Settings): Settings {
@@ -53,6 +61,22 @@ function withSettings(project: string, script: Settings, own: Settings): Setting
     settings.music = { ...music, file: path.resolve(project, music.file) };
   }
   return { ...script, settings };
+}
+
+/** Size of the work folder and how many videos are in it (versions included), for the Remove confirmation. */
+export function workFiles(project: string): { bytes: number; videos: number } {
+  const dir = workDir(project);
+  if (!existsSync(dir)) return { bytes: 0, videos: 0 };
+  const files = readdirSync(dir, { recursive: true, withFileTypes: true }).filter((f) => f.isFile());
+  return {
+    bytes: files.reduce((sum, f) => sum + statSync(path.join(f.parentPath, f.name)).size, 0),
+    videos: files.filter((f) => /\.(mp4|webm|gif)$/i.test(f.name) && f.name !== "recording.mp4").length,
+  };
+}
+
+/** Deletes the work folder (.walklab) and nothing else: the app's own files stay. */
+export function deleteWorkFiles(project: string): void {
+  rmSync(workDir(project), { recursive: true, force: true, maxRetries: 3 });
 }
 
 /** Adds the work folder to the project's .gitignore once, so recordings and renders never get committed. */

@@ -7,8 +7,10 @@ export const { fontFamily } = loadFont("normal", {
 });
 
 export const FPS = 30;
+
+export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const toFrames = (ms: number, fps: number) => Math.round((ms / 1000) * fps);
 export const DEFAULT_BRAND = "#0b5d7a";
-export const POINTER_COLOR = "#ff2e7e"; // pink, so the pointer stands out on any app
 
 export type Aspect = keyof typeof frames;
 export const layoutFor = (aspect: Aspect) => frames[aspect];

@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { test } from "node:test";
 import { sameMachine, tokenMatches } from "./guard.js";
+import { loadToken, portsToTry } from "./server.js";
 
 test("sameMachine accepts only this port on loopback names, and only same-origin pages", () => {
   assert.ok(sameMachine({ host: "127.0.0.1:4000" }, 4000));
@@ -18,4 +22,20 @@ test("tokenMatches needs the exact token", () => {
   assert.ok(!tokenMatches("abc", "abc123"));
   assert.ok(!tokenMatches(undefined, "abc123"));
   assert.ok(!tokenMatches(["abc123"], "abc123"));
+});
+
+test("the server keeps one address: 4747, then the next few ports, unless a port is asked for", () => {
+  assert.deepEqual(portsToTry(null), [4747, 4748, 4749, 4750, 4751, 4752, 4753, 4754, 4755, 4756]);
+  assert.deepEqual(portsToTry(5000), [5000]);
+});
+
+test("the access token is made once and reused after a restart", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "walklab-token-"));
+  const file = path.join(dir, "token");
+  const first = loadToken(file);
+  assert.match(first, /^[\w-]{32}$/);
+  assert.equal(loadToken(file), first);
+  writeFileSync(file, "broken");
+  assert.notEqual(loadToken(file), "broken");
+  rmSync(dir, { recursive: true, force: true });
 });

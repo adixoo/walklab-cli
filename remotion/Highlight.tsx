@@ -1,7 +1,7 @@
 import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { fontFamily, isLight } from "./theme";
+import { fontFamily, palette } from "./theme";
 
-// Written by walkthrough/record.mjs: a section or part the narration is talking about, in screen pixels.
+// Written by src/engine/record.ts: a section or part the narration is talking about, in screen pixels.
 export type Lit = {
   readonly startMs: number;
   readonly endMs: number;
@@ -66,7 +66,7 @@ export const Highlight: React.FC<Props> = ({ highlights, color, scale }) => {
             padding: `${font * 0.4}px ${font * 0.8}px`,
             borderRadius: font,
             background: color,
-            color: isLight(color) ? "#0f172a" : "#ffffff",
+            color: palette(color).text,
             fontFamily,
             fontWeight: 600,
             fontSize: font,

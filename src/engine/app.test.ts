@@ -17,6 +17,9 @@ const project = (files: Record<string, string>): string => {
 test("detectServe picks next, static build, start script, or nothing", () => {
   const next = project({ "package.json": JSON.stringify({ dependencies: { next: "16" } }), ".next/BUILD_ID": "x", "public/index.html": "" });
   assert.equal(detectServe(next)!.kind, "next");
+  const exported = project({ "package.json": JSON.stringify({ dependencies: { next: "16" } }), ".next/BUILD_ID": "x", "out/index.html": "" });
+  writeFileSync(path.join(exported, ".next", "export-detail.json"), JSON.stringify({ outDirectory: path.join(exported, "out"), success: true }));
+  assert.deepEqual(detectServe(exported), { kind: "static", root: path.join(exported, "out") }); // output: "export" cannot run next start
   const vite = project({ "package.json": JSON.stringify({ devDependencies: { vite: "7" } }), "index.html": "src", "dist/index.html": "built" });
   assert.equal((detectServe(vite) as Extract<Serve, { kind: "static" }>).root, path.join(vite, "dist")); // the build, not the source index.html
   assert.equal(detectServe(project({ "package.json": JSON.stringify({ scripts: { start: "node server.js" } }) }))!.kind, "start");
@@ -45,7 +48,8 @@ test("appFacts finds name, title, theme colour and icons", () => {
 });
 
 test("static server serves the build, falls back for client routes, and blocks paths outside it", async () => {
-  const dir = project({ "dist/index.html": "home", "dist/about.html": "about", "secret.txt": "nope" });
+  // dist/about/ without an index.html, as Next's static export writes next to about.html
+  const dir = project({ "dist/index.html": "home", "dist/about.html": "about", "dist/about/__next.txt": "rsc", "secret.txt": "nope" });
   const app = await startApp(dir);
   try {
     const get = async (p: string): Promise<[number, string]> => { const r = await fetch(app.url + p); return [r.status, await r.text()]; };

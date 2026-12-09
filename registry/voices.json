@@ -1,0 +1,3350 @@
+{
+ "_about": "Voices the dashboard offers. gender comes from the provider's docs or model card, or, with genderFrom \"name\", is guessed from the voice's name; null means unknown. ElevenLabs voices are read live from the user's account instead.",
+ "sarvam": [
+  {
+   "id": "shubh",
+   "name": "Shubh",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language"
+  },
+  {
+   "id": "aditya",
+   "name": "Aditya",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu",
+   "name": "Ritu",
+   "gender": "female",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "priya",
+   "name": "Priya",
+   "gender": "female",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "neha",
+   "name": "Neha",
+   "gender": "female",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "rahul",
+   "name": "Rahul",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "pooja",
+   "name": "Pooja",
+   "gender": "female",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "rohan",
+   "name": "Rohan",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran",
+   "name": "Simran",
+   "gender": "female",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "kavya",
+   "name": "Kavya",
+   "gender": "female",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "amit",
+   "name": "Amit",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "dev",
+   "name": "Dev",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ishita",
+   "name": "Ishita",
+   "gender": "female",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language"
+  },
+  {
+   "id": "shreya",
+   "name": "Shreya",
+   "gender": "female",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ratan",
+   "name": "Ratan",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "varun",
+   "name": "Varun",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "manan",
+   "name": "Manan",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sumit",
+   "name": "Sumit",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "roopa",
+   "name": "Roopa",
+   "gender": "female",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "kabir",
+   "name": "Kabir",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "aayan",
+   "name": "Aayan",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ashutosh",
+   "name": "Ashutosh",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "advait",
+   "name": "Advait",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "anand",
+   "name": "Anand",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "tanya",
+   "name": "Tanya",
+   "gender": "female",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "tarun",
+   "name": "Tarun",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sunny",
+   "name": "Sunny",
+   "gender": null,
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language"
+  },
+  {
+   "id": "mani",
+   "name": "Mani",
+   "gender": null,
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language"
+  },
+  {
+   "id": "gokul",
+   "name": "Gokul",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "vijay",
+   "name": "Vijay",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "shruti",
+   "name": "Shruti",
+   "gender": "female",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "suhani",
+   "name": "Suhani",
+   "gender": "female",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "mohit",
+   "name": "Mohit",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "kavitha",
+   "name": "Kavitha",
+   "gender": "female",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "rehan",
+   "name": "Rehan",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "soham",
+   "name": "Soham",
+   "gender": "male",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "rupali",
+   "name": "Rupali",
+   "gender": "female",
+   "style": null,
+   "languages": null,
+   "model": "bulbul:v3",
+   "group": "Bulbul v3 \u00b7 every language",
+   "genderFrom": "name"
+  },
+  {
+   "id": "arnab_bn_conversation",
+   "name": "Arnab",
+   "gender": "male",
+   "style": "conversation",
+   "languages": [
+    "bn-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Bengali",
+   "genderFrom": "name"
+  },
+  {
+   "id": "roopa_bn_conversational",
+   "name": "Roopa",
+   "gender": "female",
+   "style": "conversational",
+   "languages": [
+    "bn-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Bengali",
+   "genderFrom": "name"
+  },
+  {
+   "id": "bimal_bn_suspense",
+   "name": "Bimal",
+   "gender": "male",
+   "style": "suspense",
+   "languages": [
+    "bn-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Bengali",
+   "genderFrom": "name"
+  },
+  {
+   "id": "aditi_en_stories",
+   "name": "Aditi",
+   "gender": "female",
+   "style": "stories",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "aparna_en_companion",
+   "name": "Aparna",
+   "gender": "female",
+   "style": "companion",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "aparna_en_edtech",
+   "name": "Aparna",
+   "gender": "female",
+   "style": "edtech",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ashwin_en_sports",
+   "name": "Ashwin",
+   "gender": "male",
+   "style": "sports",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ashwin_en_sports_energetic",
+   "name": "Ashwin",
+   "gender": "male",
+   "style": "sports energetic",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "chandrika_en_stories",
+   "name": "Chandrika",
+   "gender": "female",
+   "style": "stories",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "dev_en_recovery",
+   "name": "Dev",
+   "gender": "male",
+   "style": "recovery",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "dev_en_conversational",
+   "name": "Dev",
+   "gender": "male",
+   "style": "conversational",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "deven_en_conversation",
+   "name": "Deven",
+   "gender": "male",
+   "style": "conversation",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ishita_en_customer",
+   "name": "Ishita",
+   "gender": "female",
+   "style": "customer",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English"
+  },
+  {
+   "id": "ishita_en_medical",
+   "name": "Ishita",
+   "gender": "female",
+   "style": "medical",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English"
+  },
+  {
+   "id": "ishita_en_numbers",
+   "name": "Ishita",
+   "gender": "female",
+   "style": "numbers",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English"
+  },
+  {
+   "id": "ishita_en_social",
+   "name": "Ishita",
+   "gender": "female",
+   "style": "social",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English"
+  },
+  {
+   "id": "ishita_en_stories",
+   "name": "Ishita",
+   "gender": "female",
+   "style": "stories",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English"
+  },
+  {
+   "id": "kalpit_en_edtech",
+   "name": "Kalpit",
+   "gender": "male",
+   "style": "edtech",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "nachiket_en_ads",
+   "name": "Nachiket",
+   "gender": "male",
+   "style": "ads",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "neha_en_customer",
+   "name": "Neha",
+   "gender": "female",
+   "style": "customer",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "neha_en_latenight",
+   "name": "Neha",
+   "gender": "female",
+   "style": "latenight",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "nupur_en_kids",
+   "name": "Nupur",
+   "gender": "female",
+   "style": "kids",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ojas_en_social",
+   "name": "Ojas",
+   "gender": "male",
+   "style": "social",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_en_edtech",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "edtech",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_en_latenight",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "latenight",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_en_medical",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "medical",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_en_reels",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "reels",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "rohan_en_recovery",
+   "name": "Rohan",
+   "gender": "male",
+   "style": "recovery",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "roopa_en_conversational",
+   "name": "Roopa",
+   "gender": "female",
+   "style": "conversational",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "rustom_en_suspense",
+   "name": "Rustom",
+   "gender": "male",
+   "style": "suspense",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sanchita_en_companion",
+   "name": "Sanchita",
+   "gender": "female",
+   "style": "companion",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sanchita_en_insurance",
+   "name": "Sanchita",
+   "gender": "female",
+   "style": "insurance",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sanchita_en_recovery",
+   "name": "Sanchita",
+   "gender": "female",
+   "style": "recovery",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sanchita_en_market",
+   "name": "Sanchita",
+   "gender": "female",
+   "style": "market",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sanchita_en_social",
+   "name": "Sanchita",
+   "gender": "female",
+   "style": "social",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "shabana_en_edtech",
+   "name": "Shabana",
+   "gender": "female",
+   "style": "edtech",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "shalini_en_companion",
+   "name": "Shalini",
+   "gender": "female",
+   "style": "companion",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "shalini_en_customer",
+   "name": "Shalini",
+   "gender": "female",
+   "style": "customer",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "shubh_en_narration",
+   "name": "Shubh",
+   "gender": "male",
+   "style": "narration",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English"
+  },
+  {
+   "id": "shubh_en_numbers",
+   "name": "Shubh",
+   "gender": "male",
+   "style": "numbers",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English"
+  },
+  {
+   "id": "shubh_en_ads",
+   "name": "Shubh",
+   "gender": "male",
+   "style": "ads",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English"
+  },
+  {
+   "id": "shubh_en_recovery",
+   "name": "Shubh",
+   "gender": "male",
+   "style": "recovery",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English"
+  },
+  {
+   "id": "shubh_en_audiobook",
+   "name": "Shubh",
+   "gender": "male",
+   "style": "audiobook",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English"
+  },
+  {
+   "id": "shubh_en_narration_gentle",
+   "name": "Shubh",
+   "gender": "male",
+   "style": "narration gentle",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English"
+  },
+  {
+   "id": "shubh_en_sports",
+   "name": "Shubh",
+   "gender": "male",
+   "style": "sports",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English"
+  },
+  {
+   "id": "simran_en_narration",
+   "name": "Simran",
+   "gender": "female",
+   "style": "narration",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_en_automobile",
+   "name": "Simran",
+   "gender": "female",
+   "style": "automobile",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_en_conversation",
+   "name": "Simran",
+   "gender": "female",
+   "style": "conversation",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_en_customer",
+   "name": "Simran",
+   "gender": "female",
+   "style": "customer",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_en_edtech",
+   "name": "Simran",
+   "gender": "female",
+   "style": "edtech",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_en_edtech_bot",
+   "name": "Simran",
+   "gender": "female",
+   "style": "edtech bot",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_en_sales",
+   "name": "Simran",
+   "gender": "female",
+   "style": "sales",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_en_recovery",
+   "name": "Simran",
+   "gender": "female",
+   "style": "recovery",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_en_ads",
+   "name": "Simran",
+   "gender": "female",
+   "style": "ads",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_en_therapist",
+   "name": "Simran",
+   "gender": "female",
+   "style": "therapist",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sunny_en_social",
+   "name": "Sunny",
+   "gender": null,
+   "style": "social",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English"
+  },
+  {
+   "id": "varun_en_ads",
+   "name": "Varun",
+   "gender": "male",
+   "style": "ads",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "varun_en_suspense",
+   "name": "Varun",
+   "gender": "male",
+   "style": "suspense (deep, dramatic)",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "zarina_en_conversation",
+   "name": "Zarina",
+   "gender": "female",
+   "style": "conversation",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "amelia_en_conversational",
+   "name": "Amelia",
+   "gender": "female",
+   "style": "conversational",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sophia_en_conversational",
+   "name": "Sophia",
+   "gender": "female",
+   "style": "conversational",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "girish_en_documentary",
+   "name": "Girish",
+   "gender": "male",
+   "style": "documentary",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "girish_en_devotional",
+   "name": "Girish",
+   "gender": "male",
+   "style": "devotional",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "payal_en_edtech",
+   "name": "Payal",
+   "gender": "female",
+   "style": "edtech",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sarang_en_narration",
+   "name": "Sarang",
+   "gender": "male",
+   "style": "narration",
+   "languages": [
+    "en-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ishita_enhi_companion",
+   "name": "Ishita",
+   "gender": "female",
+   "style": "companion",
+   "languages": [
+    "en-IN",
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hinglish"
+  },
+  {
+   "id": "ishita_enhi_customer",
+   "name": "Ishita",
+   "gender": "female",
+   "style": "customer",
+   "languages": [
+    "en-IN",
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hinglish"
+  },
+  {
+   "id": "ishita_enhi_customer_expressive",
+   "name": "Ishita",
+   "gender": "female",
+   "style": "customer expressive",
+   "languages": [
+    "en-IN",
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hinglish"
+  },
+  {
+   "id": "sanchita_enhi_companion",
+   "name": "Sanchita",
+   "gender": "female",
+   "style": "companion",
+   "languages": [
+    "en-IN",
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hinglish",
+   "genderFrom": "name"
+  },
+  {
+   "id": "shalini_enhi_companion",
+   "name": "Shalini",
+   "gender": "female",
+   "style": "companion",
+   "languages": [
+    "en-IN",
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hinglish",
+   "genderFrom": "name"
+  },
+  {
+   "id": "shalini_enhi_customer",
+   "name": "Shalini",
+   "gender": "female",
+   "style": "customer",
+   "languages": [
+    "en-IN",
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hinglish",
+   "genderFrom": "name"
+  },
+  {
+   "id": "shubh_enhi_companion",
+   "name": "Shubh",
+   "gender": "male",
+   "style": "companion",
+   "languages": [
+    "en-IN",
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hinglish"
+  },
+  {
+   "id": "shubh_enhi_ads",
+   "name": "Shubh",
+   "gender": "male",
+   "style": "ads",
+   "languages": [
+    "en-IN",
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hinglish"
+  },
+  {
+   "id": "shubh_enhi_banking",
+   "name": "Shubh",
+   "gender": "male",
+   "style": "banking",
+   "languages": [
+    "en-IN",
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hinglish"
+  },
+  {
+   "id": "simran_enhi_companion",
+   "name": "Simran",
+   "gender": "female",
+   "style": "companion",
+   "languages": [
+    "en-IN",
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hinglish",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_enhi_customer",
+   "name": "Simran",
+   "gender": "female",
+   "style": "customer",
+   "languages": [
+    "en-IN",
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hinglish",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_enhi_banking_expressive",
+   "name": "Simran",
+   "gender": "female",
+   "style": "banking expressive",
+   "languages": [
+    "en-IN",
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hinglish",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sunny_enhi_customer",
+   "name": "Sunny",
+   "gender": null,
+   "style": "customer",
+   "languages": [
+    "en-IN",
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hinglish"
+  },
+  {
+   "id": "bhavik_gu_conversation",
+   "name": "Bhavik",
+   "gender": "male",
+   "style": "conversation",
+   "languages": [
+    "gu-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Gujarati",
+   "genderFrom": "name"
+  },
+  {
+   "id": "pooja_gu_conversational",
+   "name": "Pooja",
+   "gender": "female",
+   "style": "conversational",
+   "languages": [
+    "gu-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Gujarati",
+   "genderFrom": "name"
+  },
+  {
+   "id": "pooja_gu_customer",
+   "name": "Pooja",
+   "gender": "female",
+   "style": "customer",
+   "languages": [
+    "gu-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Gujarati",
+   "genderFrom": "name"
+  },
+  {
+   "id": "aayan_hi_conversational",
+   "name": "Aayan",
+   "gender": "male",
+   "style": "conversational",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "amit_hi_conversational",
+   "name": "Amit",
+   "gender": "male",
+   "style": "conversational",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ashutosh_hi_conversational",
+   "name": "Ashutosh",
+   "gender": "male",
+   "style": "conversational",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "kabir_hi_conversational",
+   "name": "Kabir",
+   "gender": "male",
+   "style": "conversational",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "kavya_hi_conversational",
+   "name": "Kavya",
+   "gender": "female",
+   "style": "conversational",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "manan_hi_conversational",
+   "name": "Manan",
+   "gender": "male",
+   "style": "conversational",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "rahul_hi_conversational",
+   "name": "Rahul",
+   "gender": "male",
+   "style": "conversational",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sumit_hi_conversational",
+   "name": "Sumit",
+   "gender": "male",
+   "style": "conversational",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "aditya_hi_conversational",
+   "name": "Aditya",
+   "gender": "male",
+   "style": "conversational",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "aditya_hi_sales",
+   "name": "Aditya",
+   "gender": "male",
+   "style": "sales",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "anand_hi_documentary",
+   "name": "Anand",
+   "gender": "male",
+   "style": "documentary",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "anand_hi_news",
+   "name": "Anand",
+   "gender": "male",
+   "style": "news",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "aparna_hi_customer",
+   "name": "Aparna",
+   "gender": "female",
+   "style": "customer",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "aparna_hi_kyc",
+   "name": "Aparna",
+   "gender": "female",
+   "style": "kyc",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ashok_hi_character",
+   "name": "Ashok",
+   "gender": "male",
+   "style": "character",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ashok_hi_news",
+   "name": "Ashok",
+   "gender": "male",
+   "style": "news",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "chhavi_hi_kids",
+   "name": "Chhavi",
+   "gender": "female",
+   "style": "kids",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ishita_hi_ads",
+   "name": "Ishita",
+   "gender": "female",
+   "style": "ads",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "ishita_hi_edtech",
+   "name": "Ishita",
+   "gender": "female",
+   "style": "edtech",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "ishita_hi_banking",
+   "name": "Ishita",
+   "gender": "female",
+   "style": "banking",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "ishita_hi_ads_informal",
+   "name": "Ishita",
+   "gender": "female",
+   "style": "ads informal",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "ishita_hi_devotional",
+   "name": "Ishita",
+   "gender": "female",
+   "style": "devotional",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "ishita_hi_numbers",
+   "name": "Ishita",
+   "gender": "female",
+   "style": "numbers",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "ishita_hi_social",
+   "name": "Ishita",
+   "gender": "female",
+   "style": "social",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "kunal_hi_kids",
+   "name": "Kunal",
+   "gender": "male",
+   "style": "kids",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "mahesh_hi_documentary",
+   "name": "Mahesh",
+   "gender": "male",
+   "style": "documentary",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "mani_hi_devotional",
+   "name": "Mani",
+   "gender": null,
+   "style": "devotional",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "mani_hi_conversational",
+   "name": "Mani",
+   "gender": null,
+   "style": "conversational",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "mohit_hi_conversational",
+   "name": "Mohit",
+   "gender": "male",
+   "style": "conversational",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "nachiket_hi_devotional",
+   "name": "Nachiket",
+   "gender": "male",
+   "style": "devotional",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "priya_hi_recovery",
+   "name": "Priya",
+   "gender": "female",
+   "style": "recovery",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ratan_hi_latenight",
+   "name": "Ratan",
+   "gender": "male",
+   "style": "latenight",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ratan_hi_customer_expressive",
+   "name": "Ratan",
+   "gender": "male",
+   "style": "customer expressive",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ratan_hi_documentary",
+   "name": "Ratan",
+   "gender": "male",
+   "style": "documentary",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ratan_hi_devotional",
+   "name": "Ratan",
+   "gender": "male",
+   "style": "devotional",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ratan_hi_recovery",
+   "name": "Ratan",
+   "gender": "male",
+   "style": "recovery",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ratan_hi_social",
+   "name": "Ratan",
+   "gender": "male",
+   "style": "social",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ratan_hi_sports",
+   "name": "Ratan",
+   "gender": "male",
+   "style": "sports",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ratan_hi_latenight_warm",
+   "name": "Ratan",
+   "gender": "male",
+   "style": "latenight warm",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "rehan_hi_social",
+   "name": "Rehan",
+   "gender": "male",
+   "style": "social",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_hi_customer_utility",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "customer utility",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_hi_kids",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "kids",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_hi_conversation",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "conversation",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_hi_customer",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "customer",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_hi_edtech",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "edtech",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_hi_ads_formal",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "ads formal",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_hi_banking",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "banking",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_hi_ads_informal",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "ads informal",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_hi_insurance",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "insurance",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_hi_edtech_bot",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "edtech bot",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_hi_medical",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "medical",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_hi_sales",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "sales",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_hi_reels",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "reels",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_hi_social",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "social",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_hi_customer_warm",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "customer warm",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_hi_social_lively",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "social lively",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "roopa_hi_companion",
+   "name": "Roopa",
+   "gender": "female",
+   "style": "companion",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "roopa_hi_narration",
+   "name": "Roopa",
+   "gender": "female",
+   "style": "narration",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "roopa_hi_recovery",
+   "name": "Roopa",
+   "gender": "female",
+   "style": "recovery",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "roopa_hi_market",
+   "name": "Roopa",
+   "gender": "female",
+   "style": "market",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "roopa_hi_conversational",
+   "name": "Roopa",
+   "gender": "female",
+   "style": "conversational",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sanchita_hi_assistant",
+   "name": "Sanchita",
+   "gender": "female",
+   "style": "assistant",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sanchita_hi_edtech",
+   "name": "Sanchita",
+   "gender": "female",
+   "style": "edtech",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sanchita_hi_banking",
+   "name": "Sanchita",
+   "gender": "female",
+   "style": "banking",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sanchita_hi_feedback",
+   "name": "Sanchita",
+   "gender": "female",
+   "style": "feedback",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sanchita_hi_ads_formal",
+   "name": "Sanchita",
+   "gender": "female",
+   "style": "ads formal",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sanchita_hi_ads_informal",
+   "name": "Sanchita",
+   "gender": "female",
+   "style": "ads informal",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sanchita_hi_interview",
+   "name": "Sanchita",
+   "gender": "female",
+   "style": "interview",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sanchita_hi_romantic",
+   "name": "Sanchita",
+   "gender": "female",
+   "style": "romantic",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sanchita_hi_market",
+   "name": "Sanchita",
+   "gender": "female",
+   "style": "market",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sanchita_hi_social",
+   "name": "Sanchita",
+   "gender": "female",
+   "style": "social",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sanchita_hi_kyc",
+   "name": "Sanchita",
+   "gender": "female",
+   "style": "kyc",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sarika_hi_conversation",
+   "name": "Sarika",
+   "gender": "female",
+   "style": "conversation",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "shalini_hi_companion",
+   "name": "Shalini",
+   "gender": "female",
+   "style": "companion",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "shalini_hi_social",
+   "name": "Shalini",
+   "gender": "female",
+   "style": "social",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "shreya_hi_conversational",
+   "name": "Shreya",
+   "gender": "female",
+   "style": "conversational",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "shreya_hi_news",
+   "name": "Shreya",
+   "gender": "female",
+   "style": "news",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "shruti_hi_edtech",
+   "name": "Shruti",
+   "gender": "female",
+   "style": "edtech",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "shubh_hi_customer",
+   "name": "Shubh",
+   "gender": "male",
+   "style": "customer",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "shubh_hi_ecomm",
+   "name": "Shubh",
+   "gender": "male",
+   "style": "ecomm",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "shubh_hi_stories_mixed",
+   "name": "Shubh",
+   "gender": "male",
+   "style": "stories mixed",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "shubh_hi_devotional",
+   "name": "Shubh",
+   "gender": "male",
+   "style": "devotional",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "shubh_hi_ads",
+   "name": "Shubh",
+   "gender": "male",
+   "style": "ads",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "shubh_hi_recovery",
+   "name": "Shubh",
+   "gender": "male",
+   "style": "recovery",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "shubh_hi_stories_dramatic",
+   "name": "Shubh",
+   "gender": "male",
+   "style": "stories dramatic",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "simran_hi_assistant",
+   "name": "Simran",
+   "gender": "female",
+   "style": "assistant",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_hi_narration",
+   "name": "Simran",
+   "gender": "female",
+   "style": "narration",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_hi_automobile",
+   "name": "Simran",
+   "gender": "female",
+   "style": "automobile",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_hi_conversation",
+   "name": "Simran",
+   "gender": "female",
+   "style": "conversation",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_hi_news_breaking",
+   "name": "Simran",
+   "gender": "female",
+   "style": "news breaking",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_hi_social_energetic",
+   "name": "Simran",
+   "gender": "female",
+   "style": "social energetic",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_hi_social_excited",
+   "name": "Simran",
+   "gender": "female",
+   "style": "social excited",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_hi_latenight",
+   "name": "Simran",
+   "gender": "female",
+   "style": "latenight",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_hi_news",
+   "name": "Simran",
+   "gender": "female",
+   "style": "news",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_hi_recovery",
+   "name": "Simran",
+   "gender": "female",
+   "style": "recovery",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "simran_hi_sales",
+   "name": "Simran",
+   "gender": "female",
+   "style": "sales",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "suchitra_hi_ecomm",
+   "name": "Suchitra",
+   "gender": "female",
+   "style": "ecomm",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "suhani_hi_social",
+   "name": "Suhani",
+   "gender": "female",
+   "style": "social",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "sunny_hi_ads",
+   "name": "Sunny",
+   "gender": null,
+   "style": "ads",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "sunny_hi_reels",
+   "name": "Sunny",
+   "gender": null,
+   "style": "reels",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "tarun_hi_conversational",
+   "name": "Tarun",
+   "gender": "male",
+   "style": "conversational",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "tarun_hi_sales",
+   "name": "Tarun",
+   "gender": "male",
+   "style": "sales",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "chaitra_hi_customer",
+   "name": "Chaitra",
+   "gender": "female",
+   "style": "customer",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "shilpa_hi_narration",
+   "name": "Shilpa",
+   "gender": "female",
+   "style": "narration",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "tanya_hi_narration",
+   "name": "Tanya",
+   "gender": "female",
+   "style": "narration",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "aarti_hi_customer",
+   "name": "Aarti",
+   "gender": "female",
+   "style": "customer",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "advait_hi_character",
+   "name": "Advait",
+   "gender": "male",
+   "style": "character",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "aryaman_hi_ads",
+   "name": "Aryaman",
+   "gender": "male",
+   "style": "ads",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "chirag_hi_social",
+   "name": "Chirag",
+   "gender": "male",
+   "style": "social",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "girish_hi_devotional",
+   "name": "Girish",
+   "gender": "male",
+   "style": "devotional",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "mukul_hi_ads",
+   "name": "Mukul",
+   "gender": "male",
+   "style": "ads",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "mukul_hi_suspense",
+   "name": "Mukul",
+   "gender": "male",
+   "style": "suspense",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "suman_hi_companion",
+   "name": "Suman",
+   "gender": null,
+   "style": "companion",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi"
+  },
+  {
+   "id": "vaibhav_hi_social",
+   "name": "Vaibhav",
+   "gender": "male",
+   "style": "social",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "vandana_hi_ecomm",
+   "name": "Vandana",
+   "gender": "female",
+   "style": "ecomm",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "vipul_hi_social",
+   "name": "Vipul",
+   "gender": "male",
+   "style": "social",
+   "languages": [
+    "hi-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "chaitra_kn_conversation",
+   "name": "Chaitra",
+   "gender": "female",
+   "style": "conversation",
+   "languages": [
+    "kn-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Kannada",
+   "genderFrom": "name"
+  },
+  {
+   "id": "chaitra_kn_narration",
+   "name": "Chaitra",
+   "gender": "female",
+   "style": "narration",
+   "languages": [
+    "kn-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Kannada",
+   "genderFrom": "name"
+  },
+  {
+   "id": "chetan_kn_conversation",
+   "name": "Chetan",
+   "gender": "male",
+   "style": "conversation",
+   "languages": [
+    "kn-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Kannada",
+   "genderFrom": "name"
+  },
+  {
+   "id": "suchitra_kn_narration",
+   "name": "Suchitra",
+   "gender": "female",
+   "style": "narration",
+   "languages": [
+    "kn-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Kannada",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ishita_mr_conversational",
+   "name": "Ishita",
+   "gender": "female",
+   "style": "conversational",
+   "languages": [
+    "mr-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Marathi"
+  },
+  {
+   "id": "mrunal_mr_narration",
+   "name": "Mrunal",
+   "gender": null,
+   "style": "narration",
+   "languages": [
+    "mr-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Marathi"
+  },
+  {
+   "id": "neha_mr_narration",
+   "name": "Neha",
+   "gender": "female",
+   "style": "narration",
+   "languages": [
+    "mr-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Marathi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "nilesh_mr_conversation",
+   "name": "Nilesh",
+   "gender": "male",
+   "style": "conversation",
+   "languages": [
+    "mr-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Marathi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_mr_insurance",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "insurance",
+   "languages": [
+    "mr-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Marathi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ritu_mr_narration",
+   "name": "Ritu",
+   "gender": "female",
+   "style": "narration",
+   "languages": [
+    "mr-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Marathi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "rupali_mr_stories",
+   "name": "Rupali",
+   "gender": "female",
+   "style": "stories",
+   "languages": [
+    "mr-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Marathi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "soham_mr_narration",
+   "name": "Soham",
+   "gender": "male",
+   "style": "narration",
+   "languages": [
+    "mr-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Marathi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "mukul_mr_stories",
+   "name": "Mukul",
+   "gender": "male",
+   "style": "stories",
+   "languages": [
+    "mr-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Marathi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "anand_pa_conversation",
+   "name": "Anand",
+   "gender": "male",
+   "style": "conversation",
+   "languages": [
+    "pa-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Punjabi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "anand_pa_customer",
+   "name": "Anand",
+   "gender": "male",
+   "style": "customer",
+   "languages": [
+    "pa-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Punjabi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "harpreet_pa_narration",
+   "name": "Harpreet",
+   "gender": null,
+   "style": "narration",
+   "languages": [
+    "pa-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Punjabi"
+  },
+  {
+   "id": "jaspal_pa_banking",
+   "name": "Jaspal",
+   "gender": "male",
+   "style": "banking",
+   "languages": [
+    "pa-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Punjabi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "gokul_ta_narration",
+   "name": "Gokul",
+   "gender": "male",
+   "style": "narration",
+   "languages": [
+    "ta-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Tamil",
+   "genderFrom": "name"
+  },
+  {
+   "id": "aravind_ta_ads",
+   "name": "Aravind",
+   "gender": "male",
+   "style": "ads",
+   "languages": [
+    "ta-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Tamil",
+   "genderFrom": "name"
+  },
+  {
+   "id": "aravind_ta_suspense",
+   "name": "Aravind",
+   "gender": "male",
+   "style": "suspense",
+   "languages": [
+    "ta-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Tamil",
+   "genderFrom": "name"
+  },
+  {
+   "id": "vijay_ta_narration",
+   "name": "Vijay",
+   "gender": "male",
+   "style": "narration",
+   "languages": [
+    "ta-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Tamil",
+   "genderFrom": "name"
+  },
+  {
+   "id": "kavitha_te_conversation",
+   "name": "Kavitha",
+   "gender": "female",
+   "style": "conversation",
+   "languages": [
+    "te-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Telugu",
+   "genderFrom": "name"
+  },
+  {
+   "id": "kavitha_te_narration",
+   "name": "Kavitha",
+   "gender": "female",
+   "style": "narration",
+   "languages": [
+    "te-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Telugu",
+   "genderFrom": "name"
+  },
+  {
+   "id": "pooja_te_conversation",
+   "name": "Pooja",
+   "gender": "female",
+   "style": "conversation",
+   "languages": [
+    "te-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Telugu",
+   "genderFrom": "name"
+  },
+  {
+   "id": "tarun_te_narration",
+   "name": "Tarun",
+   "gender": "male",
+   "style": "narration",
+   "languages": [
+    "te-IN"
+   ],
+   "model": "bulbul:v4-flash",
+   "group": "Bulbul v4 Flash \u00b7 Telugu",
+   "genderFrom": "name"
+  }
+ ],
+ "piper": [
+  {
+   "id": "en_US-amy-medium",
+   "name": "Amy",
+   "gender": "female",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "US English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "en_US-bryce-medium",
+   "name": "Bryce",
+   "gender": "male",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "US English"
+  },
+  {
+   "id": "en_US-danny-low",
+   "name": "Danny",
+   "gender": "male",
+   "style": "low quality",
+   "languages": null,
+   "model": null,
+   "group": "US English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "en_US-hfc_female-medium",
+   "name": "Hfc Female",
+   "gender": "female",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "US English"
+  },
+  {
+   "id": "en_US-hfc_male-medium",
+   "name": "Hfc Male",
+   "gender": "male",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "US English"
+  },
+  {
+   "id": "en_US-hifi_tts_92-medium",
+   "name": "Hifi Tts 92",
+   "gender": null,
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "US English"
+  },
+  {
+   "id": "en_US-joe-medium",
+   "name": "Joe",
+   "gender": "male",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "US English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "en_US-john-medium",
+   "name": "John",
+   "gender": "male",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "US English"
+  },
+  {
+   "id": "en_US-kathleen-medium",
+   "name": "Kathleen",
+   "gender": "female",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "US English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "en_US-kristin-medium",
+   "name": "Kristin",
+   "gender": "female",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "US English"
+  },
+  {
+   "id": "en_US-kusal-medium",
+   "name": "Kusal",
+   "gender": null,
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "US English"
+  },
+  {
+   "id": "en_US-lessac-high",
+   "name": "Lessac",
+   "gender": null,
+   "style": "high quality",
+   "languages": null,
+   "model": null,
+   "group": "US English"
+  },
+  {
+   "id": "en_US-lessac-medium",
+   "name": "Lessac",
+   "gender": null,
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "US English"
+  },
+  {
+   "id": "en_US-ljspeech-high",
+   "name": "Ljspeech",
+   "gender": "female",
+   "style": "high quality",
+   "languages": null,
+   "model": null,
+   "group": "US English"
+  },
+  {
+   "id": "en_US-ljspeech-medium",
+   "name": "Ljspeech",
+   "gender": "female",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "US English"
+  },
+  {
+   "id": "en_US-mike-medium",
+   "name": "Mike",
+   "gender": "male",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "US English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "en_US-norman-medium",
+   "name": "Norman",
+   "gender": "male",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "US English"
+  },
+  {
+   "id": "en_US-reza_ibrahim-medium",
+   "name": "Reza Ibrahim",
+   "gender": "male",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "US English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "en_US-ryan-high",
+   "name": "Ryan",
+   "gender": "male",
+   "style": "high quality",
+   "languages": null,
+   "model": null,
+   "group": "US English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "en_US-ryan-medium",
+   "name": "Ryan",
+   "gender": "male",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "US English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "en_US-sam-medium",
+   "name": "Sam",
+   "gender": null,
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "US English"
+  },
+  {
+   "id": "en_GB-alan-medium",
+   "name": "Alan",
+   "gender": "male",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "British English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "en_GB-alba-medium",
+   "name": "Alba",
+   "gender": "female",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "British English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "en_GB-cori-high",
+   "name": "Cori",
+   "gender": null,
+   "style": "high quality",
+   "languages": null,
+   "model": null,
+   "group": "British English"
+  },
+  {
+   "id": "en_GB-cori-medium",
+   "name": "Cori",
+   "gender": null,
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "British English"
+  },
+  {
+   "id": "en_GB-jenny_dioco-medium",
+   "name": "Jenny Dioco",
+   "gender": "female",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "British English",
+   "genderFrom": "name"
+  },
+  {
+   "id": "en_GB-northern_english_male-medium",
+   "name": "Northern English Male",
+   "gender": "male",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "British English"
+  },
+  {
+   "id": "en_GB-southern_english_female-low",
+   "name": "Southern English Female",
+   "gender": "female",
+   "style": "low quality",
+   "languages": null,
+   "model": null,
+   "group": "British English"
+  },
+  {
+   "id": "hi_IN-pratham-medium",
+   "name": "Pratham",
+   "gender": "male",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "hi_IN-priyamvada-medium",
+   "name": "Priyamvada",
+   "gender": "female",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "Hindi",
+   "genderFrom": "name"
+  },
+  {
+   "id": "hi_IN-rohan-medium",
+   "name": "Rohan",
+   "gender": "male",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "Hindi"
+  },
+  {
+   "id": "ml_IN-arjun-medium",
+   "name": "Arjun",
+   "gender": "male",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "Malayalam",
+   "genderFrom": "name"
+  },
+  {
+   "id": "ml_IN-meera-medium",
+   "name": "Meera",
+   "gender": "female",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "Malayalam",
+   "genderFrom": "name"
+  },
+  {
+   "id": "te_IN-maya-medium",
+   "name": "Maya",
+   "gender": "female",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "Telugu",
+   "genderFrom": "name"
+  },
+  {
+   "id": "te_IN-padmavathi-medium",
+   "name": "Padmavathi",
+   "gender": "female",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "Telugu",
+   "genderFrom": "name"
+  },
+  {
+   "id": "te_IN-venkatesh-medium",
+   "name": "Venkatesh",
+   "gender": "male",
+   "style": "medium quality",
+   "languages": null,
+   "model": null,
+   "group": "Telugu",
+   "genderFrom": "name"
+  }
+ ]
+}

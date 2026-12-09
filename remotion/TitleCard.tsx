@@ -14,7 +14,6 @@ type Props = {
   readonly bg: BgStyle;
   readonly iconSrc: string | null;
   readonly variant: "intro" | "outro";
-  readonly durationInFrames: number;
 };
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -120,9 +119,9 @@ const RevealText: React.FC<{ readonly text: string; readonly delay: number; read
 };
 
 /** Intro and outro card: icon, app name, tagline, and on the outro the link. */
-export const TitleCard: React.FC<Props> = ({ app, bg, iconSrc, variant, durationInFrames }) => {
+export const TitleCard: React.FC<Props> = ({ app, bg, iconSrc, variant }) => {
   const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
+  const { fps, width, height, durationInFrames } = useVideoConfig(); // inside a Sequence: the card's own length
   const p = palette(bg.color ?? app.color); // text colours follow what it sits on
   const u = Math.min(width, height) / 1080;
   const nameSize = Math.min(140 * u, (width * 0.84) / Math.max(1, app.name.length * 0.56));

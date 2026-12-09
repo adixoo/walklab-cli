@@ -1,0 +1,146 @@
+/* walklab's design system on top of shadcn/ui: black canvas, charcoal surfaces, white type with tight tracking,
+   white pill buttons, one blue signal colour for focus and links, a gradient spotlight used once. Dark only. */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* walklab's own tokens */
+  --color-canvas: var(--background);
+  --color-surface-1: var(--card);
+  --color-surface-2: var(--secondary);
+  --color-hairline: var(--border);
+  --color-hairline-soft: var(--hairline-soft);
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-scrim: var(--scrim);
+  --color-log: var(--log-bg);
+  --color-log-ink: var(--log-ink);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 15px;
+  --radius-xl: 20px;
+  --radius-2xl: 30px;
+  --radius-3xl: 30px;
+  --radius-4xl: 100px;
+
+  --shadow-lift: inset 0 0.5px 0 rgba(255, 255, 255, 0.1), 0 10px 30px rgba(0, 0, 0, 0.25);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-pulse-dot: pulse-dot 1.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+
+  @keyframes pulse-dot {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+:root {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --card: #161616;
+  --card-foreground: #ffffff;
+  --popover: #161616;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #222222;
+  --secondary-foreground: #ffffff;
+  --muted: #222222;
+  --muted-foreground: #999999;
+  --accent: #222222;
+  --accent-foreground: #ffffff;
+  --destructive: #ff5c5c;
+  --border: #2a2a2a;
+  --input: #2a2a2a;
+  --ring: #0099ff;
+  --radius: 15px;
+
+  --hairline-soft: #1d1d1d;
+  --signal: #0099ff;
+  --signal-soft: rgba(0, 153, 255, 0.14);
+  --success: #3ccf91;
+  --success-soft: rgba(60, 207, 145, 0.35);
+  --warning: #ffb357;
+  --scrim: rgba(0, 0, 0, 0.35);
+  --log-bg: #050505;
+  --log-ink: #cfcfcf;
+  --gradient-violet: radial-gradient(120% 90% at 20% 0%, #8f5cff 0%, #4a1fd1 45%, #160733 100%);
+  --gradient-magenta: radial-gradient(120% 90% at 80% 0%, #ff4fd8 0%, #b0127a 48%, #2a0420 100%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply bg-background font-sans;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 15px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    font-feature-settings: "cv01", "cv05", "cv09", "cv11", "ss03", "ss07";
+  }
+  a {
+    color: var(--signal);
+  }
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+  h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
+  }
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  code {
+    font: 13px/1.4 var(--font-mono);
+  }
+  @media (max-width: 810px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important; /* no zoom on phones */
+    }
+  }
+}

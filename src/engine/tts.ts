@@ -5,9 +5,10 @@
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { runMain } from "./main.js";
 import { clock, estimateMs, pcmToWav, validateVideo, wavDurationMs, type VoiceMap, type VoiceSettings } from "./plan.js";
 
 const PARALLEL = 3;
@@ -43,8 +44,7 @@ const PROVIDERS: Record<"elevenlabs" | "sarvam" | "piper", Provider> = {
     const res = await ok(await fetch("https://api.sarvam.ai/text-to-speech", {
       method: "POST",
       headers: { "api-subscription-key": env("SARVAM_API_KEY"), "content-type": "application/json" },
-      // shortcut: both language field names are sent because Sarvam's docs and older clients disagree; drop one once verified with a real key.
-      body: JSON.stringify({ text, language_code: language, target_language_code: language, speaker: v.voice || "shubh", ...(v.model ? { model: v.model } : {}) }),
+      body: JSON.stringify({ text, language_code: language, speaker: v.voice || "shubh", ...(v.model ? { model: v.model } : {}) }),
     }), "Sarvam");
     const data = (await res.json()) as { audios?: string[] };
     if (!data.audios?.[0]) throw new Error("Sarvam returned no audio");
@@ -54,32 +54,29 @@ const PROVIDERS: Record<"elevenlabs" | "sarvam" | "piper", Provider> = {
   piper(text, v) {
     // shortcut: PIPER_CMD is split on spaces, so its path cannot contain spaces; use a PATH entry if it does.
     const [cmd, ...pre] = (process.env.PIPER_CMD || "piper").split(" ");
-    const out = path.join(process.env.TTS_TMP ?? "", `piper-${process.pid}-${Math.random().toString(36).slice(2)}.wav`);
+    const out = path.join(tmpdir(), `piper-${process.pid}-${Math.random().toString(36).slice(2)}.wav`);
     return new Promise<Buffer>((resolve, reject) => {
       const child = spawn(cmd, [...pre, "-m", v.voice ?? "", "-f", out], { stdio: ["pipe", "ignore", "pipe"] });
       let err = "";
       child.stderr.on("data", (d) => (err += d));
       child.on("error", () => reject(new Error(`Could not run "${cmd}". Install Piper (pip install piper-tts) or set PIPER_CMD.`)));
-      child.on("close", async (code) => {
+      child.on("close", (code) => {
         if (code !== 0) return reject(new Error(`Piper failed: ${err.trim().split("\n").pop()}`));
-        resolve(await readFile(out));
+        readFile(out).then(resolve, reject).finally(() => rm(out, { force: true }));
       });
       child.stdin.end(text);
     });
   },
 };
 
-export interface TtsResult { totalMs: number; limitMs: number | null; overLimit: boolean }
-
-/** Makes the clips and voice.json. The CLI exits with code 2 when overLimit is true. */
-export async function tts(videoDir: string): Promise<TtsResult> {
+/** Makes the clips and voice.json. Returns whether the video would run over settings.maxSeconds (the CLI then exits 2). */
+export async function tts(videoDir: string): Promise<boolean> {
   if (!videoDir) throw new Error("Usage: node tts.js <videoDir>");
   const dir = path.resolve(videoDir);
   const video = validateVideo(JSON.parse(await readFile(path.join(dir, "video.json"), "utf8")));
   const v = video.settings.voice;
   const voiceDir = path.join(dir, "build", "voice");
   await mkdir(voiceDir, { recursive: true });
-  process.env.TTS_TMP = voiceDir;
 
   const lines = ([["intro", video.intro], ...video.steps.map((s, i) => [`step${i + 1}`, s.subtitle]), ["outro", video.outro]] as [string, string | undefined][]).filter(([, text]) => text?.trim());
   const result: VoiceMap = {};
@@ -103,16 +100,8 @@ export async function tts(videoDir: string): Promise<TtsResult> {
   const limit = video.settings.maxSeconds;
   console.log(`\nPredicted length: ${clock(total)}${limit ? ` (limit ${clock(limit * 1000)})` : ""}`);
   const overLimit = !!limit && total > limit * 1000;
-  if (limit && overLimit) console.log(`Over the limit by ${((total - limit * 1000) / 1000).toFixed(1)} s: shorten or drop lines, then run again.`);
-  return { totalMs: total, limitMs: limit ? limit * 1000 : null, overLimit };
+  if (overLimit) console.log(`Over the limit by ${((total - limit * 1000) / 1000).toFixed(1)} s: shorten or drop lines, then run again.`);
+  return overLimit;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  tts(process.argv[2]).then(
-    (r) => { if (r.overLimit) process.exitCode = 2; },
-    (err: Error) => {
-      console.error(`\n✗ ${err.message}`);
-      process.exitCode = 1;
-    },
-  );
-}
+runMain(import.meta.url, async () => { if (await tts(process.argv[2])) process.exitCode = 2; });

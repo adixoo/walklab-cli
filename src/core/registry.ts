@@ -6,7 +6,23 @@ import { REGISTRY_DIR } from "../paths.js";
 
 export type StyleEntry = { readonly id: string; readonly label: string; readonly description: string; readonly style: Record<string, unknown> };
 export type TrackEntry = { readonly id: string; readonly label: string; readonly credit: string | null; readonly license: string | null };
-export type Registry = { readonly captions: StyleEntry[]; readonly backgrounds: StyleEntry[]; readonly music: TrackEntry[] };
+/** One voice the dashboard offers. gender is null when unknown, genderFrom "name" when guessed from the name; languages null means every language. */
+export type VoiceEntry = {
+  readonly id: string;
+  readonly name: string;
+  readonly gender: string | null;
+  readonly genderFrom?: "name";
+  readonly style: string | null;
+  readonly languages: string[] | null;
+  readonly model: string | null;
+  readonly group: string;
+};
+export type Registry = {
+  readonly captions: StyleEntry[];
+  readonly backgrounds: StyleEntry[];
+  readonly music: TrackEntry[];
+  readonly voices: { readonly sarvam: VoiceEntry[]; readonly piper: VoiceEntry[] };
+};
 
 const AUDIO = /\.(mp3|wav|m4a|ogg)$/i;
 
@@ -31,5 +47,6 @@ function tracks(dir: string): TrackEntry[] {
 }
 
 export function readRegistry(): Registry {
-  return { captions: styles("captions"), backgrounds: styles("backgrounds"), music: tracks(path.join(REGISTRY_DIR, "music")) };
+  const { sarvam, piper } = JSON.parse(readFileSync(path.join(REGISTRY_DIR, "voices.json"), "utf8")) as Registry["voices"];
+  return { captions: styles("captions"), backgrounds: styles("backgrounds"), music: tracks(path.join(REGISTRY_DIR, "music")), voices: { sarvam, piper } };
 }

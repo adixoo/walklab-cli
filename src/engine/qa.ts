@@ -5,11 +5,10 @@ import { spawnSync } from "node:child_process";
 import { mkdir, readFile, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
-import { ROOT } from "../paths.js";
+import { runMain } from "./main.js";
+import { REMOTION_CLI as CLI } from "../paths.js";
 import type { Timeline, Video } from "./plan.js";
 
-const CLI = path.join(ROOT, "node_modules", "@remotion", "cli", "remotion-cli.js");
 
 export async function qa(videoDir: string): Promise<void> {
   if (!videoDir) throw new Error("Usage: node qa.js <videoDir>");
@@ -36,9 +35,4 @@ export async function qa(videoDir: string): Promise<void> {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  qa(process.argv[2]).catch((err: Error) => {
-    console.error(`✗ ${err.message}`);
-    process.exitCode = 1;
-  });
-}
+runMain(import.meta.url, () => qa(process.argv[2]));

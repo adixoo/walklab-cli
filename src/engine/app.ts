@@ -7,7 +7,8 @@ import { createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, rmS
 import http from "node:http";
 import net from "node:net";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { setTimeout as sleep } from "node:timers/promises";
+import { runMain } from "./main.js";
 
 const READY_TIMEOUT_MS = 90000;
 const STATIC_DIRS = ["dist", "build", "out", ".output/public", "."]; // where static builds land, "." = plain HTML site
@@ -62,6 +63,8 @@ export function detectServe(dir: string): Serve | null {
   const pkg = readJson(path.join(dir, "package.json"));
   const deps = { ...pkg?.dependencies, ...pkg?.devDependencies };
   const staticDir = STATIC_DIRS.map((d) => path.join(dir, d)).find((d) => existsSync(path.join(d, "index.html")));
+  const exported = readJson(path.join(dir, ".next", "export-detail.json")); // written by output: "export", which next start refuses
+  if (deps.next && exported?.success && typeof exported.outDirectory === "string" && existsSync(exported.outDirectory)) return { kind: "static", root: exported.outDirectory };
   if (deps.next && existsSync(path.join(dir, ".next", "BUILD_ID"))) return { kind: "next" };
   if (existsSync(path.join(dir, ".output", "server", "index.mjs"))) return { kind: "node", entry: path.join(dir, ".output", "server", "index.mjs") };
   if (staticDir) return { kind: "static", root: staticDir };
@@ -93,7 +96,7 @@ export function buildApp(dir: string): void {
   if (pkg.scripts?.build) run(pm, ["run", "build"], dir, { NODE_ENV: "production", NEXT_TELEMETRY_DISABLED: "1" });
 }
 
-const freePort = (): Promise<number> => new Promise((resolve, reject) => {
+export const freePort = (): Promise<number> => new Promise((resolve, reject) => {
   const srv = net.createServer().once("error", reject).listen(0, "127.0.0.1", () => {
     const { port } = srv.address() as net.AddressInfo;
     srv.close(() => resolve(port));
@@ -108,8 +111,8 @@ function serveStatic(root: string, port: number): Promise<http.Server> {
     try { rel = decodeURIComponent(new URL(req.url ?? "/", "http://x").pathname); } catch { res.writeHead(400).end(); return; }
     let file = path.resolve(base, `.${rel}`);
     if (file !== base && !file.startsWith(base + path.sep)) { res.writeHead(403).end(); return; }
+    if (existsSync(`${file}.html`) && !existsSync(path.join(file, "index.html"))) file = `${file}.html`; // Next export: about.html beside an about/ folder
     if (existsSync(file) && statSync(file).isDirectory()) file = path.join(file, "index.html");
-    if (!existsSync(file) && existsSync(`${file}.html`)) file = `${file}.html`;
     if (!existsSync(file) && !path.extname(rel)) file = path.join(base, "index.html"); // client-side routes
     if (!existsSync(file)) { res.writeHead(404).end(); return; }
     res.writeHead(200, { "content-type": TYPES[path.extname(file).toLowerCase()] ?? "application/octet-stream" });
@@ -118,23 +121,25 @@ function serveStatic(root: string, port: number): Promise<http.Server> {
   return new Promise((resolve) => server.listen(port, "127.0.0.1", () => resolve(server)));
 }
 
-function killTree(child: ChildProcess): void {
+export function killTree(child: ChildProcess): void {
   if (child.exitCode !== null) return;
   if (process.platform === "win32") spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore" });
   else process.kill(-(child.pid as number), "SIGTERM");
 }
 
-async function waitReady(url: string, child?: ChildProcess): Promise<void> {
+/** Waits until url answers; stops the child when it never does. what names it in errors. */
+export async function waitReady(url: string, child: ChildProcess, what = "The app's server"): Promise<void> {
+  const fail = (message: string) => { killTree(child); return new Error(message); };
   const until = Date.now() + READY_TIMEOUT_MS;
   while (Date.now() < until) {
-    if (child && child.exitCode !== null) throw new Error("The app's server stopped while starting (see output above)");
+    if (child.exitCode !== null) throw fail(`${what} stopped while starting (see output above)`);
     try {
       await fetch(url, { redirect: "manual" });
       return;
     } catch { /* not listening yet */ }
-    await new Promise((r) => setTimeout(r, 300));
+    await sleep(300);
   }
-  throw new Error(`The app did not answer at ${url} within ${READY_TIMEOUT_MS / 1000} s`);
+  throw fail(`${what} did not answer at ${url} within ${READY_TIMEOUT_MS / 1000} s`);
 }
 
 /** Starts the built app. Run buildApp first. */
@@ -155,12 +160,7 @@ export async function startApp(dir: string): Promise<RunningApp> {
     : how.kind === "node"
       ? spawn(process.execPath, [how.entry], opts)
       : spawn(`${packageManager(dir)} run start`, { ...opts, shell: true });
-  try {
-    await waitReady(url, child);
-  } catch (err) {
-    killTree(child);
-    throw err;
-  }
+  await waitReady(url, child);
   return { url, kind: how.kind, stop: () => killTree(child) };
 }
 
@@ -177,12 +177,7 @@ async function startDesktop(tauri: TauriApp, port: number): Promise<RunningApp> 
   const env = { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}` };
   const child = spawn(tauri.exe, [], { cwd: path.dirname(tauri.exe), env, stdio: ["ignore", "ignore", "inherit"] });
   const cdp = `http://127.0.0.1:${port}`;
-  try {
-    await waitReady(`${cdp}/json/version`, child);
-  } catch (err) {
-    killTree(child);
-    throw err;
-  }
+  await waitReady(`${cdp}/json/version`, child);
   return { url: TAURI_ORIGIN, cdp, kind: "tauri", stop: () => killTree(child) };
 }
 
@@ -238,9 +233,4 @@ export async function appCommand([cmd, dir]: string[]): Promise<void> {
   process.on("SIGINT", () => { app.stop(); process.exit(0); });
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  appCommand(process.argv.slice(2)).catch((err: Error) => {
-    console.error(`✗ ${err.message}`);
-    process.exitCode = 1;
-  });
-}
+runMain(import.meta.url, () => appCommand(process.argv.slice(2)));

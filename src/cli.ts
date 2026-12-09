@@ -22,7 +22,7 @@ Add it to an agent:  claude mcp add walklab -- npx -y walklab mcp`;
 
 const argv = process.argv.slice(2);
 const portAt = argv.indexOf("--port");
-const port = portAt >= 0 ? Number(argv.splice(portAt, 2)[1]) : 0;
+const port = portAt >= 0 ? Number(argv.splice(portAt, 2)[1]) : null;
 const [command = "ui", ...rest] = argv;
 const folder = (arg?: string) => path.resolve(arg ?? process.cwd());
 
@@ -34,14 +34,15 @@ async function main(): Promise<void> {
       console.log(HELP);
       return;
     case "-v":
-    case "--version": {
-      const { VERSION } = await import("./server/server.js");
+    case "--version":
+    case "version": {
+      const { VERSION } = await import("./paths.js");
       console.log(VERSION);
       return;
     }
     case "serve": {
       const { serve } = await import("./server/server.js");
-      if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error("--port must be a number from 1 to 65535");
+      if (port !== null && (!Number.isInteger(port) || port < 1 || port > 65535)) throw new Error("--port must be a number from 1 to 65535");
       const running = await serve(port);
       console.log(`Dashboard server at ${running.url}`);
       const stop = () => void running.close().then(() => process.exit(0));
@@ -51,7 +52,7 @@ async function main(): Promise<void> {
     }
     case "mcp": {
       const { runMcp } = await import("./mcp/server.js");
-      await runMcp(folder(rest[0]));
+      await runMcp(rest[0] ? folder(rest[0]) : null);
       return;
     }
     case "stop": {
@@ -70,13 +71,18 @@ async function main(): Promise<void> {
       const using = pickBrowser();
       line(!!using, "Recording browser", using ? `${using.name} (${using.path})` : "none: open the dashboard to download the built-in recorder");
       for (const b of listBrowsers().filter((b) => !b.chromium)) line(false, b.name, "found, but only Chromium browsers can record");
-      for (const [name, k] of Object.entries(maskedKeys())) line(k.set, name, k.set ? `set (${k.from}) ${k.hint}` : "not set (optional: add it in the dashboard)");
+      for (const p of maskedKeys()) {
+        const using = p.keys.find((k) => k.active);
+        const detail = using ? `"${using.label}" ${using.hint}${p.keys.length > 1 ? ` (${p.keys.length} saved)` : ""}` : p.envHint ? `${p.env} ${p.envHint}` : "no key (optional: add one in the dashboard)";
+        line(!!using || !!p.envHint, p.label, detail);
+      }
       return;
     }
     case "ui":
     default: {
       const given = command === "ui" ? rest[0] : command;
       const project = folder(given);
+      if (given && !existsSync(project)) throw new Error(`"${given}" is not a command or a folder. Run walklab help.`);
       // Without an explicit folder, only add the current one when it looks like an app (not, say, the home folder).
       const add = !!given || ["package.json", "index.html"].some((f) => existsSync(path.join(project, f)));
       const { dashboardUrl, ensureDaemon, openProject } = await import("./core/daemon.js");
@@ -90,5 +96,5 @@ async function main(): Promise<void> {
 
 main().catch((err: unknown) => {
   console.error(`✗ ${err instanceof Error ? err.message : String(err)}`);
-  process.exit(1);
+  process.exitCode = 1; // not process.exit(): on Windows it can abort while fetch sockets are still closing
 });
