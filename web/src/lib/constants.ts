@@ -27,7 +27,10 @@ export const VOICES: [string, string][] = [
 ];
 export const GENDERS: [string, string][] = [["", "Any"], ["female", "Female"], ["male", "Male"]];
 export const DEFAULT_VOICE: Record<string, string> = { sarvam: "shubh", elevenlabs: "JBFqnCBsd6RMkjVDRZzb" };
-export const SARVAM_LANGS = ["en-IN", "hi-IN", "bn-IN", "ta-IN", "te-IN", "kn-IN", "ml-IN", "mr-IN", "gu-IN", "pa-IN", "od-IN"];
+export const SARVAM_LANGS: [string, string][] = [
+  ["en-IN", "English"], ["hi-IN", "Hindi"], ["bn-IN", "Bengali"], ["ta-IN", "Tamil"], ["te-IN", "Telugu"], ["kn-IN", "Kannada"],
+  ["ml-IN", "Malayalam"], ["mr-IN", "Marathi"], ["gu-IN", "Gujarati"], ["pa-IN", "Punjabi"], ["od-IN", "Odia"],
+];
 
 /** Names the project and its folder, so an agent opened somewhere else still knows which app is meant. */
 export const agentPrompt = (p: ProjectRow): string => `Make a walkthrough video of my app "${p.name}" (folder: ${p.path}) with walklab. Run "walklab help" first if you have no walklab skill.`;

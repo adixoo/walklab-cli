@@ -190,9 +190,9 @@ export function SettingsForm({ scope }: { scope: Scope }) {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {SARVAM_LANGS.map((l) => (
+                  {SARVAM_LANGS.map(([l, name]) => (
                     <SelectItem key={l} value={l}>
-                      {l}
+                      {name}
                     </SelectItem>
                   ))}
                 </SelectContent>
