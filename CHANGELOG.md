@@ -1,5 +1,11 @@
 # walklab
 
+## 1.2.1
+
+### Patch Changes
+
+- The README's install steps now cover a global install (npm, pnpm, yarn or bun) and `npx` without installing, updating with `@latest`, and Windows PowerShell's "running scripts is disabled" error (`npm.cmd`). The walklab skill installs from GitHub (`claude plugin marketplace add adixoo/walklab-skill`). The npm page now links to the GitHub repository.
+
 ## 1.2.0
 
 ### Minor Changes

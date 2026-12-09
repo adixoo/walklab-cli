@@ -1,6 +1,6 @@
 {
   "name": "walklab",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Turn your web app into a narrated walkthrough video. A local dashboard for people, CLI commands for AI agents.",
   "keywords": [
     "walkthrough",
@@ -12,6 +12,12 @@
     "ai agent"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adixoo/walklab-cli.git"
+  },
+  "homepage": "https://github.com/adixoo/walklab-cli#readme",
+  "bugs": "https://github.com/adixoo/walklab-cli/issues",
   "type": "module",
   "bin": {
     "walklab": "dist/cli.js"
