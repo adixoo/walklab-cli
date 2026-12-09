@@ -11,7 +11,7 @@ test("the reply after a change names what will rerun, from which step, and what 
 
 test("settings given as key=value keep text as text and parse numbers, booleans, null and objects", () => {
   assert.deepEqual(parseSetting("aspect=9:16"), ["aspect", "9:16"]);
-  assert.deepEqual(parseSetting("captionFont=Open Sans"), ["captionFont", "Open Sans"]);
+  assert.deepEqual(parseSetting("font=Open Sans"), ["font", "Open Sans"]);
   assert.deepEqual(parseSetting("captionSize=1.2"), ["captionSize", 1.2]);
   assert.deepEqual(parseSetting("music=null"), ["music", null]);
   assert.deepEqual(parseSetting('voice={"provider":"none"}'), ["voice", { provider: "none" }]);

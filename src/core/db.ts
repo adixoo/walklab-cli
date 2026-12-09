@@ -50,9 +50,16 @@ export class Store {
         PRIMARY KEY (project_id, number)
       );
     `);
-    // shortcut: one hand-written migration for the first column added after release; use numbered migrations once there is a second.
+    // shortcut: hand-written migrations that are safe to run on every start; use numbered migrations once one is not.
     const columns = this.db.prepare("PRAGMA table_info(versions)").all() as { name: string }[];
     if (!columns.some((c) => c.name === "inputs")) this.db.exec("ALTER TABLE versions ADD COLUMN inputs TEXT");
+    // The setting captionFont is now font. Moving it in the last render's inputs too keeps that render up to date.
+    this.db.exec(`
+      UPDATE OR IGNORE settings SET key = 'font' WHERE key = 'captionFont';
+      DELETE FROM settings WHERE key = 'captionFont';
+      UPDATE step_runs SET inputs = json_remove(json_set(inputs, '$.settings.font', json_extract(inputs, '$.settings.captionFont')), '$.settings.captionFont')
+        WHERE json_extract(inputs, '$.settings.captionFont') IS NOT NULL;
+    `);
   }
 
   projects(): Project[] {

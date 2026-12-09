@@ -24,6 +24,7 @@
     "remotion",
     "registry",
     "remotion.config.ts",
+    "tsconfig.json",
     "README.md",
     "LICENSE"
   ],

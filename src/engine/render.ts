@@ -59,6 +59,9 @@ async function fontProps(family: string, weight: number, build: string) {
   return { family: font.family, weight: font.weight, faces };
 }
 
+/** The weights remotion/TitleCard.tsx draws its text in: tagline, link, app name. */
+const CARD_WEIGHTS = [500, 600, 800];
+
 /** A bare track name like "wintry.mp3" that is not in the video folder comes from registry/music. */
 const musicBase = (file: string, dir: string): string => (existsSync(path.resolve(dir, file)) ? dir : path.join(REGISTRY_DIR, "music"));
 
@@ -102,7 +105,8 @@ export async function writeProps(dir: string) {
     introMs: cardMs(voice.intro?.ms ?? 0, INTRO_MIN_MS),
     outroMs: cardMs(voice.outro?.ms ?? 0, OUTRO_MIN_MS),
     captionStyle,
-    captionFont: await fontProps(s.captionFont, Number(captionStyle.fontWeight ?? 600), build),
+    captionFont: await fontProps(s.font, Number(captionStyle.fontWeight ?? 600), build),
+    cardFont: await Promise.all(CARD_WEIGHTS.map((w) => fontProps(s.font, w, build))),
     bgStyle: loadStyle("backgrounds", s.background),
     timeline,
   };

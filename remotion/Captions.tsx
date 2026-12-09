@@ -32,29 +32,31 @@ type SubtitlesProps = {
 };
 
 /**
- * Loads the caption font and returns its CSS family, falling back to the theme font. The render waits for the first load.
+ * Loads one family's weights under one CSS family, named for its use, and returns it, falling back to the theme font.
+ * The render waits for the first load.
  */
-function useCaptionFont(font: CaptionFont | null): string {
-  const family = font ? `walklab ${font.family} ${font.weight}` : null;
-  const [handle] = useState(() => (font ? delayRender(`Loading the caption font ${font.family}`) : null));
+export function useFonts(use: string, fonts: readonly CaptionFont[]): string {
+  const font = fonts[0];
+  const family = font ? `walklab ${use} ${font.family} ${fonts.map((f) => f.weight).join(" ")}` : null;
+  const [handle] = useState(() => (font ? delayRender(`Loading the ${use} font ${font.family}`) : null));
   const waiting = useRef(handle !== null);
   useEffect(() => {
     if (!font || !family) return;
-    const faces = font.faces.map((f) => new FontFace(family, `url(${srcOf(f.url)})`, { weight: String(font.weight), ...(f.unicodeRange ? { unicodeRange: f.unicodeRange } : {}) }));
+    const faces = fonts.flatMap((w) => w.faces.map((f) => new FontFace(family, `url(${srcOf(f.url)})`, { weight: String(w.weight), ...(f.unicodeRange ? { unicodeRange: f.unicodeRange } : {}) })));
     faces.forEach((f) => (document.fonts as unknown as Set<FontFace>).add(f)); // FontFaceSet.add is missing from this DOM lib
     Promise.all(faces.map((f) => f.load()))
       .then(() => {
         if (waiting.current && handle !== null) continueRender(handle);
         waiting.current = false;
       })
-      .catch((err: Error) => cancelRender(new Error(`The caption font ${font.family} did not load: ${err.message}`)));
+      .catch((err: Error) => cancelRender(new Error(`The ${use} font ${font.family} did not load: ${err.message}`)));
   }, [family]); // eslint-disable-line react-hooks/exhaustive-deps -- faces follow the family
   return family ? `"${family}", ${fontFamily}` : fontFamily;
 }
 
 /** One caption at a time from the steps' subtitles, drawn and animated as the caption preset says, scaled by size. */
 export const Subtitles: React.FC<SubtitlesProps> = ({ steps, defaultPosition, from, look, brand, font, size }) => {
-  const family = useCaptionFont(font);
+  const family = useFonts("caption", font ? [font] : []);
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const ms = ((frame - from) / fps) * 1000;

@@ -16,9 +16,14 @@ export const DEFAULT_CAPTION_FONT: string = CAPTION_FONTS[0];
 
 export const isFont = (family: string): boolean => (CAPTION_FONTS as readonly string[]).includes(family);
 
-/** Settings without a captionFont that is no longer on the list (saved before the list was short), so the font inherited or the default is used instead. */
-export const withKnownFont = <T extends Record<string, unknown>>(settings: T): T =>
-  typeof settings.captionFont === "string" && !isFont(settings.captionFont) ? (Object.fromEntries(Object.entries(settings).filter(([k]) => k !== "captionFont")) as T) : settings;
+/**
+ * Settings with the font under its key `font` (saved as `captionFont` before) and without a font that is no longer
+ * on the list (saved before the list was short), so the font inherited or the default is used instead.
+ */
+export function withKnownFont<T extends Record<string, unknown>>(settings: T): T {
+  const { captionFont, font = captionFont, ...rest } = settings;
+  return (typeof font === "string" && isFont(font) ? { ...rest, font } : rest) as T;
+}
 
 /** Where downloaded Google fonts are kept, one folder per family. */
 export const fontCacheDir = (): string => path.join(configDir(), "fonts");

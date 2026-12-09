@@ -51,8 +51,8 @@ export interface Settings {
   captionStyle: string;
   /** Caption text and padding scale: 0.8 small, 1 as the style draws it, 1.2 large, 1.4 extra large. */
   captionSize: number;
-  /** The captions' font: one of the caption fonts (Google Fonts, downloaded once). */
-  captionFont: string;
+  /** The video's font, for the captions and the intro and outro cards: one of the caption fonts (Google Fonts, downloaded once). */
+  font: string;
   background: string;
   voice: VoiceSettings;
   music: { file: string; volume?: number } | null;
@@ -152,7 +152,7 @@ export const DEFAULT_SETTINGS: Settings = {
   captions: "bottom",
   captionStyle: "classic",
   captionSize: 1,
-  captionFont: DEFAULT_CAPTION_FONT,
+  font: DEFAULT_CAPTION_FONT,
   background: "aurora",
   voice: { provider: "none" },
   music: null,
@@ -213,7 +213,7 @@ export function validateVideo(input: unknown): Video {
     if (!names.includes(s[key])) throw new Error(`settings.${key} must be one of: ${names.join(", ")}`);
   }
   if (!(Number.isFinite(s.captionSize) && s.captionSize >= 0.6 && s.captionSize <= 2)) throw new Error("settings.captionSize must be 0.6-2 (1 is the style's own size)");
-  if (typeof s.captionFont !== "string" || !isFont(s.captionFont)) throw new Error(`settings.captionFont must be one of: ${CAPTION_FONTS.join(", ")}`);
+  if (typeof s.font !== "string" || !isFont(s.font)) throw new Error(`settings.font must be one of: ${CAPTION_FONTS.join(", ")}`);
   if (s.maxSeconds !== null && !(Number.isFinite(s.maxSeconds) && s.maxSeconds >= 10 && s.maxSeconds <= 900)) throw new Error("settings.maxSeconds must be null (auto) or 10-900");
   if (!VOICES.includes(s.voice?.provider)) throw new Error(`settings.voice.provider must be one of: ${VOICES.join(", ")}`);
   if (!optString(s.voice.voice) || !optString(s.voice.language) || !optString(s.voice.model) || !optString(s.voice.key)) throw new Error("settings.voice.voice, .language, .model and .key must be text");

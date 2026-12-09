@@ -1,6 +1,7 @@
 // Settings resolution (defaults < global < project) and each project's work folder (.walklab/, git-ignored).
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { withKnownFont } from "../engine/fonts.js";
 import { DEFAULT_SETTINGS, validateVideo } from "../engine/plan.js";
 import type { Settings, Store } from "./db.js";
 
@@ -28,7 +29,9 @@ export function checkSettings(settings: Settings): void {
 /** The current script (video.json in the work folder), or null before an agent has written one. */
 export function readScript(project: string): Settings | null {
   const file = videoFile(project);
-  return existsSync(file) ? (readJson(file) as Settings) : null;
+  if (!existsSync(file)) return null;
+  const script = readJson(file) as Settings;
+  return script.settings ? { ...script, settings: withKnownFont(script.settings as Settings) } : script; // an older video.json says captionFont
 }
 
 /** Saves a script from an agent with the project's settings applied over whatever settings it carried. */
@@ -54,7 +57,7 @@ export function syncScript(project: string, settings: Settings): void {
 }
 
 function withSettings(project: string, script: Settings, own: Settings): Settings {
-  const settings: Settings = { ...(script.settings as Settings | undefined), ...own };
+  const settings: Settings = withKnownFont({ ...(script.settings as Settings | undefined), ...own }); // drops captionFont from an older video.json
   // The engine reads relative paths from .walklab/, so a track relative to the project is made absolute; registry names stay bare.
   const music = settings.music as { file?: string } | null | undefined;
   if (music?.file && !path.isAbsolute(music.file) && existsSync(path.join(project, music.file))) {

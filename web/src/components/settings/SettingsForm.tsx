@@ -62,8 +62,8 @@ export function SettingsForm({ scope }: { scope: Scope }) {
 
   const captionsOn = value<string>("captions") !== "off";
   const captionSize = value<number>("captionSize") ?? 1;
-  const captionFont = value<string>("captionFont") ?? "Inter";
-  const captionFamily = webFont(captionFont);
+  const font = value<string>("font") ?? "Inter";
+  const captionFamily = webFont(font);
   const aspect = value<string>("aspect");
   const frames = app.frames[aspect] ?? [];
   const bgStyle = (id: string) => app.registry.backgrounds.find((b) => b.id === id)?.style ?? {};
@@ -142,11 +142,11 @@ export function SettingsForm({ scope }: { scope: Scope }) {
           <Field title="Caption size" {...from("captionSize")}>
             <Pills label="Caption size" choices={CAPTION_SIZES.map(([v, label]) => ({ value: v, label }))} value={captionSize} onChange={(v) => void save({ captionSize: v })} />
           </Field>
-          <Field title="Caption font" hint="A popular sans-serif Google font. The title cards keep their own font." {...from("captionFont")}>
-            <FontField value={captionFont} onChange={(f) => void save({ captionFont: f })} />
-          </Field>
           </>
         ) : null}
+        <Field title="Font" hint="A popular sans-serif Google font, for the captions and the intro and outro cards (app name, tagline and link)." {...from("font")}>
+          <FontField value={font} onChange={(f) => void save({ font: f })} />
+        </Field>
         <Field title="Background" hint="Behind the title cards and around the frame. It takes your app's colour." {...from("background")}>
           <Cards
             label="Background"

@@ -1,5 +1,5 @@
 import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { BgStyle, fontFamily, mix, palette } from "./theme";
+import { BgStyle, mix, palette } from "./theme";
 
 export type App = {
   readonly name: string;
@@ -14,6 +14,7 @@ type Props = {
   readonly bg: BgStyle;
   readonly iconSrc: string | null;
   readonly variant: "intro" | "outro";
+  readonly font: string; // CSS family, the caption font
 };
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -66,7 +67,7 @@ export const Backdrop: React.FC<{ readonly color?: string; readonly style: BgSty
 };
 
 /** App icon in a white tile, or a monogram when there is none. */
-const Icon: React.FC<{ readonly app: App; readonly src: string | null; readonly size: number }> = ({ app, src, size }) => {
+const Icon: React.FC<{ readonly app: App; readonly src: string | null; readonly size: number; readonly font: string }> = ({ app, src, size, font }) => {
   const p = palette(app.color);
   return (
     <div
@@ -85,7 +86,7 @@ const Icon: React.FC<{ readonly app: App; readonly src: string | null; readonly 
       {src ? (
         <Img src={srcOf(src)} style={{ width: "72%", height: "72%", objectFit: "contain" }} />
       ) : (
-        <span style={{ fontFamily, fontWeight: 800, fontSize: size * 0.52, color: p.brand, lineHeight: 1 }}>{app.name.trim()[0]?.toUpperCase()}</span>
+        <span style={{ fontFamily: font, fontWeight: 800, fontSize: size * 0.52, color: p.brand, lineHeight: 1 }}>{app.name.trim()[0]?.toUpperCase()}</span>
       )}
     </div>
   );
@@ -119,7 +120,7 @@ const RevealText: React.FC<{ readonly text: string; readonly delay: number; read
 };
 
 /** Intro and outro card: icon, app name, tagline, and on the outro the link. */
-export const TitleCard: React.FC<Props> = ({ app, bg, iconSrc, variant }) => {
+export const TitleCard: React.FC<Props> = ({ app, bg, iconSrc, variant, font }) => {
   const frame = useCurrentFrame();
   const { fps, width, height, durationInFrames } = useVideoConfig(); // inside a Sequence: the card's own length
   const p = palette(bg.color ?? app.color); // text colours follow what it sits on
@@ -142,7 +143,7 @@ export const TitleCard: React.FC<Props> = ({ app, bg, iconSrc, variant }) => {
           justifyContent: "center",
           alignItems: "center",
           flexDirection: "column",
-          fontFamily,
+          fontFamily: font,
           color: p.text,
           textAlign: "center",
           padding: `0 ${80 * u}px`,
@@ -152,7 +153,7 @@ export const TitleCard: React.FC<Props> = ({ app, bg, iconSrc, variant }) => {
         }}
       >
         <div style={{ scale: String(0.55 + pop * 0.45), rotate: `${(1 - pop) * -10}deg`, opacity: Math.min(1, pop * 1.4), marginBottom: 52 * u }}>
-          <Icon app={app} src={iconSrc} size={176 * u} />
+          <Icon app={app} src={iconSrc} size={176 * u} font={font} />
         </div>
         <RevealText text={app.name} delay={nameDelay} stagger={1.4} style={{ fontSize: nameSize, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.02 }} />
         <div style={{ height: 8 * u, width: 140 * u * bar, borderRadius: 8 * u, background: p.text, opacity: 0.85 * bar, margin: `${34 * u}px 0 ${30 * u}px` }} />

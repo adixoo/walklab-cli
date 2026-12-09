@@ -32,7 +32,7 @@ Needs Node.js 22.13+ or 24+ (for the built-in SQLite).
 
 | Who | Does |
 |---|---|
-| **You**, in the dashboard | Projects, and for each one or for all of them: shape (16:9, 9:16, 1:1), length, frame, zoom, caption style, size and font (a short list of popular sans-serif Google fonts, downloaded once and then used offline), background, voice, music, recording browser, API keys |
+| **You**, in the dashboard | Projects, and for each one or for all of them: shape (16:9, 9:16, 1:1), length, frame, zoom, caption style and size, font (one font for the captions and the intro and outro cards; a short list of popular sans-serif Google fonts, downloaded once and then used offline), background, voice, music, recording browser, API keys |
 | **Your agent**, with walklab's commands | Builds the app, outlines pages to find selectors, writes the script, then runs voice, record, render and QA |
 | **walklab** | Production build, browser recording with loading time cut out, Remotion render |
 
@@ -79,7 +79,7 @@ version is current, plays any of them, and can **Restore** one (its script and s
 Build, voice, record and render remember what they last ran with. After a change, only the steps it affects are marked
 **Out of date**, with what changed, and **Update video** runs just those, in order:
 
-- Caption text, callouts, caption style, size or font, background, music, quality, zoom off or lighter: render only.
+- Caption text, callouts, caption style or size, font, background, music, quality, zoom off or lighter: render only.
 - A spoken line that changed: voice for that line, then render. If the line got longer than its step's time on screen,
   the recording is redone from that step.
 - A changed or added step: the recording is redone **from that step on**. walklab replays the steps before it off

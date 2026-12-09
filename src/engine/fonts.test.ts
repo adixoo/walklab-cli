@@ -13,8 +13,14 @@ test("only the caption fonts are fonts, and every one is a real Google family", 
 });
 
 test("withKnownFont drops a saved font that is no longer on the list and keeps everything else", () => {
-  assert.deepEqual(withKnownFont({ captionFont: "Archivo", zoom: "off" }), { zoom: "off" });
-  assert.deepEqual(withKnownFont({ captionFont: "Inter", zoom: "off" }), { captionFont: "Inter", zoom: "off" });
+  assert.deepEqual(withKnownFont({ font: "Archivo", zoom: "off" }), { zoom: "off" });
+  assert.deepEqual(withKnownFont({ font: "Inter", zoom: "off" }), { font: "Inter", zoom: "off" });
+});
+
+test("withKnownFont moves a font saved under its old name captionFont to font", () => {
+  assert.deepEqual(withKnownFont({ captionFont: "Lato", zoom: "off" }), { font: "Lato", zoom: "off" });
+  assert.deepEqual(withKnownFont({ captionFont: "Lato", font: "Inter" }), { font: "Inter" });
+  assert.deepEqual(withKnownFont({ captionFont: "Archivo" }), {});
 });
 
 test("googleFont downloads a family's files once, at the nearest weight, then reuses them", async (t) => {

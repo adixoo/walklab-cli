@@ -27,7 +27,7 @@ export function LivePreview({ settings, brand, title, caption }: Props) {
   const reduced = useReducedMotion();
   const captionStyle = (app.registry.captions.find((c) => c.id === settings.captionStyle) ?? app.registry.captions[0]).style as CaptionStyle;
   const bgStyle = (app.registry.backgrounds.find((b) => b.id === settings.background) ?? app.registry.backgrounds[0]).style as BgStyle;
-  const family = String(settings.captionFont ?? "Inter");
+  const family = String(settings.font ?? "Inter");
   const weight = captionStyle.fontWeight;
   const [font, setFont] = useState<FontInfo | null>(null);
   useEffect(() => {

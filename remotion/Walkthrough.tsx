@@ -11,7 +11,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { CaptionFont, Subtitles, TimelineStep } from "./Captions";
+import { CaptionFont, Subtitles, TimelineStep, useFonts } from "./Captions";
 import { DeviceFrame } from "./DeviceFrame";
 import { Highlight, Lit } from "./Highlight";
 import classicCaption from "../registry/captions/classic.json";
@@ -59,6 +59,7 @@ export type Props = {
   readonly outroMs: number;
   readonly captionStyle: CaptionStyle;
   readonly captionFont?: CaptionFont | null;
+  readonly cardFont?: CaptionFont[]; // the caption font at the title cards' weights
   readonly bgStyle: BgStyle;
   readonly timeline: Timeline;
 };
@@ -135,6 +136,7 @@ function musicVolume(frame: number, total: number, base: number, speech: [number
 export const WalkthroughVideo: React.FC<Props> = (props) => {
   const { settings, app, timeline, introMs, outroMs } = props;
   const { fps, durationInFrames } = useVideoConfig();
+  const cardFont = useFonts("card", props.cardFont ?? []);
   const introF = toFrames(introMs, fps);
   const recF = toFrames(timeline.durationMs, fps);
   const outroF = toFrames(outroMs, fps);
@@ -151,7 +153,7 @@ export const WalkthroughVideo: React.FC<Props> = (props) => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <Sequence name="Intro" durationInFrames={introF}>
-        <TitleCard app={app} bg={props.bgStyle} iconSrc={props.iconSrc} variant="intro" />
+        <TitleCard app={app} bg={props.bgStyle} iconSrc={props.iconSrc} variant="intro" font={cardFont} />
       </Sequence>
       {recF > 0 ? (
         <Sequence name="Walkthrough" from={introF} durationInFrames={recF}>
@@ -159,7 +161,7 @@ export const WalkthroughVideo: React.FC<Props> = (props) => {
         </Sequence>
       ) : null}
       <Sequence name="Outro" from={introF + recF} durationInFrames={outroF}>
-        <TitleCard app={app} bg={props.bgStyle} iconSrc={props.iconSrc} variant="outro" />
+        <TitleCard app={app} bg={props.bgStyle} iconSrc={props.iconSrc} variant="outro" font={cardFont} />
       </Sequence>
 
       {voices.map((v) => (
