@@ -52,7 +52,7 @@ export const LookPreview: React.FC<PreviewProps> = (p) => (
   <AbsoluteFill style={{ backgroundColor: "#000" }}>
     {p.frame === "plain" ? null : <Backdrop color={p.brand} style={p.bgStyle} />}
     <DeviceFrame frame={p.frame} screen={screenRect(p.aspect, p.frame)} title={p.title}>
-      {p.clip ? <Video src={p.clip.src} trimBefore={toFrames(p.clip.ms, PREVIEW_FPS)} muted style={{ width: "100%", height: "100%" }} /> : <SampleScreen brand={p.brand} />}
+      {p.clip ? <Video src={p.clip.src} trimBefore={toFrames(p.clip.ms, PREVIEW_FPS)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <SampleScreen brand={p.brand} />}
     </DeviceFrame>
     {p.captions === "off" ? null : (
       <Subtitles

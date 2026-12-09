@@ -77,6 +77,8 @@ function cameraAt(shots: Shot[], ms: number): Omit<Shot, "startMs" | "endMs"> | 
   return { scale: a.scale * (b.scale / a.scale) ** t, cx: a.cx + (b.cx - a.cx) * t, cy: a.cy + (b.cy - a.cy) * t };
 }
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+/** The point the camera centres on, kept where a view zoomed by s still covers the whole screen (full px across), so no edge shows. */
+const inView = (c: number, full: number, s: number) => Math.min(full - full / (2 * s), Math.max(full / (2 * s), c));
 const VOICE_DELAY_MS = 400;
 const DUCK = 0.3; // music level while someone speaks
 const DUCK_RAMP_FRAMES = 8;
@@ -202,7 +204,7 @@ const Recording: React.FC<Props> = ({ settings, app, url, timeline, bgStyle }) =
               width: "100%",
               height: "100%",
               transformOrigin: "0 0",
-              transform: cam ? `translate(${screen.w / 2 - cam.scale * cam.cx}px, ${screen.h / 2 - cam.scale * cam.cy}px) scale(${cam.scale})` : undefined,
+              transform: cam ? `translate(${screen.w / 2 - cam.scale * inView(cam.cx, screen.w, cam.scale)}px, ${screen.h / 2 - cam.scale * inView(cam.cy, screen.h, cam.scale)}px) scale(${cam.scale})` : undefined,
             }}
           >
             {timeline.segments.map((seg, i) => (
@@ -227,14 +229,17 @@ const Recording: React.FC<Props> = ({ settings, app, url, timeline, bgStyle }) =
 
 const JOIN_MS = 450;
 
-/** One stretch of the recording. Clips after a loading cut arrive with a short blur-and-settle. */
+/**
+ * One stretch of the recording. Clips after a loading cut arrive with a short blur-and-settle. It covers the screen: the
+ * recording's shape is off the screen's by under a pixel, which contain would leave as a hairline of the frame's background.
+ */
 const Clip: React.FC<{ readonly file: string; readonly srcMs: number; readonly fadeIn: boolean }> = ({ file, srcMs, fadeIn }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = fadeIn ? interpolate(frame, [0, toFrames(JOIN_MS, fps)], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) }) : 1;
   return (
     <AbsoluteFill style={{ opacity: t, filter: t < 1 ? `blur(${(1 - t) * 14}px)` : undefined, scale: String(1.035 - 0.035 * t) }}>
-      <Video src={staticFile(file)} trimBefore={toFrames(srcMs, fps)} muted style={{ width: "100%", height: "100%" }} />
+      <Video src={staticFile(file)} trimBefore={toFrames(srcMs, fps)} muted objectFit="cover" style={{ width: "100%", height: "100%" }} />
     </AbsoluteFill>
   );
 };

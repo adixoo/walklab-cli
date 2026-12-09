@@ -3,7 +3,7 @@
 // Writes <videoDir>/build/recording.mp4 and timeline.json (step times, captions, voice clips, zooms, pointer moves, clicks).
 // The pointer and click ripples are drawn in the page (page.ts) as the mouse moves, so they are part of the recording.
 // By default (Windows) it records the app's own window with walklab-capture (OS window capture, capture/): a steady 60 fps
-// from a headed Chrome or Edge window with no tab strip, on the real monitor, at the largest device scale that fits it
+// from a headed Chrome or Edge window with no tab strip, kept off-screen so the user cannot click it, at the largest device scale that fits the monitor
 // (up to 2x). Build capture/ first (WALKLAB_CAPTURE overrides the path).
 // --screencast, or when native capture cannot run here (not Windows, recorder not built, no Chrome/Edge, a desktop app, a
 // screen smaller than the page), records through Chrome's screencast instead: sharp JPEG frames at up to 60 fps and twice the
@@ -352,7 +352,7 @@ async function recordPass(dir: string, video: Video, voice: VoiceMap, headed: bo
     } else {
       await page.mouse.move(ptr.x, ptr.y);
     }
-    capture = native ? await startNativeCapture(page, framesDir) : await startCapture(context, page, framesDir);
+    capture = native ? await startNativeCapture(page, framesDir, captured) : await startCapture(context, page, framesDir);
     await page.waitForTimeout(100);
     const t0 = Date.now();
     ptr.t0 = t0;

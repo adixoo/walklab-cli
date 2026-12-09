@@ -1,7 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fitScale } from "./browser.js";
-import { trimStartMs } from "./capture-native.js";
+import { pageAreaProblem, trimStartMs } from "./capture-native.js";
+
+test("a page area within the frame line's pixels of the page is fine; one a browser bar cut down is an error", () => {
+  const page = { width: 1848, height: 972 };
+  assert.equal(pageAreaProblem({ width: 1848, height: 973 }, page), null);
+  assert.equal(pageAreaProblem({ width: 1846, height: 970 }, page), null);
+  assert.match(pageAreaProblem({ width: 1848, height: 912 }, page) ?? "", /browser bar or dialog/); // Brave's analytics bar
+});
 
 test("the native window is drawn as large as the work area allows, up to 2x", () => {
   const page = { width: 1680, height: 884 };

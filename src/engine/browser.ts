@@ -2,7 +2,7 @@
 import type { Browser, BrowserContext, Page } from "playwright-core";
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { listBrowsers, pickBrowser, type BrowserInfo } from "../core/browsers.js";
@@ -23,18 +23,32 @@ function browserPath(headed = false): string {
 
 export interface OpenedPage { browser: Pick<Browser, "close">; context: BrowserContext; page: Page }
 
-/** Chrome flags for a window nobody looks at: keep painting at full rate when covered. */
-const NATIVE_ARGS = ["--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding", "--disable-features=CalculateNativeWinOcclusion"];
+/**
+ * Chrome flags for a window nobody looks at: keep painting at full rate when covered or off-screen, and no sign-in or sync
+ * dialog over the page (Edge signs a fresh profile in to the Windows account and dims the page with one).
+ */
+const NATIVE_ARGS = ["--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding", "--disable-sync", "--disable-features=CalculateNativeWinOcclusion,msImplicitSignin"];
+/** A fresh profile's Local State that skips Brave's first-run analytics bar, which pushes the page down. Other browsers ignore it. */
+const LOCAL_STATE = JSON.stringify({ brave: { p3a: { notice_acknowledged: true, enabled: false } } });
+/**
+ * Where the recording window sits: off every monitor, so the user cannot click or cover it while it records. Windows Graphics
+ * Capture still gets every frame of a window off-screen (not of a minimized one).
+ * shortcut: assumes no monitors 20000 px left of the main one; upgrade: read the virtual screen bounds if that ever happens.
+ */
+const HIDDEN_X = -20000;
 
 /**
  * A headed app-mode window (no tab strip or address bar) in a throwaway profile; closing the returned browser deletes the profile.
  * Started by hand and attached over CDP: Playwright's persistent launch always adds a blank tab, which turns app mode off.
+ * visible puts it on the screen (for --headed); otherwise it opens off-screen.
  */
-async function launchAppWindow(scale: number, size?: { width: number; height: number }): Promise<{ browser: Pick<Browser, "close">; context: BrowserContext; page: Page }> {
+async function launchAppWindow(scale: number, size?: { width: number; height: number }, visible = false): Promise<{ browser: Pick<Browser, "close">; context: BrowserContext; page: Page }> {
   const { chromium } = await import("playwright-core");
   const dir = await mkdtemp(path.join(os.tmpdir(), "walklab-profile-"));
+  await writeFile(path.join(dir, "Local State"), LOCAL_STATE);
+  const left = visible ? 0 : HIDDEN_X;
   // The forced scale sets the pixel density (physical px = CSS px x scale); no viewport emulation, so the window keeps its own size.
-  const proc = spawn(browserPath(true), ["--app=data:text/html,", `--user-data-dir=${dir}`, "--remote-debugging-port=0", "--no-first-run", "--no-default-browser-check", `--force-device-scale-factor=${scale}`, "--window-position=0,0", ...NATIVE_ARGS], { stdio: "ignore" });
+  const proc = spawn(browserPath(true), ["--app=data:text/html,", `--user-data-dir=${dir}`, "--remote-debugging-port=0", "--no-first-run", "--no-default-browser-check", `--force-device-scale-factor=${scale}`, `--window-position=${left},0`, ...NATIVE_ARGS], { stdio: "ignore" });
   const exited = new Promise<void>((done) => proc.once("exit", () => done()));
   let browser: Browser | undefined;
   // Chrome is not Playwright's child here, so Ctrl+C or a crash of this process must close it ourselves.
@@ -62,7 +76,7 @@ async function launchAppWindow(scale: number, size?: { width: number; height: nu
     const context = browser.contexts()[0];
     const page = context.pages()[0] ?? (await context.waitForEvent("page"));
     await (await context.newCDPSession(page)).send("Page.setBypassCSP", { enabled: true }); // the page script adds inline styles
-    return await fitWindow({ browser: { close }, context, page }, size);
+    return await fitWindow({ browser: { close }, context, page }, left, size);
   } catch (err) {
     await close();
     throw err;
@@ -70,13 +84,13 @@ async function launchAppWindow(scale: number, size?: { width: number; height: nu
 }
 
 /** Grows the window by what the page falls short of size (title bar, borders), so the page area is exactly size. */
-async function fitWindow(opened: OpenedPage, size?: { width: number; height: number }): Promise<OpenedPage> {
+async function fitWindow(opened: OpenedPage, left: number, size?: { width: number; height: number }): Promise<OpenedPage> {
   const { context, page } = opened;
   if (!size) return opened;
   const cdp = await context.newCDPSession(page);
   const { windowId } = await cdp.send("Browser.getWindowForTarget");
   const resize = async (width: number, height: number): Promise<void> => {
-    await cdp.send("Browser.setWindowBounds", { windowId, bounds: { left: 0, top: 0, width, height } });
+    await cdp.send("Browser.setWindowBounds", { windowId, bounds: { left, top: 0, width, height } });
     await page.waitForTimeout(300);
   };
   // A fractional device scale rounds the window to whole device pixels, so some page sizes can't be hit and a correction can
@@ -129,7 +143,7 @@ export async function openPage(app: { cdp?: string } | null | undefined, viewpor
     await page.setViewportSize(viewport); // lays the page out at the video's size, whatever the window's size
     return { browser, context, page };
   }
-  if (native) return launchAppWindow(scale, viewport);
+  if (native) return launchAppWindow(scale, viewport, !headless);
   // The screencast captures at CSS size unless the whole browser is forced to the scale; the context setting alone is not enough.
   const browser = await chromium.launch({ executablePath: browserPath(), headless, args: scale === 1 ? [] : [`--force-device-scale-factor=${scale}`] });
   // bypassCSP: the recorder's page script (smooth scroll, pointer) adds inline styles that a strict CSP would block.

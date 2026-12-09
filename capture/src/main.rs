@@ -13,6 +13,8 @@ use windows::core::BOOL;
 use windows::Win32::Foundation::{HWND, LPARAM, POINT, RECT};
 use windows::Win32::Graphics::Dwm::{DWMWA_EXTENDED_FRAME_BOUNDS, DwmGetWindowAttribute};
 use windows::Win32::Graphics::Gdi::ClientToScreen;
+use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx};
+use windows::Win32::UI::Shell::{ITaskbarList, TaskbarList};
 use windows::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
 use windows::Win32::UI::WindowsAndMessaging::{EnumChildWindows, GetClassNameW, GetClientRect, GetWindowRect, IsIconic, SW_RESTORE, ShowWindow};
 use windows_capture::capture::{Context, GraphicsCaptureApiHandler};
@@ -41,10 +43,11 @@ fn client_in_frame(frame: RECT, origin: (i32, i32), size: (i32, i32)) -> Client 
     Client { x, y, width: size.0.min(fw - x), height: size.1.min(fh - y) }
 }
 
-/// Chrome paints a 1 px window-frame line over the left, right and bottom edge of its render widget; the page shows inside it.
-/// shortcut: the page's outermost 1 px there is dropped (the video is scaled up from the smaller crop, not padded); upgrade: none needed unless an app draws edge-to-edge content that matters.
+/// Chrome paints a 1 px line over every edge of its render widget: the window frame on the left, right and bottom, and the
+/// title bar's separator on top. The page shows inside them.
+/// shortcut: the page's outermost 1 px is dropped (the video is scaled up from the smaller crop, not padded); upgrade: none needed unless an app draws edge-to-edge content that matters.
 fn inside_frame_line(c: Client) -> Client {
-    Client { x: c.x + 1, y: c.y, width: (c.width - 2).max(0), height: (c.height - 1).max(0) }
+    Client { x: c.x + 1, y: c.y + 1, width: (c.width - 2).max(0), height: (c.height - 2).max(0) }
 }
 
 unsafe extern "system" fn find_page(h: HWND, out: LPARAM) -> BOOL {
@@ -219,6 +222,16 @@ impl GraphicsCaptureApiHandler for Rec {
     }
 }
 
+fn hide_taskbar_button(h: HWND) -> Result<(), Err> {
+    unsafe {
+        let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED); // already initialised is fine
+        let list: ITaskbarList = CoCreateInstance(&TaskbarList, None, CLSCTX_INPROC_SERVER)?;
+        list.HrInit()?;
+        list.DeleteTab(h)?;
+    }
+    Ok(())
+}
+
 fn arg(a: &[String], k: &str) -> Option<String> {
     a.iter().position(|x| x == k).and_then(|i| a.get(i + 1).cloned())
 }
@@ -234,6 +247,10 @@ fn run() -> Result<(), Err> {
     let out = arg(&a, "--out").ok_or("missing --out")?;
     let window = Window::from_contains_name(&title)?;
     let hwnd = window.as_raw_hwnd() as usize;
+    // walklab keeps the window off-screen; without its taskbar button too, the user has nothing to click that would minimize it.
+    if let Err(e) = hide_taskbar_button(HWND(hwnd as *mut c_void)) {
+        println!("{}", serde_json::json!({"event":"warning","message":format!("could not hide the window's taskbar button: {e}")}));
+    }
 
     let settings = Settings::new(
         window,
@@ -316,7 +333,7 @@ mod tests {
     #[test]
     fn page_area_leaves_out_chromes_frame_line() {
         let c = inside_frame_line(Client { x: 1, y: 31, width: 1680, height: 884 });
-        assert_eq!(c, Client { x: 2, y: 31, width: 1678, height: 883 });
+        assert_eq!(c, Client { x: 2, y: 32, width: 1678, height: 882 });
     }
 
     #[test]

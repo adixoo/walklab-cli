@@ -9,7 +9,7 @@ import readline from "node:readline";
 import type { Page } from "playwright-core";
 import { ROOT } from "../paths.js";
 import { recordingBrowser } from "./browser.js";
-import { RECORDING_FPS, TAB_TITLE, toMp4, type Capture } from "./capture.js";
+import { RECORDING_FPS, TAB_TITLE, toMp4, type Capture, type Pixels } from "./capture.js";
 
 const FLASH = "#ff00ff";
 const STEADY_MS = 1000; // the first frame arrives late and the encoder needs a moment before timing is steady
@@ -27,7 +27,7 @@ const isFlash = (rgb: string): boolean => parseInt(rgb.slice(0, 2), 16) >= 0xe0 
  */
 export function trimStartMs(csv: string, flashAt: number, t0: number): number {
   const row = csv.trim().split("\n").slice(1).map((l) => l.split(",")).find(([, rgb]) => isFlash(rgb));
-  if (!row) throw new Error("The capture never showed the sync flash, so its timing is unknown. The page may be hidden or minimized.");
+  if (!row) throw new Error("The capture never showed the sync flash, so its timing is unknown. The page may be minimized, or a browser dialog may cover it.");
   return Number(row[0]) + (t0 - flashAt);
 }
 
@@ -56,8 +56,19 @@ export function nativeProblem(desktopApp: boolean): string | null {
   return null;
 }
 
-/** Records the page's window (set page title -> find window) with walklab-capture. The page must be in a headed app window. */
-export async function startNativeCapture(page: Page, dir: string): Promise<Capture> {
+const PAGE_SLACK_PX = 3; // the recorder drops Chrome's 1 px frame line on each edge, and fractional scales round by a pixel
+
+/** Why the captured page area cannot be the page (a browser bar or dialog took part of it), or null when it is. */
+export function pageAreaProblem(client: { width: number; height: number }, expected: Pixels): string | null {
+  if (Math.abs(client.width - expected.width) <= PAGE_SLACK_PX && Math.abs(client.height - expected.height) <= PAGE_SLACK_PX) return null;
+  return `The recording window shows the page at ${client.width}x${client.height}, not ${expected.width}x${expected.height}: a browser bar or dialog is taking part of the window. Pick another recording browser in the dashboard (Google Chrome works best) and record again.`;
+}
+
+/**
+ * Records the page's window (set page title -> find window) with walklab-capture. The page must be in a headed app window.
+ * expected: the page's size in captured pixels; anything else stops the recording instead of saving a cropped, stretched one.
+ */
+export async function startNativeCapture(page: Page, dir: string, expected: Pixels): Promise<Capture> {
   const bin = captureBin();
   if (!existsSync(bin)) throw new Error(`Native capture needs ${bin}. Build it with npm run build:capture, or set WALKLAB_CAPTURE.`);
   const mp4 = path.join(dir, "native.mp4");
@@ -90,10 +101,15 @@ export async function startNativeCapture(page: Page, dir: string): Promise<Captu
   const started = waitFor("started", START_TIMEOUT_MS);
   const done = waitFor("done");
   const first = await started.catch(async (err: Error) => { await page.evaluate((t) => { document.title = t; }, title); throw err; });
+  const client = first.client as Client;
+  const wrong = pageAreaProblem(client, expected);
+  if (wrong) {
+    proc.kill();
+    throw new Error(wrong);
+  }
   await page.waitForTimeout(STEADY_MS);
   await page.evaluate((t) => { document.title = t; }, title);
   const flashAt = await flash(page);
-  const client = first.client as Client;
   console.log(`Native capture at ${first.width}x${first.height}, page area ${client.width}x${client.height} at ${client.x},${client.y}`);
   return {
     stop: async () => {
