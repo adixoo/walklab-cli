@@ -1,8 +1,10 @@
-// Voices to choose from, filtered by gender, type and name.
+// Voices to choose from, filtered by gender, type and name. Starred voices are kept in this browser and listed first.
 import { useEffect, useState } from "react";
+import { Star } from "lucide-react";
 import { Hint } from "@/components/common";
 import { Labelled, Pills } from "@/components/settings/controls";
 import { Input } from "@/components/ui/input";
+import { useStored } from "@/hooks/useStored";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { api } from "@/lib/api";
@@ -11,11 +13,15 @@ import type { Voice } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const ANY = "any";
+const FAVORITES = "Favorites";
 
 export function VoicePicker({ voices, selected, onPick }: { voices: Voice[]; selected: string; onPick: (voice: Voice) => void }) {
   const [gender, setGender] = useState("");
   const [type, setType] = useState(ANY);
   const [text, setText] = useState("");
+  const [favorites, setFavorites] = useStored<string[]>("walklab.voices.favorites", []);
+  const groupOf = (v: Voice): string => (favorites.includes(v.id) ? FAVORITES : v.group);
+  const toggleFavorite = (id: string) => setFavorites(favorites.includes(id) ? favorites.filter((f) => f !== id) : [...favorites, id]);
   const types = [...new Set(voices.flatMap((v) => v.style?.split(" · ") ?? []))].sort();
   const query = text.toLowerCase();
   const shown = voices.filter(
@@ -24,7 +30,7 @@ export function VoicePicker({ voices, selected, onPick }: { voices: Voice[]; sel
       (type === ANY || !types.includes(type) || !!v.style?.split(" · ").includes(type)) &&
       (!query || v.name.toLowerCase().includes(query) || v.id.toLowerCase().includes(query)),
   );
-  const groups = [...new Set(shown.map((v) => v.group))];
+  const groups = [...new Set(shown.map(groupOf))].sort((a, b) => Number(b === FAVORITES) - Number(a === FAVORITES));
 
   return (
     <div className="grid gap-3">
@@ -58,7 +64,7 @@ export function VoicePicker({ voices, selected, onPick }: { voices: Voice[]; sel
               <div key={g}>
                 <p className="mx-2 mt-2 mb-1 text-xs font-semibold text-muted-foreground">{g}</p>
                 {shown
-                  .filter((v) => v.group === g)
+                  .filter((v) => groupOf(v) === g)
                   .map((v) => (
                     <label key={v.id} className={cn("flex cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 rounded-sm p-2 text-sm [@media(hover:hover)]:hover:bg-card", v.id === selected && "bg-secondary [@media(hover:hover)]:hover:bg-secondary")}>
                       <input type="radio" name="voice-pick" className="accent-signal" checked={v.id === selected} onChange={() => onPick(v)} />
@@ -66,6 +72,19 @@ export function VoicePicker({ voices, selected, onPick }: { voices: Voice[]; sel
                       <span className="rounded-full border border-hairline px-2 py-px text-xs text-muted-foreground">
                         {v.gender ? `${v.gender[0].toUpperCase()}${v.gender.slice(1)}${v.genderFrom ? " (by name)" : ""}` : "Gender unknown"}
                       </span>
+                      <button
+                        type="button"
+                        aria-pressed={favorites.includes(v.id)}
+                        aria-label={`Favorite ${v.name}`}
+                        title={favorites.includes(v.id) ? "Remove from favorites" : "Add to favorites"}
+                        className={cn("ml-auto rounded-sm p-1 text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring [@media(hover:hover)]:hover:text-foreground", favorites.includes(v.id) && "text-signal")}
+                        onClick={(e) => {
+                          e.preventDefault(); // keep the click from picking the voice
+                          toggleFavorite(v.id);
+                        }}
+                      >
+                        <Star className="size-4" fill={favorites.includes(v.id) ? "currentColor" : "none"} aria-hidden />
+                      </button>
                       {v.style ? <span className="basis-full pl-[22px] text-[13px] text-muted-foreground">{v.style}</span> : null}
                     </label>
                   ))}
