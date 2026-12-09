@@ -65,13 +65,56 @@ then make a walkthrough video of this app with walklab.
 
 ## Quick start
 
-1. **Open the dashboard** in your app's folder: `walklab` (or `npx -y walklab`). It adds the folder as a project.
-2. **Pick the look** there if you like: shape, frame, captions, font, background, voice and music.
-3. **Ask your agent:** *"Make a walkthrough video of this app with walklab."*
+### For people
 
-The agent reads your app first, tells you what it thinks the app does and proposes one video: who it is for, the one
-job it follows and the screens it shows. It writes the script only after you agree, and voices, records or renders only
-after you approve the script.
+**Easiest:** open your agent (Claude Code, Codex, Cursor, ...) in your app's folder and paste this:
+
+```text
+Set up walklab for me:
+1. Install the walklab CLI: npm i -g walklab (on Windows PowerShell use npm.cmd), then check with walklab --version.
+2. Install the walklab skill. In Claude Code run:
+   claude plugin marketplace add adixoo/walklab-skill
+   claude plugin install walklab@walklab
+   For any other agent, follow https://github.com/adixoo/walklab-skill#readme
+3. Run walklab in this folder to open the dashboard.
+Then tell me when it's ready.
+```
+
+Restart the agent after it installs the skill, then ask it: *"Make a walkthrough video of this app with walklab."*
+
+**Or by hand:**
+
+1. Install [Node.js](https://nodejs.org) 22.13+ or 24+.
+2. Install walklab: `npm i -g walklab`
+3. Open your app's folder and run `walklab`. The dashboard opens.
+4. Pick a look (optional): shape, captions, voice, music.
+5. Ask your agent: *"Make a walkthrough video of this app with walklab."*
+6. Say yes to its plan, then to its script.
+7. Watch the video in the dashboard. To fix something, tell the agent or press **Update video**.
+
+### For AI agents: step by step
+
+Run every command in the app's folder. Each `walklab run` waits for its step and exits with code 1 if it fails.
+
+1. **Make sure walklab runs:** `walklab --version`. If it is missing, ask the user, then install it with
+   `npm i -g walklab` (on Windows PowerShell use `npm.cmd`), or use `npx -y walklab` for every command below.
+2. **Read the workflow:** `walklab help`. With the walklab skill installed, follow `SKILL.md` and its references instead.
+3. **See the project:** `walklab state` prints settings, script, steps (up to date or not), versions and styles as JSON.
+4. **Read the app's code.** Work out what it is, who uses it, the one job the video follows and the screen where that
+   job pays off.
+5. **Propose the video to the user** (who it is for, the job, the screens, the length) and **wait for their OK.**
+6. **Build the app:** `walklab run build`.
+7. **Outline each page** to find selectors: `walklab run snapshot --page settings --aspect 16:9` (write the page path without a leading slash; Git Bash
+   rewrites `/settings` into a folder path).
+8. **Write the script** (`video.json` format, see the skill's `references/script-format.md`) and save it:
+   `walklab script video.json` (or pipe it in with `walklab script -`). It is validated on save.
+9. **Time it:** `walklab run preview`. Show the user the script and **wait for their OK** before any voice or recording.
+10. **Make the video:** `walklab run make` runs voice, record and render, only the ones that are out of date.
+11. **Check it:** `walklab run qa` checks stills from the render. Tell the user the video is ready in the dashboard.
+12. **Fixes:** change the script (`walklab script ...`) or a setting (`walklab set captionSize=1.2`, add `--global` for
+    every project). Both reply with what is now out of date. Then `walklab run make` again. Never start over.
+
+If a command is interrupted, the step keeps running: `walklab job` waits for it and prints its output.
 
 ## Features
 
