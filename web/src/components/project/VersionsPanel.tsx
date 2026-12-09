@@ -1,6 +1,6 @@
 // The project's versions in a panel beside the page: what each was made from (build, script, voice, recording), with its
 // video, restore and delete, and the state of the steps that make the next one. It can be hidden and dragged wider; both are kept in this browser.
-import { useEffect, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { ChevronDown, PanelRightClose, PanelRightOpen } from "lucide-react";
 import { useStore } from "@/app/store";
 import { Hint, ToneBadge } from "@/components/common";
@@ -8,6 +8,7 @@ import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ScriptDialog } from "@/components/project/ScriptDialog";
 import { Button } from "@/components/ui/button";
 import { stepState, useVoiceOff } from "@/hooks/useRunStep";
+import { useStored } from "@/hooks/useStored";
 import { api } from "@/lib/api";
 import { FRAME_LABELS, VERSIONS_PANEL, VOICES } from "@/lib/constants";
 import { dateTime } from "@/lib/format";
@@ -16,20 +17,6 @@ import type { ProjectState, VersionDetail } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const clamp = (w: number): number => Math.min(VERSIONS_PANEL.max, Math.max(VERSIONS_PANEL.min, Math.round(w)));
-
-/** A value kept in localStorage, falling back when it is missing or unreadable. */
-function useStored<T>(key: string, fallback: T): [T, (v: T) => void] {
-  const [value, setValue] = useState<T>(() => {
-    try {
-      const saved = localStorage.getItem(key);
-      return saved === null ? fallback : (JSON.parse(saved) as T);
-    } catch {
-      return fallback;
-    }
-  });
-  useEffect(() => localStorage.setItem(key, JSON.stringify(value)), [key, value]);
-  return [value, setValue];
-}
 
 /** The panel's left edge: drag it, or focus it and use the arrow keys, to change the width. Double-click resets it. */
 function Resizer({ width, onWidth }: { width: number; onWidth: (w: number) => void }) {
