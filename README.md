@@ -21,6 +21,10 @@ That opens the dashboard and adds the folder as a project. Then give your agent 
 explains the commands, the workflow and the script format. The skill lives in its own folder, `walklab-skill`, whose
 README shows how to add it to Claude Code (as a plugin), Codex, Cursor and other agents.
 
+With the skill, the agent reads your app first, tells you what it thinks the app does and proposes one video: who it is
+for, the one job it follows and the screens it shows. It writes the script only after you agree, and voices, records or
+renders only after you approve the script. Agents without the skill get a short version of this in `walklab help`.
+
 Then ask your agent: *"Make a walkthrough video of this app with walklab."*
 
 Installing globally (`npm i -g walklab`, or pnpm, yarn or bun) makes later starts instant, because the

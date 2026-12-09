@@ -24,7 +24,14 @@ For AI agents, run in the app's folder (the walklab skill explains the workflow 
   walklab run <step> [--force]        run a step and wait for it: build, snapshot, preview, voice, record, render, qa, make
               [--page p] [--aspect a] snapshot only: the page to outline and its shape
   walklab job [id]                    wait for a job (the latest by default) and print its output
-  walklab restore <n>                 bring back version n's script and settings`;
+  walklab restore <n>                 bring back version n's script and settings
+
+Making a video (the short version of the skill's workflow)
+  1. Read the app: what it is, who uses it, the one job the video follows, the screen where that job pays off
+  2. Tell the user what the app does and propose the video (who it is for, the job, the screens, the length); wait for their OK
+  3. run build, snapshot each page for selectors, write the script, save it with "walklab script", run preview
+  4. Show the user the script and wait for their OK before voice, record or make
+  Lines say what the viewer gets, not what the screen is: "You see who still owes you", not "This is the clients page"`;
 
 const argv = process.argv.slice(2);
 const portAt = argv.indexOf("--port");

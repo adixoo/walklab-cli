@@ -97,7 +97,7 @@ export async function runAgent(command: string, args: string[]): Promise<void> {
         throw new Error(`Could not read the script from ${file === "-" ? "stdin" : file}: ${(err as Error).message}`);
       }
       await call(":project/script", { method: "PUT", body: script });
-      console.log(`Saved. For a new script, run "walklab run preview" to see it timed before recording. ${await whatChanged()}`);
+      console.log(`Saved. For a new script, run "walklab run preview" to see it timed, and show it to the user before voice or record. ${await whatChanged()}`);
       return;
     }
     case "run": {
