@@ -1,7 +1,8 @@
 # walklab
 
 Turn your web app into a narrated walkthrough video. You pick the look in a local dashboard; your AI agent writes the
-script and runs the steps over MCP. Works with Claude Code, Cursor, Windsurf, Codex or any MCP client.
+script and runs the steps with walklab's commands. Works with Claude Code, Codex, Cursor or any agent that can run
+terminal commands.
 
 ```
  intro card  →  your app, recorded in a browser frame  →  outro card
@@ -16,22 +17,11 @@ In your app's folder:
 npx walklab
 ```
 
-That opens the dashboard and adds the folder as a project. Then connect your agent once:
-
-```sh
-claude mcp add walklab -- npx -y walklab mcp
-```
-
-Other agents take the same command in their MCP settings:
-
-```json
-{ "mcpServers": { "walklab": { "command": "npx", "args": ["-y", "walklab", "mcp"] } } }
-```
+That opens the dashboard and adds the folder as a project. Then give your agent the **walklab skill** once: it
+explains the commands, the workflow and the script format. The skill lives in its own folder, `walklab-skill`, whose
+README shows how to add it to Claude Code (as a plugin), Codex, Cursor and other agents.
 
 Then ask your agent: *"Make a walkthrough video of this app with walklab."*
-
-Or let your agent do the setup: ask it to *"Install walklab by following its INSTALL.md"*. [INSTALL.md](INSTALL.md) tells
-AI apps how to register walklab in Claude Code, Cursor, Windsurf, VS Code, Codex, Gemini CLI and Claude Desktop.
 
 Installing globally (`npm i -g walklab`, or pnpm, yarn or bun) makes later starts instant, because the
 first `npx` run downloads Remotion and its renderer (a few hundred MB).
@@ -43,11 +33,11 @@ Needs Node.js 22.13+ or 24+ (for the built-in SQLite).
 | Who | Does |
 |---|---|
 | **You**, in the dashboard | Projects, and for each one or for all of them: shape (16:9, 9:16, 1:1), length, frame, zoom, caption style, size and font (a short list of popular sans-serif Google fonts, downloaded once and then used offline), background, voice, music, recording browser, API keys |
-| **Your agent**, over MCP | Builds the app, outlines pages to find selectors, writes the script, then runs voice, record, render and QA |
+| **Your agent**, with walklab's commands | Builds the app, outlines pages to find selectors, writes the script, then runs voice, record, render and QA |
 | **walklab** | Production build, browser recording with loading time cut out, Remotion render |
 
-One background server runs the dashboard for all your projects, and every agent's MCP server talks to it, so a
-choice you make in the dashboard is what the agent sees, and the other way round.
+One background server runs the dashboard for all your projects, and every agent command talks to it, so a choice
+you make in the dashboard is what the agent sees, and the other way round.
 
 ### Projects and settings
 
@@ -77,7 +67,7 @@ script and voice clips, adjusted to how fast this app went in the steps already 
 typical speeds and then follow this computer's own renders.
 
 The project page's **Preview** plays the video at once with Remotion's player: nothing is encoded. It follows every
-change to the script or settings, so a caption fix shows up without a new render. Agents use `open_preview` to open it
+change to the script or settings, so a caption fix shows up without a new render. Agents open it with `walklab`
 and ask which quality to render at.
 
 ### Versions and out-of-date steps
@@ -97,8 +87,8 @@ Build, voice, record and render remember what they last ran with. After a change
   If the app looks different there (its data changed, say), it records everything again.
 - A new shape or frame, or a deeper zoom than the recording is sharp for: a full new recording.
 
-A step started on its own that is already up to date is skipped (agents can pass `force`; the dashboard's step buttons
-always run). Agents see the same in `get_state`, and `save_script` / `update_settings` reply with what is now out of
+A step started on its own that is already up to date is skipped (agents can pass `--force`; the dashboard's step buttons
+always run). Agents see the same in `walklab state`, and `walklab script` / `walklab set` reply with what is now out of
 date, so a fix never means starting over.
 
 ### Files in your project
@@ -130,25 +120,26 @@ the video's page, walklab falls back to the headless recording above.
 ## Commands
 
 ```
-walklab [folder]          open the dashboard; the folder (or an app in this folder) is added as a project
-walklab mcp [folder]      MCP server for agents (stdio), for that folder's project
-walklab doctor            check Node, browsers and API keys
-walklab stop              stop the background server
-walklab serve             run the server in the foreground (debugging; --port N)
+walklab [folder]                    open the dashboard; the folder (or an app in this folder) is added as a project
+walklab doctor                      check Node, browsers and API keys
+walklab stop                        stop the background server
+walklab serve                       run the server in the foreground (debugging; --port N)
 ```
 
-### MCP tools
+For agents, run in the app's folder:
 
-| Tool | Does |
-|---|---|
-| `open_dashboard` | Opens the dashboard in the user's browser |
-| `get_state` | Settings, script, styles, browsers, which keys are set, jobs, latest video, versions, which steps are out of date, predicted length and render times |
-| `open_preview` | Opens the project in the dashboard, whose player plays the video before paying for a render |
-| `update_settings` | Changes this project's settings, or the global ones with `scope: "global"` |
-| `save_script` | Validates and saves the video script |
-| `run_step` | Starts `make` (only the out-of-date steps), `build`, `snapshot`, `preview`, `voice`, `record`, `render`, `qa` or `browser` |
-| `job_status` | State and recent output of a step |
-| `restore_version` | Puts back an earlier version's script and settings |
+```
+walklab state                       settings, script, steps (up to date or not), versions, styles, as JSON
+walklab set key=value... [--global] change settings (null removes a project override)
+walklab script <file | ->           validate and save the video script
+walklab run <step> [--force]        run a step and wait for it: build, snapshot (--page p --aspect a), preview,
+                                    voice, record, render, qa, or make (only the out-of-date steps)
+walklab job [id]                    wait for a job (the latest by default) and print its output
+walklab restore <n>                 bring back version n's script and settings
+```
+
+`set`, `script` and `restore` reply with the steps that are now out of date. `run` exits with code 1 when the step
+fails; if the command is stopped, the step keeps running and `walklab job` waits for it again.
 
 ## Styles
 
@@ -173,7 +164,7 @@ npm run dev -- serve --port 4848
 
 - `src/cli.ts`: commands
 - `src/server/`: dashboard server and request guard
-- `src/mcp/`: MCP tools
+- `src/agent.ts`: the agent commands
 - `src/core/`: SQLite store (projects, settings, versions), key store, browsers, jobs, versions and out-of-date steps, style registry
 - `src/engine/`: build, snapshot, voice, record, render and QA steps
 - `capture/`: Rust window recorder, the default way to record on Windows (the npm package ships it prebuilt as `capture/bin/walklab-capture.exe`; from source, run `npm run build:capture`, which needs Rust. Without it, or with `record.js --screencast`, walklab uses Chrome's screencast)

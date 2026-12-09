@@ -70,7 +70,7 @@ walklab, not the agent, decides what reruns, from the difference between the old
      `voice.json` instead of `timeline.json`.
   2. **Answer the agent with the plan:** `save_script` and `update_settings` reply with what changed and what will
      run, e.g. `step 3 caption → voice (1 line), render · skipped: build, record`. `get_state` shows the same.
-  3. **`make` step** (MCP `run_step make`, dashboard "Update video"): runs exactly that list in order and nothing
+  3. **`make` step** (`walklab run make`, dashboard "Update video"): runs exactly that list in order and nothing
      else. A tracked step that is up to date is skipped when started on its own too, unless `force: true`.
   4. **Partial re-record from step N:** replay steps 1..N−1 fast (no capture, no pointer glide, no holds) to reach the
      same app state, then capture from step N and splice onto the old recording at step N's start, with the existing
@@ -95,7 +95,7 @@ walklab, not the agent, decides what reruns, from the difference between the old
      | High | full | 30 or 60 | crf 14, JPEG 95 | final |
 
      Dashboard: the Render button opens a small confirm with quality, fps, predicted length (item 6) and
-     estimated render time (from this machine's last render speed). MCP: `run_step render` requires `quality`, and
+     estimated render time (from this machine's last render speed). CLI: `walklab run render` requires `quality`, and
      the description tells the agent to ask the user and offer the studio preview first.
 
 ## 6. Predict the video length
@@ -126,7 +126,7 @@ walklab, not the agent, decides what reruns, from the difference between the old
 
 - **Exists already:** caption styles and backgrounds are JSON presets in `registry/` drawn by fixed Remotion
   components; the agent only writes `video.json` and never writes video code.
-- **Fix:** add size (7) and font (8) to the same preset system, and state in the MCP guide that the agent must pick
+- **Fix:** add size (7) and font (8) to the same preset system, and state in the walklab skill that the agent must pick
   presets and never write or edit Remotion code.
 
 ## 10. Use AI only when needed
@@ -135,7 +135,7 @@ walklab, not the agent, decides what reruns, from the difference between the old
   1. Settings-only changes need no agent: the dashboard's "Update video" (`make`) runs what the classifier (item 4)
      lists, on its own.
   2. Paid voice (TTS) only for lines whose text or voice changed (cache exists), never when voice is off.
-  3. MCP guide: on a fix request, edit only the part that is wrong, save, then run `make`; don't rewrite the
+  3. walklab skill: on a fix request, edit only the part that is wrong, save, then run `make`; don't rewrite the
      script, re-outline pages or rerun steps by hand.
 
 ## 11. Smooth pointer and recording (pointer stays in the page)

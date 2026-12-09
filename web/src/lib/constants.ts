@@ -6,7 +6,6 @@ export const POLL_MS = 1500;
 /** The versions panel's width in px: what it starts at, and how far it can be dragged. */
 export const VERSIONS_PANEL = { width: 360, min: 280, max: 640, step: 16 };
 export const SAMPLE = "Track every order in one place";
-export const MCP_COMMAND = "claude mcp add walklab -- npx -y walklab mcp";
 
 export const ASPECTS: Record<string, string> = { "16:9": "YouTube & web", "9:16": "Shorts, Reels, TikTok", "1:1": "Square posts" };
 export const FRAME_LABELS: Record<string, string> = { plain: "No frame", browser: "Browser", app: "App window", laptop: "Laptop", desktop: "Desktop" };
@@ -31,4 +30,4 @@ export const DEFAULT_VOICE: Record<string, string> = { sarvam: "shubh", elevenla
 export const SARVAM_LANGS = ["en-IN", "hi-IN", "bn-IN", "ta-IN", "te-IN", "kn-IN", "ml-IN", "mr-IN", "gu-IN", "pa-IN", "od-IN"];
 
 /** Names the project and its folder, so an agent opened somewhere else still knows which app is meant. */
-export const agentPrompt = (p: ProjectRow): string => `Make a walkthrough video of my app "${p.name}" (folder: ${p.path}) with walklab.`;
+export const agentPrompt = (p: ProjectRow): string => `Make a walkthrough video of my app "${p.name}" (folder: ${p.path}) with walklab. Run "walklab help" first if you have no walklab skill.`;

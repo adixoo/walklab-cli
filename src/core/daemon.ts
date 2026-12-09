@@ -1,4 +1,4 @@
-// One dashboard server per user for all projects. The CLI, the MCP server and the browser find it through a lock file.
+// One dashboard server per user for all projects. The CLI and the browser find it through a lock file.
 import { spawn } from "node:child_process";
 import { readFileSync, rmSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";

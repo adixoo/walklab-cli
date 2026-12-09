@@ -49,7 +49,7 @@ export function currentScript(project: string, settings: Settings): Settings | n
 /** Re-applies the settings to video.json before each run, so dashboard changes always win. */
 export function syncScript(project: string, settings: Settings): void {
   const script = currentScript(project, settings);
-  if (!script) throw new Error("No script yet. Ask your AI agent to write one (MCP tool save_script).");
+  if (!script) throw new Error("No script yet. Ask your AI agent to write one and save it with: walklab script <file>");
   writeJson(videoFile(project), script);
 }
 

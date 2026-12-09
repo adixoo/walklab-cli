@@ -2,7 +2,7 @@
    white pill buttons, one blue signal colour for focus and links, a gradient spotlight used once. Dark only. */
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import "./shadcn.css";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
 

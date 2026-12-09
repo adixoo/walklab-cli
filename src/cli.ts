@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// walklab: open the dashboard, run the MCP server, or check this machine.
+// walklab: open the dashboard, make videos from an AI agent's commands, or check this machine.
 import { existsSync } from "node:fs";
 import path from "node:path";
 
@@ -13,12 +13,18 @@ const HELP = `walklab — turn your web app into a narrated walkthrough video
 
 Usage
   walklab [ui] [folder]     open the dashboard; a folder (or an app in this folder) is added as a project
-  walklab mcp [folder]      run the MCP server for AI agents (stdio), for this folder's project
   walklab doctor            check Node, browsers and API keys
   walklab stop              stop the dashboard server
   walklab serve             run the dashboard server in the foreground (debugging; --port N)
 
-Add it to an agent:  claude mcp add walklab -- npx -y walklab mcp`;
+For AI agents, run in the app's folder (the walklab skill explains the workflow and the script format)
+  walklab state                       settings, script, steps (up to date or not), versions, styles, as JSON
+  walklab set key=value... [--global] change settings, e.g. aspect=9:16 captionSize=1.2 (null removes a project override)
+  walklab script <file | ->           save the video script (video.json format)
+  walklab run <step> [--force]        run a step and wait for it: build, snapshot, preview, voice, record, render, qa, make
+              [--page p] [--aspect a] snapshot only: the page to outline and its shape
+  walklab job [id]                    wait for a job (the latest by default) and print its output
+  walklab restore <n>                 bring back version n's script and settings`;
 
 const argv = process.argv.slice(2);
 const portAt = argv.indexOf("--port");
@@ -50,9 +56,14 @@ async function main(): Promise<void> {
       process.on("SIGTERM", stop);
       return;
     }
-    case "mcp": {
-      const { runMcp } = await import("./mcp/server.js");
-      await runMcp(rest[0] ? folder(rest[0]) : null);
+    case "state":
+    case "set":
+    case "script":
+    case "run":
+    case "job":
+    case "restore": {
+      const { runAgent } = await import("./agent.js");
+      await runAgent(command, rest);
       return;
     }
     case "stop": {
