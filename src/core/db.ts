@@ -138,14 +138,19 @@ export class Store {
     return row ? toVersion(row) : null;
   }
 
-  /** Adds the next version (v1, v2, ...) after the highest one left, and returns its number. video(number) names its file. */
-  addVersion(projectId: number, script: Settings, inputs: Settings, note: string, video: (number: number) => string | null): number {
+  /** Adds the next version (v1, v2, ...) after the highest one left, and returns its number. video(number) names its file. inputs: null until it is rendered. */
+  addVersion(projectId: number, script: Settings, inputs: Settings | null, note: string, video: (number: number) => string | null): number {
     const last = this.db.prepare("SELECT MAX(number) AS n FROM versions WHERE project_id = ?").get(projectId) as { n: number | null };
     const number = (last.n ?? 0) + 1;
     this.db
       .prepare("INSERT INTO versions (project_id, number, created_at, script, inputs, note, video) VALUES (?, ?, ?, ?, ?, ?, ?)")
-      .run(projectId, number, Date.now(), JSON.stringify(script), JSON.stringify(inputs), note, video(number));
+      .run(projectId, number, Date.now(), JSON.stringify(script), inputs && JSON.stringify(inputs), note, video(number));
     return number;
+  }
+
+  /** Gives a version saved before it was rendered its render inputs and video. */
+  setVideo(projectId: number, number: number, inputs: Settings, video: string): void {
+    this.db.prepare("UPDATE versions SET inputs = ?, video = ? WHERE project_id = ? AND number = ?").run(JSON.stringify(inputs), video, projectId, number);
   }
 
   deleteVersion(projectId: number, number: number): void {

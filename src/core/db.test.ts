@@ -75,3 +75,15 @@ test("an older video.json's captionFont reads as font", () => {
   writeFileSync(path.join(project, ".walklab", "video.json"), JSON.stringify({ url: "/", settings: { captionFont: "Lato", zoom: "off" } }));
   assert.deepEqual(readScript(project)?.settings, { font: "Lato", zoom: "off" });
 });
+
+test("a version saved before its render gets its video later", () => {
+  const store = new Store(":memory:");
+  const p = store.addProject("/apps/shop", "shop");
+  const n = store.addVersion(p.id, { url: "a" }, null, "First version", () => null);
+  assert.equal(store.version(p.id, n)?.inputs, null);
+  assert.equal(store.version(p.id, n)?.video, null);
+  store.setVideo(p.id, n, { recording: "abc" }, "v1.mp4");
+  assert.deepEqual(store.version(p.id, n)?.inputs, { recording: "abc" });
+  assert.equal(store.version(p.id, n)?.video, "v1.mp4");
+  assert.equal(store.versions(p.id).length, 1);
+});

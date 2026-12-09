@@ -190,6 +190,12 @@ export async function serve(port: number | null = null): Promise<Running> {
     return r;
   };
 
+  /** Saves the script and settings as a new version (no video yet) as soon as they differ from every saved version. */
+  const saveDraft = (p: Project, next: Settings) => {
+    const all = store.versions(p.id);
+    if (!all.some((v) => same(v.script, next))) store.addVersion(p.id, next, null, versionNote(all[0]?.script, next), () => null);
+  };
+
   /** Remembers what a step ran with; a finished render also becomes the next version, with its own copy of the video. */
   const finished = (p: Project, job: Job, inputs: Settings | null) => {
     if (job.state !== "done" || !inputs) return;
@@ -200,7 +206,10 @@ export async function serve(port: number | null = null): Promise<Running> {
       const script = readScript(p.path);
       const { output } = JSON.parse(readFileSync(path.join(work, "build", "props.json"), "utf8")) as { output: string };
       if (!script || !existsSync(output)) return;
-      const n = store.addVersion(p.id, script, inputs, versionNote(store.versions(p.id)[0]?.script, script), (number) => keepVideo(work, output, number));
+      // The version saved when the script changed to this one gets the video; otherwise the render is a new version.
+      const draft = store.versions(p.id).find((v) => !v.video && same(v.script, script));
+      if (draft) store.setVideo(p.id, draft.number, inputs, keepVideo(work, output, draft.number));
+      const n = draft?.number ?? store.addVersion(p.id, script, inputs, versionNote(store.versions(p.id)[0]?.script, script), (number) => keepVideo(work, output, number));
       job.log.push(`Saved as version v${n}`);
     } catch (err) {
       job.log.push(`✗ Could not save the version: ${(err as Error).message}`);
@@ -232,6 +241,7 @@ export async function serve(port: number | null = null): Promise<Running> {
     const next = currentScript(p.path, settings); // what the next run will use
     const work = workDir(p.path);
     const runs = store.runs(p.id);
+    if (next) saveDraft(p, next);
     const renderNow = next && stepInputs("render", next, work);
     const versions = store.versions(p.id).map(({ script, inputs, video, ...v }) => ({
       ...v,
