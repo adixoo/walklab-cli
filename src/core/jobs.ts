@@ -54,6 +54,40 @@ export function appendLog(log: string[], text: string, max = LOG_LINES): void {
   if (log.length > max) log.splice(0, log.length - max);
 }
 
+/** One stage of a render as Remotion reports it: "Rendering frames ━━━ 41/463 3s remaining", "Encoding video ━━━ 40/463". */
+export type ProgressStage = { readonly label: string; readonly fraction: number; readonly frames: string | null; readonly remaining: string | null };
+/** percent: of the whole export, from the slowest stage so far. */
+export type JobProgress = { readonly percent: number; readonly stages: ProgressStage[] };
+
+// "1m 3s remaining" (Remotion now), "time remaining: 7s" (older Remotion).
+const REMAINING = /(\d+[hms](?:\s*\d+[hms])*)\s+remaining|time remaining:\s*(\d+[hms](?:\s*\d+[hms])*)/;
+// Frames rendered, then encoded. Remotion words the line differently by version and terminal, so the label is fixed.
+const STAGES = [
+  ["Rendering frames", /^Render(ing|ed)\b/],
+  ["Encoding video", /^(Encod|Mux)(ing|ed)\b/],
+] as const;
+
+/** A render's progress from its log: the newest line of each stage, frames rendered and encoded. Null before any. */
+export function progressOf(log: readonly string[]): JobProgress | null {
+  const stages: ProgressStage[] = [];
+  for (const [label, pattern] of STAGES) {
+    const line = log.findLast((l) => pattern.test(l.trim()))?.trim();
+    if (!line) continue;
+    const count = /(\d+)\s*\/\s*(\d+)/.exec(line);
+    const finished = !count && /^(Rendered|Encoded|Muxed)\b/.test(line); // "Rendered frames ━━━ 4521ms"
+    if (!count && !finished) continue;
+    const [done, total] = count ? [Number(count[1]), Number(count[2])] : [1, 1];
+    stages.push({
+      label,
+      fraction: total ? Math.min(1, done / total) : 0,
+      frames: count ? `${done}/${total}` : null,
+      remaining: REMAINING.exec(line)?.slice(1).find(Boolean) ?? null,
+    });
+  }
+  if (!stages.length) return null;
+  return { percent: Math.floor(100 * Math.min(...stages.map((s) => s.fraction))), stages };
+}
+
 /** force: run a tracked step even when it is up to date. */
 export type StepArgs = { readonly aspect?: string; readonly page?: string; readonly force?: boolean };
 

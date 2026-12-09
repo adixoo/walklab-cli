@@ -5,13 +5,14 @@ import { Hint } from "@/components/common";
 import { AspectArt, CaptionArt, FrameArt, ZoomArt } from "@/components/illustrations";
 import { Card as Panel, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import { Cards, Field, Labelled, Pills } from "@/components/settings/controls";
 import { FontField } from "@/components/settings/FontField";
 import { ElevenLabsPicker, VoicePicker } from "@/components/settings/VoicePicker";
 import { api } from "@/lib/api";
-import { ASPECTS, CAPTION_SIZES, CAPTION_SPOTS, DEFAULT_BRAND, DEFAULT_VOICE, FRAME_LABELS, LENGTHS, SAMPLE, SARVAM_LANGS, VOICES, ZOOMS } from "@/lib/constants";
+import { ASPECTS, CAPTION_SIZES, CAPTION_SPOTS, DEFAULT_BRAND, DEFAULT_VOICE, FRAME_LABELS, LENGTH_RANGE, LENGTHS, SAMPLE, SARVAM_LANGS, VOICES, ZOOMS } from "@/lib/constants";
 import { webFont } from "@/lib/fonts";
 import { fail, notify } from "@/lib/notify";
 import { backdropCss, captionCss } from "@/lib/preview";
@@ -100,17 +101,15 @@ export function SettingsForm({ scope }: { scope: Scope }) {
         <Field title="Auto zoom" hint="The camera pushes in on whatever is clicked or pointed at, then pulls back." {...from("zoom")}>
           <Cards label="Auto zoom" cards={Object.entries(ZOOMS).map(([v, label]) => ({ value: v, label, art: <ZoomArt zoom={v} /> }))} value={value<string>("zoom")} onChange={(v) => void save({ zoom: v })} />
         </Field>
-        <Field title="Length" hint="Auto fits the script. A limit makes the agent cut lines until it fits." {...from("maxSeconds")}>
-          <Pills label="Length" choices={LENGTHS.map(([v, label]) => ({ value: v, label }))} value={value<number | null>("maxSeconds")} onChange={(v) => void save({ maxSeconds: v })} />
+        <Field title="Length" hint={`Auto fits the script. A limit makes the agent cut lines until it fits. Your own limit can be ${LENGTH_RANGE.min} to ${LENGTH_RANGE.max} seconds.`} {...from("maxSeconds")}>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Pills label="Length" choices={LENGTHS.map(([v, label]) => ({ value: v, label }))} value={value<number | null>("maxSeconds")} onChange={(v) => void save({ maxSeconds: v })} />
+            <CustomLength key={String(value("maxSeconds"))} value={value<number | null>("maxSeconds")} onCommit={(v) => void save({ maxSeconds: v })} />
+          </div>
         </Field>
-        <div className="grid grid-cols-2 gap-x-5 border-t border-hairline-soft pt-[15px] max-[810px]:grid-cols-1 [&>fieldset]:border-t-0 [&>fieldset]:pt-0">
-          <Field title="File" {...from("format")}>
-            <Pills label="File" choices={[{ value: "mp4", label: "MP4" }, { value: "webm", label: "WebM" }, { value: "gif", label: "GIF" }]} value={value<string>("format")} onChange={(v) => void save({ format: v })} />
-          </Field>
-          <Field title="Smoothness" {...from("fps")}>
-            <Pills label="Smoothness" choices={[{ value: 30, label: "30 fps" }, { value: 60, label: "60 fps · slower" }]} value={value<number>("fps")} onChange={(v) => void save({ fps: v })} />
-          </Field>
-        </div>
+        <Field title="Smoothness" {...from("fps")}>
+          <Pills label="Smoothness" choices={[{ value: 30, label: "30 fps" }, { value: 60, label: "60 fps" }]} value={value<number>("fps")} onChange={(v) => void save({ fps: v })} />
+        </Field>
       </Section>
 
       <Section title="Look">
@@ -277,6 +276,40 @@ const MockScreen = () => (
     <span className="absolute top-[18%] right-[40%] left-[8%] h-[10%] rounded-[3px] bg-[#d9dde3] shadow-[0_14px_0_-1px_#eceef1,0_26px_0_-1px_#eceef1]" />
   </span>
 );
+
+/** A length limit of your own, in seconds, saved when you leave the box or press Enter. Out-of-range values snap to the nearest limit. */
+function CustomLength({ value, onCommit }: { value: number | null; onCommit: (seconds: number) => void }) {
+  const initial = value === null || LENGTHS.some(([v]) => v === value) ? "" : String(value);
+  const [text, setText] = useState(initial);
+  const commit = () => {
+    const n = Math.round(Number(text));
+    if (!text.trim() || !Number.isFinite(n)) return setText(initial);
+    const seconds = Math.min(LENGTH_RANGE.max, Math.max(LENGTH_RANGE.min, n));
+    setText(String(seconds));
+    if (seconds !== value) onCommit(seconds);
+  };
+  return (
+    <InputGroup className="h-10 w-32 rounded-full">
+      <InputGroupInput
+        type="number"
+        inputMode="numeric"
+        min={LENGTH_RANGE.min}
+        max={LENGTH_RANGE.max}
+        step={1}
+        placeholder="Custom"
+        aria-label={`Custom length in seconds, ${LENGTH_RANGE.min} to ${LENGTH_RANGE.max}`}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        onBlur={commit}
+        onKeyDown={(e) => e.key === "Enter" && commit()}
+        className="pl-4"
+      />
+      <InputGroupAddon align="inline-end" className="pr-4">
+        s
+      </InputGroupAddon>
+    </InputGroup>
+  );
+}
 
 /** A text box saved when you leave it or press Enter. */
 function CommitInput({ initial, placeholder, onCommit }: { initial: string; placeholder?: string; onCommit: (value: string) => void }) {

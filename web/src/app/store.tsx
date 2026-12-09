@@ -17,6 +17,9 @@ type Store = {
   /** The job whose output the log shows; null: the newest. */
   watchedJob: string | null;
   setWatchedJob: (id: string | null) => void;
+  /** The version whose video and details are shown; null: the current one. */
+  shownVersion: number | null;
+  setShownVersion: (n: number | null) => void;
   serverStopped: boolean;
 };
 
@@ -36,6 +39,7 @@ export function StoreProvider({ locked, loading, children }: { locked: ReactNode
   const [project, setProject] = useState<ProjectState | null>(null);
   const [projectMissing, setProjectMissing] = useState(false);
   const [watchedJob, setWatchedJob] = useState<string | null>(null);
+  const [shownVersion, setShownVersion] = useState<number | null>(null);
   const [serverStopped, setServerStopped] = useState(false);
   const route = useRoute();
   const projectId = route.page === "project" ? route.id : null;
@@ -65,6 +69,7 @@ export function StoreProvider({ locked, loading, children }: { locked: ReactNode
   // A new project on screen: load it now, and follow the newest job again.
   useEffect(() => {
     setWatchedJob(null);
+    setShownVersion(null);
     setProjectMissing(false);
     if (projectId === null) return setProject(null);
     void loadProject(projectId);
@@ -86,7 +91,7 @@ export function StoreProvider({ locked, loading, children }: { locked: ReactNode
   if (phase.kind === "error") return <p className="p-10 text-destructive">{phase.message}</p>;
   const shown = project && project.project.id === projectId ? project : null;
   return (
-    <StoreContext.Provider value={{ app: phase.app, setApp, refreshApp, project: shown, setProject, projectMissing, watchedJob, setWatchedJob, serverStopped }}>
+    <StoreContext.Provider value={{ app: phase.app, setApp, refreshApp, project: shown, setProject, projectMissing, watchedJob, setWatchedJob, shownVersion, setShownVersion, serverStopped }}>
       {children}
     </StoreContext.Provider>
   );

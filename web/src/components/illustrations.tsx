@@ -127,37 +127,6 @@ export function CaptionArt({ position }: { position: string }) {
   );
 }
 
-/** Icons for the steps of making a video. */
-export function StepArt({ step }: { step: string }) {
-  const parts: Record<string, ReactNode> = {
-    build: <path d="M8 24l8-16 8 16M11 18h10" {...LINE} />,
-    preview: (
-      <>
-        <rect x={8} y={5} width={16} height={22} rx={2} {...LINE} />
-        <path d="M12 11h8M12 15h8M12 19h5" {...LINE} />
-      </>
-    ),
-    voice: <path d="M6 16v0M10 12v8M14 8v16M18 11v10M22 14v4M26 16v0" {...LINE} strokeWidth={2} />,
-    record: (
-      <>
-        <circle cx={16} cy={16} r={10} {...LINE} />
-        <circle cx={16} cy={16} r={5} fill={ACCENT} />
-      </>
-    ),
-    render: (
-      <>
-        <rect x={5} y={8} width={22} height={16} rx={3} {...LINE} />
-        <path d="M14 12.5l5 3.5-5 3.5z" fill="currentColor" />
-      </>
-    ),
-  };
-  return (
-    <Art w={32} h={32}>
-      {parts[step]}
-    </Art>
-  );
-}
-
 const FOLDER = "M10 20a4 4 0 0 1 4-4h14l5 5h23a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z";
 const Folder = (props: SVGProps<SVGPathElement>) => <path d={FOLDER} {...LINE} {...props} />;
 

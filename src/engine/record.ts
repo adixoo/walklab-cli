@@ -8,14 +8,12 @@
 // --screencast, or when native capture cannot run here (not Windows, recorder not built, no Chrome/Edge, a desktop app, a
 // screen smaller than the page), records through Chrome's screencast instead: sharp JPEG frames at up to 60 fps and twice the
 // screen's CSS size, timestamped.
-// --tab-capture (prototype) records with Chrome's own tab capture and MediaRecorder instead: a steady 60 fps, like browser
-// screen recorders. It needs Chrome, Edge or Brave (set WALKLAB_BROWSER), not the headless shell, and always runs headless.
 // --from=N keeps the recording of the steps before step N and records from step N on: the earlier steps are replayed
 // quickly, off camera, to bring the app to the same screen, and the new part is joined on. If the screen there does not match
 // the earlier recording (an app whose data changed), it records everything instead.
-// Usage: node record.js <videoDir> [--headed] [--screencast | --tab-capture] [--from=N]
+// Usage: node record.js <videoDir> [--headed] [--screencast] [--from=N]
 import { spawnSync } from "node:child_process";
-import { createWriteStream, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { runMain } from "./main.js";
@@ -23,7 +21,7 @@ import type { BrowserContext, Page } from "playwright-core";
 import { REMOTION_CLI as CLI } from "../paths.js";
 import { startApp, tauriApp } from "./app.js";
 import { openPage, pickScale } from "./browser.js";
-import { RECORDING_FPS, TAB_TITLE, toMp4, type Capture, type Pixels } from "./capture.js";
+import { RECORDING_FPS, toMp4, type Capture, type Pixels } from "./capture.js";
 import { nativeProblem, startNativeCapture } from "./capture-native.js";
 import { arc, PAGE_SCRIPT } from "./page.js";
 import { applyCuts, CAPTURE_SCALE, highlightFor, moveFps, recordingSize, restFor, screenFor, sharpZoomOf, sourceAt, spliceTimeline, TAIL_MS, typeDelay, validateVideo, wantsHighlight, zoomsFor, type Aim, type Highlight, type Move, type Click, type Span, type Step, type Timeline, type TimelineStep, type Video, type VoiceMap } from "./plan.js";
@@ -42,12 +40,6 @@ const HOVER_STEP_MS = 40; // real mouse moves during a glide: enough for hover e
 const DWELL_MS = 250; // the pointer rests on the target before pressing, so the viewer sees where it landed
 const CLICK_ZOOM_MS = 600; // a click that replaces the screen pulls the zoom out this soon after, to show the new screen whole
 const BUSY = '[aria-busy="true"]'; // pages that mark loading this way get it cut even without network requests
-const RECORDER_URL = "http://walklab-recorder.localhost/"; // served by the recorder itself: *.localhost is a secure context
-const TAB_BITRATE = 40e6;
-// VP9 first: Chrome's H.264 MediaRecorder ignores the bitrate and leaves smudges where the pointer moved.
-const TAB_TYPES = ["video/webm;codecs=vp9", "video/webm;codecs=vp8"];
-/** Browser flags for tab capture: pick the tab by title and skip the share prompt. */
-export const TAB_CAPTURE_ARGS = [`--auto-select-tab-capture-source-by-title=${TAB_TITLE}`, "--auto-accept-this-tab-capture"];
 
 interface Net { quietSince: number; busy: () => boolean }
 /** The recording's pointer and what it logged: moves, clicks and the waits to cut, on the clock that starts at t0. */
@@ -104,63 +96,6 @@ async function startCapture(context: BrowserContext, page: Page, dir: string): P
       if (rate) console.log(`Pointer moves captured at ${rate.avg.toFixed(0)} fps on average, ${rate.min.toFixed(0)} fps at the slowest (${RECORDING_FPS} is perfectly smooth)`);
       console.log(`Encoding ${frames.length} frames...`);
       encode(frames, t0, durationMs, RECORDING_FPS, size, out, path.join(dir, "list.txt"));
-    },
-  };
-}
-
-/**
- * Prototype: a second tab records the app tab with getDisplayMedia and MediaRecorder, the way browser screen recorders do.
- * Chrome's capture pipeline delivers every frame the tab paints at a steady rate, with no per-frame round trip.
- */
-async function startTabCapture(context: BrowserContext, page: Page, dir: string, size: Pixels): Promise<Capture> {
-  const rec = await context.newPage();
-  await rec.route(RECORDER_URL, (r) => r.fulfill({ contentType: "text/html", body: "<title>walklab recorder</title>" }));
-  await rec.goto(RECORDER_URL);
-  const file = path.join(dir, "tab.webm");
-  const out = createWriteStream(file);
-  await rec.exposeFunction("__walklabChunk", (b64: string) => { out.write(Buffer.from(b64, "base64")); });
-  await page.bringToFront();
-  const title = await page.title();
-  await page.evaluate((t) => { document.title = t; }, TAB_TITLE);
-  const cdp = await context.newCDPSession(rec);
-  // getDisplayMedia needs a user gesture; Runtime.evaluate can grant one.
-  const res = await cdp.send("Runtime.evaluate", {
-    userGesture: true,
-    awaitPromise: true,
-    returnByValue: true,
-    expression: `(async () => {
-      const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: ${RECORDING_FPS}, width: ${size.width}, height: ${size.height} }, audio: false, selfBrowserSurface: "exclude" });
-      const track = stream.getVideoTracks()[0];
-      track.contentHint = "detail";
-      const mimeType = ${JSON.stringify(TAB_TYPES)}.find((m) => MediaRecorder.isTypeSupported(m));
-      if (!mimeType) throw new Error("this browser cannot record VP9 or VP8 video");
-      const r = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: ${TAB_BITRATE} });
-      let sent = Promise.resolve(); // chunks go out one at a time, in order
-      r.ondataavailable = (e) => { sent = sent.then(async () => {
-        const b = new Uint8Array(await e.data.arrayBuffer());
-        let s = "";
-        for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
-        await window.__walklabChunk(btoa(s));
-      }); };
-      window.__walklabStop = () => new Promise((done) => { r.onstop = () => sent.then(done); r.stop(); });
-      return new Promise((started) => { r.onstart = () => started({ startedAt: Date.now(), width: track.getSettings().width, height: track.getSettings().height }); r.start(1000); });
-    })()`,
-  });
-  await page.evaluate((t) => { document.title = t; }, title);
-  if (res.exceptionDetails) throw new Error(`Tab capture failed: ${res.exceptionDetails.exception?.description ?? res.exceptionDetails.text}. It needs Chrome, Edge or Brave (WALKLAB_BROWSER), not the headless shell.`);
-  const { startedAt, width, height } = res.result.value as { startedAt: number; width: number; height: number };
-  // A visible window (e.g. a desktop app) is clamped to the monitor; capturing it would crop the page and change its shape.
-  if (width !== size.width || height !== size.height) throw new Error(`Tab capture came out ${width}x${height}, not ${size.width}x${size.height}: the window is smaller than the video. Record without --tab-capture.`);
-  console.log(`Tab capture at ${width}x${height}`);
-  return {
-    stop: async () => {
-      await rec.evaluate(() => (window as unknown as { __walklabStop: () => Promise<void> }).__walklabStop());
-      await new Promise((done) => out.end(done));
-    },
-    save: (t0, durationMs, mp4, size) => {
-      console.log("Encoding the tab capture...");
-      const sec = (ms: number): string => (Math.max(0, ms) / 1000).toFixed(3);
-      toMp4(["-i", file, "-ss", sec(t0 - startedAt), "-t", sec(durationMs)], RECORDING_FPS, size, mp4);
     },
   };
 }
@@ -358,7 +293,7 @@ async function dropUnused(build: string, timeline: Timeline): Promise<void> {
  * Records the video, or from step `from` (0-based) on when an earlier recording of the steps before it exists.
  * Returns false when a partial re-record found a different screen where it would join, so nothing was written.
  */
-async function recordPass(dir: string, video: Video, voice: VoiceMap, headed: boolean, tabCapture: boolean, nativeScale: number | null, resume: { from: number; old: Timeline } | null): Promise<boolean> {
+async function recordPass(dir: string, video: Video, voice: VoiceMap, headed: boolean, nativeScale: number | null, resume: { from: number; old: Timeline } | null): Promise<boolean> {
   const build = path.join(dir, "build");
   const screen = screenFor(video.settings.aspect, video.settings.frame);
   const framesDir = path.join(build, ".frames");
@@ -374,7 +309,7 @@ async function recordPass(dir: string, video: Video, voice: VoiceMap, headed: bo
   const app = video.source ? await startApp(path.resolve(dir, video.source)) : null;
   const startUrl = app ? new URL(video.url, app.url).href : video.url;
   if (app) console.log(`Serving the production build (${app.kind}) at ${app.url}`);
-  const { browser, context, page } = await openPage(app, screen.viewport, { headless: !native && (tabCapture || !headed), scale, native, args: tabCapture ? TAB_CAPTURE_ARGS : [] }).catch((err) => { app?.stop(); throw err; });
+  const { browser, context, page } = await openPage(app, screen.viewport, { headless: !headed, scale, native }).catch((err) => { app?.stop(); throw err; });
   const steps: TimelineStep[] = [];
   const aims: Aim[] = [];
   const highlights: Highlight[] = [];
@@ -417,9 +352,7 @@ async function recordPass(dir: string, video: Video, voice: VoiceMap, headed: bo
     } else {
       await page.mouse.move(ptr.x, ptr.y);
     }
-    capture = native ? await startNativeCapture(page, framesDir)
-      : tabCapture ? await startTabCapture(context, page, framesDir, captured)
-      : await startCapture(context, page, framesDir);
+    capture = native ? await startNativeCapture(page, framesDir) : await startCapture(context, page, framesDir);
     await page.waitForTimeout(100);
     const t0 = Date.now();
     ptr.t0 = t0;
@@ -493,7 +426,7 @@ async function recordPass(dir: string, video: Video, voice: VoiceMap, headed: bo
 }
 
 /** Records the walkthrough. from (1-based) keeps the earlier recording of the steps before it when it can. */
-export async function record(videoDir: string, headed = false, tabCapture = false, from = 1, screencast = false): Promise<void> {
+export async function record(videoDir: string, headed = false, from = 1, screencast = false): Promise<void> {
   if (!videoDir) throw new Error("Usage: node record.js <videoDir>");
   const dir = path.resolve(videoDir);
   const build = path.join(dir, "build");
@@ -503,17 +436,17 @@ export async function record(videoDir: string, headed = false, tabCapture = fals
   if (video.settings.voice.provider !== "none" && !existsSync(voiceFile)) throw new Error("Voice is on but build/voice.json is missing. Run tts.js first.");
   const resume = await resumePoint(build, Math.min(from, video.steps.length) - 1);
   if (from > 1 && !resume) console.log("No earlier recording to continue from, so everything is recorded.");
-  // Native window capture unless the screencast or tab capture was asked for, or native cannot record here.
-  let why = screencast || tabCapture ? null : nativeProblem(!!video.source && !!tauriApp(path.resolve(dir, video.source)));
-  const fit = screencast || tabCapture || why ? null : await pickScale(screenFor(video.settings.aspect, video.settings.frame).viewport);
+  // Native window capture unless the screencast was asked for, or native cannot record here.
+  let why = screencast ? null : nativeProblem(!!video.source && !!tauriApp(path.resolve(dir, video.source)));
+  const fit = screencast || why ? null : await pickScale(screenFor(video.settings.aspect, video.settings.frame).viewport);
   if (fit !== null && fit < 1) why = "the screen is too small to show this video's page at full size";
   if (why) console.log(`Recording with the screencast: ${why}.`);
   const nativeScale = fit !== null && fit >= 1 ? fit : null;
-  if (await recordPass(dir, video, voice, headed, tabCapture, nativeScale, resume)) return;
-  if (!(await recordPass(dir, video, voice, headed, tabCapture, nativeScale, null))) throw new Error("Recording failed");
+  if (await recordPass(dir, video, voice, headed, nativeScale, resume)) return;
+  if (!(await recordPass(dir, video, voice, headed, nativeScale, null))) throw new Error("Recording failed");
 }
 
 runMain(import.meta.url, () => {
   const from = Number(process.argv.find((a) => a.startsWith("--from="))?.slice(7) ?? 1);
-  return record(process.argv[2], process.argv.includes("--headed"), process.argv.includes("--tab-capture"), Number.isInteger(from) && from > 0 ? from : 1, process.argv.includes("--screencast"));
+  return record(process.argv[2], process.argv.includes("--headed"), Number.isInteger(from) && from > 0 ? from : 1, process.argv.includes("--screencast"));
 });

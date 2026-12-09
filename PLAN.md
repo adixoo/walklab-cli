@@ -154,8 +154,7 @@ walklab, not the agent, decides what reruns, from the difference between the old
      recording, so it can never drift from the video.
   2. **Capture without drops:** ack each frame first, then write it with an async queue; JPEG quality 90.
      Log the number of frames received vs expected per second, so dropped frames show in the record output.
-  3. **Benchmark tab capture** (steady 60 fps, already built as `--tab-capture`) against the fixed screencast on a
-     sample app; make it the default when an installed Chrome/Edge is chosen if it is smoother.
+  3. ~~Benchmark tab capture~~: superseded by native window capture (`capture/`); the `--tab-capture` prototype is removed.
 
 ---
 

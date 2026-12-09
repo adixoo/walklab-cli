@@ -5,7 +5,7 @@ import path from "node:path";
 import { test } from "node:test";
 import type { Step } from "../engine/plan.js";
 import { Store } from "./db.js";
-import { changes, dropVideo, keepVideo, recordStatus, restoredOverrides, same, stepInputs, stepStatus, versionNote, videoPath } from "./versions.js";
+import { changes, dropVideo, keepVideo, recordStatus, restoredOverrides, same, stepInputs, stepStatus, versionDetail, versionNote, videoPath } from "./versions.js";
 
 const script = () => ({
   url: "/",
@@ -193,4 +193,18 @@ test("record: inputs saved before they were narrowed do not force a new recordin
   recorded(work);
   const old = { url: "/", steps: script().steps, aspect: "16:9", frame: "laptop", zoom: "subtle", voiceClips: "abc123" };
   assert.equal(recordStatus({ inputs: old, at: 1 }, script(), work).state, "ok");
+});
+
+test("versionDetail lists the scenes and voice, and whether its clips and recording are still on disk", () => {
+  const s = { ...script(), app: { name: "Shop" }, settings: { ...script().settings, voice: { provider: "piper", voice: "amy" } } };
+  const d = versionDetail(s, { recording: "aaa", voiceClips: "bbb" }, { recording: "aaa", voiceClips: "ccc" });
+  assert.equal(d.app, "Shop");
+  assert.deepEqual(d.scenes, s.steps);
+  assert.equal(d.intro, "Hi");
+  assert.equal(d.outro, null);
+  assert.deepEqual(d.voice, { provider: "piper", voice: "amy" });
+  assert.equal(d.recordingOnDisk, true);
+  assert.equal(d.voiceOnDisk, false, "the clips were made again since");
+  assert.equal(versionDetail(script(), null, { recording: "aaa" }).recordingOnDisk, false, "versions saved before inputs were kept");
+  assert.equal(versionDetail(script(), null, null).voice, null, "no voice");
 });

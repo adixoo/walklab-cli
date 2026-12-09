@@ -1,9 +1,9 @@
-// What every recorder (screencast, tab capture, native window capture) hands to record.ts, and the one encoder they share.
+// What every recorder (screencast, native window capture) hands to record.ts, and the one encoder they share.
 import { spawnSync } from "node:child_process";
 import { REMOTION_CLI as CLI } from "../paths.js";
 import type { Span } from "./plan.js";
 
-export const TAB_TITLE = "walklab-capture-target"; // the app tab carries this title while a recorder finds it (Chrome tab capture, native window capture)
+export const TAB_TITLE = "walklab-capture-target"; // the app tab carries this title while the native recorder finds its window
 // Fixed: the output frame rate (settings.fps) is Remotion's job; it samples recordings at 30 or 60.
 export const RECORDING_FPS = 60;
 const CRF = 12; // near-lossless; the final render compresses again

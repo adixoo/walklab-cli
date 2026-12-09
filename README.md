@@ -76,8 +76,8 @@ The length comes from the recording where it is still good. Steps that are not r
 script and voice clips, adjusted to how fast this app went in the steps already recorded. Render times start from
 typical speeds and then follow this computer's own renders.
 
-**Preview** opens the video in Remotion Studio: it plays at once and nothing is encoded. It stays open and follows
-every change to the script or settings, so a caption fix shows up without a new render. Agents use `open_preview`
+The project page's **Preview** plays the video at once with Remotion's player: nothing is encoded. It follows every
+change to the script or settings, so a caption fix shows up without a new render. Agents use `open_preview` to open it
 and ask which quality to render at.
 
 ### Versions and out-of-date steps
@@ -122,7 +122,7 @@ walklab records with Chrome Headless Shell when it is downloaded (one click in t
 also downloaded on the first render). Otherwise it uses an installed Chrome, Edge, Brave or Chromium. Safari and
 Firefox cannot be driven for recording; the dashboard lists them so you know why they are skipped.
 
-On Windows, when the window recorder in `capture/` is built and Chrome, Edge or Brave is installed, walklab records the
+On Windows, when Chrome, Edge or Brave is installed, walklab records the
 app in its own window instead, at a steady 60 fps: a browser window opens on your screen while it records. Leave it open
 and don't resize or minimize it. The page is drawn as large as the screen allows, up to 2×; if the screen is smaller than
 the video's page, walklab falls back to the headless recording above.
@@ -143,7 +143,7 @@ walklab serve             run the server in the foreground (debugging; --port N)
 |---|---|
 | `open_dashboard` | Opens the dashboard in the user's browser |
 | `get_state` | Settings, script, styles, browsers, which keys are set, jobs, latest video, versions, which steps are out of date, predicted length and render times |
-| `open_preview` | Opens the video in Remotion Studio in the browser, before paying for a render |
+| `open_preview` | Opens the project in the dashboard, whose player plays the video before paying for a render |
 | `update_settings` | Changes this project's settings, or the global ones with `scope: "global"` |
 | `save_script` | Validates and saves the video script |
 | `run_step` | Starts `make` (only the out-of-date steps), `build`, `snapshot`, `preview`, `voice`, `record`, `render`, `qa` or `browser` |
@@ -176,7 +176,7 @@ npm run dev -- serve --port 4848
 - `src/mcp/`: MCP tools
 - `src/core/`: SQLite store (projects, settings, versions), key store, browsers, jobs, versions and out-of-date steps, style registry
 - `src/engine/`: build, snapshot, voice, record, render and QA steps
-- `capture/`: Rust window recorder, the default way to record on Windows (build it with `cargo build --release`; without it, or with `record.js --screencast`, walklab uses Chrome's screencast)
+- `capture/`: Rust window recorder, the default way to record on Windows (the npm package ships it prebuilt as `capture/bin/walklab-capture.exe`; from source, run `npm run build:capture`, which needs Rust. Without it, or with `record.js --screencast`, walklab uses Chrome's screencast)
 - `remotion/`: the video scenes
 - `web/`: the dashboard (React 19, Tailwind, shadcn/ui components in `web/src/components/ui`, Motion); `npm run build` bundles it into `web/dist` with Vite
 

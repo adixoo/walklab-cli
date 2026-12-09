@@ -118,10 +118,9 @@ export async function pickScale(viewport: { width: number; height: number }): Pr
 /**
  * A page at the given CSS-pixel size: in the app's own desktop window when it was started as one (app.cdp),
  * otherwise in a fresh local browser. browser.close() leaves the app running; stop it with app.stop().
- * scale renders the page at that many device pixels per CSS pixel (the layout keeps the viewport's CSS size);
- * args are extra flags for a fresh browser.
+ * scale renders the page at that many device pixels per CSS pixel (the layout keeps the viewport's CSS size).
  */
-export async function openPage(app: { cdp?: string } | null | undefined, viewport: { width: number; height: number }, { headless = true, scale = 1, args = [], native = false }: { headless?: boolean; scale?: number; args?: string[]; native?: boolean } = {}): Promise<OpenedPage> {
+export async function openPage(app: { cdp?: string } | null | undefined, viewport: { width: number; height: number }, { headless = true, scale = 1, native = false }: { headless?: boolean; scale?: number; native?: boolean } = {}): Promise<OpenedPage> {
   const { chromium } = await import("playwright-core");
   if (app?.cdp) {
     const browser = await chromium.connectOverCDP(app.cdp);
@@ -132,7 +131,7 @@ export async function openPage(app: { cdp?: string } | null | undefined, viewpor
   }
   if (native) return launchAppWindow(scale, viewport);
   // The screencast captures at CSS size unless the whole browser is forced to the scale; the context setting alone is not enough.
-  const browser = await chromium.launch({ executablePath: browserPath(), headless, args: [...(scale === 1 ? [] : [`--force-device-scale-factor=${scale}`]), ...args] });
+  const browser = await chromium.launch({ executablePath: browserPath(), headless, args: scale === 1 ? [] : [`--force-device-scale-factor=${scale}`] });
   // bypassCSP: the recorder's page script (smooth scroll, pointer) adds inline styles that a strict CSP would block.
   const context = await browser.newContext({ viewport, deviceScaleFactor: scale, bypassCSP: true });
   return { browser, context, page: await context.newPage() };

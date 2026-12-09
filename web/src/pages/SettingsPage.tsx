@@ -157,7 +157,7 @@ function KeysPanel() {
 function GlobalPreview() {
   const { app } = useStore();
   const settings = { ...app.defaults, ...app.global };
-  return <LivePreview settings={settings} brand={DEFAULT_BRAND} title={settings.frame === "app" ? "Your app" : "your-app.com"} caption={null} clip={null} />;
+  return <LivePreview settings={settings} brand={DEFAULT_BRAND} title={settings.frame === "app" ? "Your app" : "your-app.com"} caption={null} />;
 }
 
 export function SettingsPage() {

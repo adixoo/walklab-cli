@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { appendLog } from "./jobs.js";
+import { appendLog, progressOf } from "./jobs.js";
 
 test("a progress line replaces the previous one of its kind", () => {
   const log: string[] = [];
@@ -41,4 +41,20 @@ test("an up-to-date step is skipped unless forced, and make runs nothing when ev
   while (make.state === "running") await new Promise((r) => setTimeout(r, 10));
   assert.equal(make.state, "done");
   assert.deepEqual(make.log, ["✓ Build the app: up to date, skipped", "– Make the voice: voice is off, skipped", "✓ Record: up to date, skipped", "✓ Render: up to date, skipped", "✓ The video is up to date"]);
+});
+
+test("progressOf reads Remotion's render and encode lines, newest first, and takes the slower one", () => {
+  assert.equal(progressOf(["Bundling code ━━━ 45%", "▶ Render"]), null, "no frames yet");
+  const p = progressOf(["Rendering frames ━━━━━━━━━━ 100/400 1m 3s remaining", "Encoding video ━━━━━━━━━━  80/400", "Rendering frames ━━━━━━━━━━ 200/400 40s remaining"]);
+  assert.deepEqual(p, {
+    percent: 20,
+    stages: [
+      { label: "Rendering frames", fraction: 0.5, frames: "200/400", remaining: "40s" },
+      { label: "Encoding video", fraction: 0.2, frames: "80/400", remaining: null },
+    ],
+  });
+  const done = progressOf(["Rendered frames ━━━━━━━━━━ 4521ms", "Encoding video ━━━━━━━━━━ 390/400"]);
+  assert.equal(done?.stages[0].fraction, 1, "a finished stage shows its time instead of frames");
+  assert.equal(done?.percent, 97);
+  assert.equal(progressOf(["Rendered 3/463, time remaining: 7s"])?.stages[0].remaining, "7s", "the older line format");
 });

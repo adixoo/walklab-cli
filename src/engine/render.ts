@@ -78,7 +78,7 @@ export function fromScript(timeline: Timeline, video: Video, voice: VoiceMap): T
   };
 }
 
-/** What the Remotion composition gets, written to build/props.json. The studio preview reads the same file. */
+/** What the Remotion composition gets, written to build/props.json. The dashboard's player gets the same props. */
 export async function writeProps(dir: string) {
   const build = path.join(dir, "build");
   const video = validateVideo(await readJson(path.join(dir, "video.json")));

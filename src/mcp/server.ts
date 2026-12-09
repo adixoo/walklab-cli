@@ -157,13 +157,15 @@ export async function runMcp(folder: string | null): Promise<void> {
     {
       title: "Preview the video",
       description:
-        "Opens the video in Remotion Studio in the user's browser: it plays at once and nothing is encoded, so it is cheap. Needs a recording. It updates by itself as the script or settings change. Before a render, open it, tell the user the length and render times from get_state estimate, and ask which quality to render at (draft, standard, high: set with update_settings quality) before running make or render.",
+        "Opens this project in the dashboard, whose player plays the video at once from the recording: nothing is encoded, so it is cheap. Needs a recording. It follows the script and settings as they change. Before a render, open it, tell the user the length and render times from get_state estimate, and ask which quality to render at (draft, standard, high: set with update_settings quality) before running make or render.",
       inputSchema: {},
     },
     async () => {
-      const { url } = await call<{ url: string }>(":project/preview", { method: "POST" });
-      await openUrl(url);
-      return text(`The preview is open at ${url}. Ask the user whether it looks right and which quality to render at.`);
+      await call(":project/props"); // fails with the reason (no recording yet) before anything opens
+      const { lock, id } = await project();
+      const url = dashboardUrl(lock, id);
+      if (!(await openUrl(url))) return text(`Could not open a browser here. Ask the user to open ${url} and play the preview.`);
+      return text("The preview is open in the dashboard. Ask the user whether it looks right and which quality to render at.");
     },
   );
 

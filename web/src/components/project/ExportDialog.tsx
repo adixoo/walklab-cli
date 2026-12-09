@@ -1,30 +1,34 @@
-// Asked when the video is about to be made: which quality, with how long each takes on this computer.
+// Asked when the video is about to be made: which quality, with how long each takes on this computer, and which file type.
 import { useEffect, useState } from "react";
-import { Hint } from "@/components/common";
+import { Pills } from "@/components/settings/controls";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { QUALITY } from "@/lib/constants";
+import { FORMATS, QUALITY } from "@/lib/constants";
 import { clock, roughly } from "@/lib/format";
-import type { ProjectState, Quality } from "@/lib/types";
+import type { Format, ProjectState, Quality } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const WHAT: Record<Quality, string> = {
-  draft: "Half size at 30 fps. To check the video quickly.",
+const WHAT: Partial<Record<Quality, string>> = {
   standard: "Full size. Good for sharing.",
   high: "Full size, finest detail. The largest file.",
 };
 
-/** open: the step to run once a quality is picked (null: closed). */
-export function ExportDialog({ state, step, onClose, onExport }: { state: ProjectState; step: string | null; onClose: () => void; onExport: (quality: Quality) => void }) {
-  const current = (state.settings.quality as Quality | undefined) ?? "standard";
+export function ExportDialog({ state, open, onClose, onExport }: { state: ProjectState; open: boolean; onClose: () => void; onExport: (quality: Quality, format: Format) => void }) {
+  const saved = state.settings.quality as Quality | undefined;
+  const current = QUALITY.some(([q]) => q === saved) ? saved! : "standard"; // a project last exported as draft starts at standard
+  const currentFormat = (state.settings.format as Format | undefined) ?? "mp4";
   const [quality, setQuality] = useState<Quality>(current);
+  const [format, setFormat] = useState<Format>(currentFormat);
   useEffect(() => {
-    if (step) setQuality(current); // each export starts from the last quality used
-  }, [step]); // eslint-disable-line react-hooks/exhaustive-deps -- only when it opens
+    if (!open) return;
+    // each export starts from the last quality and file type used
+    setQuality(current);
+    setFormat(currentFormat);
+  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps -- only when it opens
   const est = state.estimate;
 
   return (
-    <Dialog open={!!step} onOpenChange={(open) => !open && onClose()}>
+    <Dialog open={open} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Export video</DialogTitle>
@@ -42,9 +46,12 @@ export function ExportDialog({ state, step, onClose, onExport }: { state: Projec
             </label>
           ))}
         </div>
-        {step === "make" ? <Hint>Steps that are out of date run first; the quality only changes the last step.</Hint> : null}
+        <div className="grid gap-2">
+          <span className="text-sm font-semibold">File</span>
+          <Pills label="File" choices={FORMATS.map(([value, label]) => ({ value, label }))} value={format} onChange={setFormat} />
+        </div>
         <DialogFooter>
-          <Button variant="default" onClick={() => onExport(quality)}>
+          <Button variant="default" onClick={() => onExport(quality, format)}>
             Export
           </Button>
         </DialogFooter>

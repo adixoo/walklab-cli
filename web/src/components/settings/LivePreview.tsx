@@ -1,4 +1,4 @@
-// A few seconds of the video as these settings make it, played by the video's own components (remotion/Preview.tsx).
+// A few seconds of a sample screen as these settings make it, played by the video's own components (remotion/Preview.tsx).
 import { useEffect, useState } from "react";
 import { Player } from "@remotion/player";
 import { useReducedMotion } from "motion/react";
@@ -18,14 +18,11 @@ type Props = {
   title: string;
   /** The first caption of the project's script; the sample line without one. */
   caption: string | null;
-  clip: PreviewProps["clip"];
-  /** The recording was made for other settings (shape or frame), so it sits differently until it is recorded again. */
-  recordStale?: boolean;
 };
 
 const frames = Math.round((PREVIEW_MS / 1000) * PREVIEW_FPS);
 
-export function LivePreview({ settings, brand, title, caption, clip, recordStale }: Props) {
+export function LivePreview({ settings, brand, title, caption }: Props) {
   const { app } = useStore();
   const reduced = useReducedMotion();
   const captionStyle = (app.registry.captions.find((c) => c.id === settings.captionStyle) ?? app.registry.captions[0]).style as CaptionStyle;
@@ -54,7 +51,7 @@ export function LivePreview({ settings, brand, title, caption, clip, recordStale
     brand,
     title,
     caption: caption ?? SAMPLE,
-    clip,
+    clip: null,
   };
 
   return (
@@ -80,8 +77,7 @@ export function LivePreview({ settings, brand, title, caption, clip, recordStale
             acknowledgeRemotionLicense
           />
         </div>
-        <Hint>{clip ? "Your recording with these settings, drawn by the same code as the video." : "A sample screen with these settings. A project shows its own app once it is recorded."}</Hint>
-        {clip && recordStale ? <Hint warn>These settings need a new recording; until then your app may not fill the frame. Update video records it again.</Hint> : null}
+        <Hint>A sample screen with these settings, drawn by the same code as the video.</Hint>
       </CardContent>
     </Card>
   );

@@ -41,8 +41,6 @@ export async function api<T>(route: string, method = "GET", body?: unknown): Pro
 }
 
 /** A project's recording (a file in its build folder), as a full address for the live preview's player. */
-export const recordingUrl = (project: number, file: string): string => `${location.origin}/api/projects/${project}/recording/${file}?token=${encodeURIComponent(token)}`;
 
-/** A project's video, for a video element (it cannot send headers, so the token goes in the address). */
-export const videoUrl = (project: number, version?: number, stamp?: number): string =>
-  `/api/projects/${project}/output${version ? `/${version}` : ""}?token=${encodeURIComponent(token)}${stamp ? `&v=${stamp}` : ""}`;
+/** Where a project's build files are served, for Remotion's staticFile(). The token is in the path: staticFile() adds the file name after it. */
+export const buildFilesBase = (project: number): string => `/api/projects/${project}/files/${encodeURIComponent(token)}`;

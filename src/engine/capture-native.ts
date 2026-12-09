@@ -45,13 +45,13 @@ const flash = (page: Page): Promise<number> => page.evaluate((color) => new Prom
   requestAnimationFrame(tick);
 }), FLASH);
 
-const captureBin = (): string => process.env.WALKLAB_CAPTURE ?? path.join(ROOT, "capture", "target", "release", "walklab-capture.exe");
+const captureBin = (): string => process.env.WALKLAB_CAPTURE ?? path.join(ROOT, "capture", "bin", "walklab-capture.exe"); // shipped in the npm package; npm run build:capture makes it
 
 /** Why native capture cannot record here, or null when it can. desktopApp: the video records a desktop (Tauri) app's own window. */
 export function nativeProblem(desktopApp: boolean): string | null {
   if (process.platform !== "win32") return "native capture is Windows-only for now";
   if (desktopApp) return "native capture does not record desktop app windows yet";
-  if (!existsSync(captureBin())) return `the native recorder is not built (${captureBin()}; run cargo build --release in capture/, or set WALKLAB_CAPTURE)`;
+  if (!existsSync(captureBin())) return `the native recorder is missing (${captureBin()}; run npm run build:capture, or set WALKLAB_CAPTURE)`;
   if (!recordingBrowser(true)) return "native capture needs Chrome, Edge or Brave installed";
   return null;
 }
@@ -59,7 +59,7 @@ export function nativeProblem(desktopApp: boolean): string | null {
 /** Records the page's window (set page title -> find window) with walklab-capture. The page must be in a headed app window. */
 export async function startNativeCapture(page: Page, dir: string): Promise<Capture> {
   const bin = captureBin();
-  if (!existsSync(bin)) throw new Error(`Native capture needs ${bin}. Build it with: cargo build --release (in capture/), or set WALKLAB_CAPTURE.`);
+  if (!existsSync(bin)) throw new Error(`Native capture needs ${bin}. Build it with npm run build:capture, or set WALKLAB_CAPTURE.`);
   const mp4 = path.join(dir, "native.mp4");
   const title = await page.title();
   await page.evaluate((t) => { document.title = t; }, TAB_TITLE);

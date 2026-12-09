@@ -7,21 +7,22 @@ import type { AddressInfo } from "node:net";
 import path from "node:path";
 import { listBrowsers, pickBrowser } from "../core/browsers.js";
 import { cloneRepo, parseRepo } from "../core/clone.js";
-import { checkSettings, currentScript, deleteWorkFiles, effectiveSettings, ignoreWorkDir, readScript, workDir, workFiles, writeScript } from "../core/config.js";
+import { checkSettings, currentScript, deleteWorkFiles, effectiveSettings, ignoreWorkDir, readScript, syncScript, workDir, workFiles, writeScript } from "../core/config.js";
 import { lockFile, type Lock, tokenFile, urlOf } from "../core/daemon.js";
 import { type Project, type Settings, Store } from "../core/db.js";
-import { isStep, type Job, JobRunner, STEPS } from "../core/jobs.js";
+import { highlights } from "../core/highlights.js";
+import { isStep, type Job, JobRunner, progressOf, STEPS } from "../core/jobs.js";
 import { elevenLabsVoices } from "../core/elevenlabs.js";
 import { addKey, envWithKeys, isKeyProvider, maskedKeys, removeKey, useKey } from "../core/keys.js";
 import { pickFolder } from "../core/pick-folder.js";
 import { readRegistry } from "../core/registry.js";
-import { dropVideo, keepVideo, recordStatus, restoredOverrides, same, stepInputs, stepStatus, TRACKED, versionNote, videoPath, type StepStatus } from "../core/versions.js";
+import { dropVideo, keepVideo, recordStatus, restoredOverrides, same, stepInputs, stepStatus, TRACKED, versionDetail, versionNote, videoPath, type StepStatus } from "../core/versions.js";
 import { DEFAULT_SETTINGS, estimateMs, sourceAt, FRAMES, QUALITIES, renderEstimateMs, renderFps, type Timeline, type Video, type VoiceMap } from "../engine/plan.js";
 import { renderSpeed } from "../engine/speed.js";
 import { CAPTION_FONTS, fontCacheDir, googleFont, isFont, previewUrl, withKnownFont } from "../engine/fonts.js";
-import { closeAllStudios, closeStudio, openStudio, refreshStudio, studioUrl } from "../core/studio.js";
+import { writeProps } from "../engine/render.js";
 import { VERSION, WEB_DIR } from "../paths.js";
-import { sameMachine, tokenMatches } from "./guard.js";
+import { fileInside, sameMachine, tokenMatches } from "./guard.js";
 
 const MAX_BODY = 1_000_000;
 const VIDEO = /\.(mp4|webm|gif)$/i;
@@ -33,9 +34,19 @@ const TYPES: Record<string, string> = {
   ".mp4": "video/mp4",
   ".webm": "video/webm",
   ".gif": "image/gif",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".mp3": "audio/mpeg",
+  ".wav": "audio/wav",
+  ".m4a": "audio/mp4",
 };
 
 const WEB_DIST = path.join(WEB_DIR, "dist");
+/** /api/projects/<id>/files/<token>/<path in the build folder> */
+const BUILD_FILE = /^\/api\/projects\/(\d+)\/files\/([^/]+)\/(.+)$/;
 
 /** Whitelisted static files: request path -> file on disk. Only the built dashboard (web/dist) is served. */
 function staticFiles(): Record<string, string> {
@@ -211,7 +222,7 @@ export async function serve(port: number | null = null): Promise<Running> {
       running: runners.get(p.id)?.running()?.step ?? null,
       hasScript: !!readScript(p.path),
       hasVideo: !!latestOutput(p.path),
-      overrides: Object.keys(store.settings(p.id)).filter((k) => k !== "quality").length, // quality is picked when exporting, not in settings
+      overrides: Object.keys(store.settings(p.id)).filter((k) => k !== "quality" && k !== "format").length, // quality and file type are picked when exporting, not in settings
     })),
   });
 
@@ -224,6 +235,7 @@ export async function serve(port: number | null = null): Promise<Running> {
     const renderNow = next && stepInputs("render", next, work);
     const versions = store.versions(p.id).map(({ script, inputs, video, ...v }) => ({
       ...v,
+      detail: versionDetail(script, inputs, renderNow),
       video: !!video && existsSync(videoPath(work, video)),
       current: inputs ? same(inputs, renderNow) : !!next && same(script, next), // versions saved before inputs were kept compare scripts
     }));
@@ -234,7 +246,9 @@ export async function serve(port: number | null = null): Promise<Running> {
       if (s === "record" && next) return recordStatus(runs.record, next, work);
       return stepStatus(runs[s], s === "build" ? {} : next && stepInputs(s, next, work));
     };
-    return { settings, versions, steps: Object.fromEntries(TRACKED.map((s) => [s, status(s)])) as Record<(typeof TRACKED)[number], StepStatus> };
+    // What the next render will be made from, in the same shape as a version.
+    const upcoming = next ? versionDetail(next, renderNow, renderNow) : null;
+    return { settings, versions, next: upcoming, steps: Object.fromEntries(TRACKED.map((s) => [s, status(s)])) as Record<(typeof TRACKED)[number], StepStatus> };
   };
 
   const readBuild = <T>(p: Project, name: string): T | null => {
@@ -270,7 +284,7 @@ export async function serve(port: number | null = null): Promise<Running> {
   const projectState = (p: Project) => {
     const output = latestOutput(p.path);
     const stat = output ? statSync(output) : null;
-    const { settings, versions, steps } = trackedStatus(p);
+    const { settings, versions, next, steps } = trackedStatus(p);
     let length = null;
     try {
       length = estimate(p, steps.record);
@@ -286,12 +300,12 @@ export async function serve(port: number | null = null): Promise<Running> {
       // Per step: never run, up to date, or out of date with what changed since it ran. Only out-of-date steps need running again.
       steps,
       versions,
+      next,
       jobs: runner(p)
         .list()
-        .map(({ log, ...job }) => ({ ...job, last: log.at(-1) ?? null })),
+        .map(({ log, ...job }) => ({ ...job, last: log.at(-1) ?? null, progress: job.step === "render" ? progressOf(log) : null })),
       output: output && stat ? { name: path.basename(output), bytes: stat.size, at: stat.mtimeMs } : null,
       estimate: length,
-      preview: studioUrl(p.path), // an open Remotion Studio preview
       look: look(p),
     };
   };
@@ -379,7 +393,19 @@ export async function serve(port: number | null = null): Promise<Running> {
       return;
     }
 
-    const m = /^\/api\/projects\/(\d+)(?:\/(settings|script|jobs|output|versions|preview|recording)(?:\/([\w-]+))?(?:\/(restore))?)?$/.exec(url.pathname);
+    // A file of the project's build folder (recording, voice clips, fonts, icon, music), for the video played in the dashboard.
+    const asset = BUILD_FILE.exec(url.pathname);
+    if (asset && method === "GET") {
+      const owner = store.project(Number(asset[1]));
+      if (!owner) throw new HttpError(404, "No such project");
+      const file = fileInside(path.join(workDir(owner.path), "build"), asset[3]);
+      if (!file || !existsSync(file) || !statSync(file).isFile()) throw new HttpError(404, "Not found");
+      res.setHeader("content-security-policy", "sandbox"); // an SVG opened on its own runs no script
+      res.setHeader("x-content-type-options", "nosniff");
+      return streamFile(req, res, file);
+    }
+
+    const m = /^\/api\/projects\/(\d+)(?:\/(settings|script|jobs|output|versions|recording|props)(?:\/([\w-]+))?(?:\/(restore))?)?$/.exec(url.pathname);
     if (!m) throw new HttpError(404, "Not found");
     const p = store.project(Number(m[1]));
     if (!p) throw new HttpError(404, "No such project");
@@ -395,7 +421,6 @@ export async function serve(port: number | null = null): Promise<Running> {
     }
     if (!part && method === "DELETE") {
       if (runners.get(p.id)?.running()) throw new HttpError(409, "Wait for the running step to finish first.");
-      closeStudio(p.path); // it holds the recording open
       // Files first: if one is in use (a video open in a player), the project stays so Remove can be tried again.
       try {
         deleteWorkFiles(p.path);
@@ -411,24 +436,20 @@ export async function serve(port: number | null = null): Promise<Running> {
       if (!isObject(body.settings)) throw new HttpError(400, '"settings" must be an object');
       checkSettings({ ...store.settings("global"), ...patched(store.settings(p.id), body.settings) });
       store.patchSettings(p.id, body.settings);
-      await refreshStudio(p.path, effectiveSettings(store, p.id));
       return send(res, 200, projectState(p));
     }
     if (part === "script" && method === "PUT") {
-      const saved = writeScript(p.path, await readBody(req), effectiveSettings(store, p.id));
-      await refreshStudio(p.path, effectiveSettings(store, p.id));
-      return send(res, 200, saved);
+      return send(res, 200, writeScript(p.path, await readBody(req), effectiveSettings(store, p.id)));
     }
-    if (part === "preview" && method === "POST") {
+    if (part === "props" && method === "GET") {
+      // What the video is made of now, for the dashboard's player: it plays the recording, so nothing is rendered.
+      if (!existsSync(path.join(workDir(p.path), "build", "timeline.json"))) throw new HttpError(409, "Record the video first: the preview plays the recording.");
       try {
-        return send(res, 200, { url: await openStudio(p.path, effectiveSettings(store, p.id)) });
+        syncScript(p.path, effectiveSettings(store, p.id));
+        return send(res, 200, (await writeProps(workDir(p.path))).props);
       } catch (err) {
         throw new HttpError(409, (err as Error).message);
       }
-    }
-    if (part === "preview" && method === "DELETE") {
-      closeStudio(p.path);
-      return send(res, 200, { ok: true });
     }
     if (part === "jobs" && method === "POST" && !sub) {
       const body = await readBody(req);
@@ -439,7 +460,7 @@ export async function serve(port: number | null = null): Promise<Running> {
     if (part === "jobs" && method === "GET" && sub) {
       const job = runner(p).get(sub);
       if (!job) throw new HttpError(404, "No such job");
-      return send(res, 200, job);
+      return send(res, 200, { ...job, highlights: highlights(job) }); // the log in a few plain lines, for the dashboard
     }
     if (part === "versions" && sub) {
       const v = store.version(p.id, Number(sub));
@@ -488,12 +509,15 @@ export async function serve(port: number | null = null): Promise<Running> {
       const fontFile = /^\/fonts\/([a-z0-9-]+)\/([a-z0-9-]+\.woff2)$/.exec(url.pathname); // downloaded Google fonts
       const file = req.method !== "GET" ? undefined : fontFile ? path.join(fontCacheDir(), fontFile[1], fontFile[2]) : files[url.pathname];
       if (!file || !existsSync(file)) return send(res, 404, { error: "Not found" });
-      res.setHeader("content-security-policy", "default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://fonts.gstatic.com");
+      res.setHeader("content-security-policy", "default-src 'self'; img-src 'self' data:; media-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://fonts.gstatic.com");
       res.setHeader("x-content-type-options", "nosniff");
       return streamFile(req, res, file);
     }
-    // The video element cannot send headers, so a project's /output and /recording also accept the token as a query parameter.
-    const given = req.headers["x-walklab-token"] ?? (/\/(output(\/\d+)?|recording\/[\w-]+)$/.test(url.pathname) ? url.searchParams.get("token") : undefined);
+    // The video element cannot send headers, so a project's /output and /recording also accept the token as a query parameter,
+    // and its build files carry it in the path (Remotion's staticFile() adds the file name after a fixed base).
+    const given =
+      req.headers["x-walklab-token"] ??
+      (/\/(output(\/\d+)?|recording\/[\w-]+)$/.test(url.pathname) ? url.searchParams.get("token") : (BUILD_FILE.exec(url.pathname)?.[2] ?? undefined));
     if (!tokenMatches(given, token)) return send(res, 401, { error: "Missing or wrong token. Open the dashboard from the CLI." });
 
     route(req, res, url).catch((err: unknown) => {
@@ -514,7 +538,6 @@ export async function serve(port: number | null = null): Promise<Running> {
     close: () =>
       new Promise<void>((resolve) => {
         rmSync(lockFile(), { force: true });
-        closeAllStudios();
         server.close(() => {
           store.close();
           resolve();

@@ -1,10 +1,12 @@
-// One project: its name and folder, rename and remove, and the Overview and Video settings tabs.
+// One project: its name and folder, export, rename and remove, and the Overview and Video settings tabs.
 import { useState, type FormEvent, type ReactNode } from "react";
+import { Pencil, Trash2 } from "lucide-react";
 import { motion } from "motion/react";
 import { useStore } from "@/app/store";
 import { PageHeader, PathChip } from "@/components/common";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { SPRING } from "@/components/motion";
+import { ExportButton } from "@/components/project/ExportButton";
 import { Overview } from "@/components/project/Overview";
 import { LivePreview } from "@/components/settings/LivePreview";
 import { SettingsForm } from "@/components/settings/SettingsForm";
@@ -12,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { go, type ProjectTab } from "@/hooks/useRoute";
-import { api, recordingUrl } from "@/lib/api";
+import { api } from "@/lib/api";
 import { DEFAULT_BRAND } from "@/lib/constants";
 import { megabytes } from "@/lib/format";
 import { fail, notify } from "@/lib/notify";
@@ -47,7 +49,10 @@ function RenameDialog({ row }: { row: ProjectRow }) {
   return (
     <Dialog open={open} onOpenChange={(o) => (setOpen(o), setName(row.name))}>
       <DialogTrigger asChild>
-        <Button>Rename</Button>
+        <Button>
+          <Pencil data-icon="inline-start" aria-hidden />
+          Rename
+        </Button>
       </DialogTrigger>
       <DialogContent>
         <form onSubmit={(e) => void submit(e)} className="grid gap-4">
@@ -118,9 +123,15 @@ export function ProjectPage({ id, tab }: { id: number; tab: ProjectTab }) {
         }
         actions={
           <>
+            <ExportButton state={project} blocked={row.missing} />
             <RenameDialog row={row} />
             <ConfirmDialog
-              trigger={<Button>Remove</Button>}
+              trigger={
+                <Button>
+                  <Trash2 data-icon="inline-start" aria-hidden />
+                  Remove
+                </Button>
+              }
               title={`Remove "${row.name}" from walklab?`}
               description={
                 <>
@@ -154,22 +165,20 @@ export function ProjectPage({ id, tab }: { id: number; tab: ProjectTab }) {
         </TabLink>
       </nav>
       {tab === "settings" ? (
-        <div className="grid grid-cols-[minmax(0,1fr)_420px] items-start gap-5 max-[1100px]:grid-cols-1">
+        <div className="grid grid-cols-[minmax(0,1fr)_420px] items-start gap-5 @max-[860px]:grid-cols-1">
           <div className="grid min-w-0 gap-5">
             <p className="text-muted-foreground">
               Changes here apply only to this project. Anything you leave alone follows <a href="#/settings">global settings</a>.
             </p>
             <SettingsForm scope={{ kind: "project", id, overrides: project.overrides, brand: project.script?.app?.color ?? DEFAULT_BRAND }} />
           </div>
-          <div className="sticky top-5 max-[1100px]:static max-[1100px]:order-first">
+          <div className="sticky top-5 @max-[860px]:static @max-[860px]:order-first">
             <LivePreview
               settings={project.settings}
               brand={project.script?.app?.color ?? DEFAULT_BRAND}
               // The browser frame shows the address, the app window the app's name, as in the video.
               title={project.settings.frame === "app" ? (project.script?.app?.name ?? row.name) : (project.script?.app?.link ?? project.script?.url?.replace(/^\w+:\/\/\/?/, "") ?? "")}
               caption={project.look.caption}
-              clip={project.look.clip ? { src: recordingUrl(id, project.look.clip.file), ms: project.look.clip.ms } : null}
-              recordStale={project.steps.record?.state === "stale"}
             />
           </div>
         </div>

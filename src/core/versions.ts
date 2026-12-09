@@ -14,7 +14,7 @@ export const isTracked = (step: string): step is TrackedStep => (TRACKED as read
 /** from: for record, the first step (0-based) to record again; the steps before it keep their recording. */
 export type StepStatus = { readonly state: "never" | "ok" | "stale"; readonly at: number | null; readonly changed: string[]; readonly from?: number };
 
-type Script = { url?: unknown; intro?: unknown; outro?: unknown; steps?: Partial<Step>[]; settings?: Settings };
+type Script = { app?: { name?: unknown }; url?: unknown; intro?: unknown; outro?: unknown; steps?: Partial<Step>[]; settings?: Settings };
 
 /** What a step's recording depends on: what it does, not what it says (captions, callouts and zoom come in at render). */
 const ACTION_FIELDS = ["action", "url", "target", "text", "key", "by", "ms", "holdMs", "highlight"] as const;
@@ -106,6 +106,41 @@ export function recordStatus(last: StepRun | undefined, script: Script, work: st
   }
   if (!changed.length) return { state: "ok", at: last.at, changed };
   return { state: "stale", at: last.at, changed, from: Math.max(0, Math.min(from, steps.length - 1)) };
+}
+
+type VoiceSetting = { provider?: string; voice?: string; language?: string };
+export type VersionDetail = {
+  readonly app: string | null;
+  readonly url: string | null;
+  readonly intro: string | null;
+  readonly outro: string | null;
+  /** The script's steps as written: what each does, and what it says. */
+  readonly scenes: Partial<Step>[];
+  readonly voice: VoiceSetting | null;
+  readonly aspect: string | null;
+  readonly frame: string | null;
+  /** Whether the version's voice clips and recording are still the ones in the build folder (now: the current render inputs). */
+  readonly voiceOnDisk: boolean;
+  readonly recordingOnDisk: boolean;
+};
+
+/** What a version was made from, step by step: the app it built, its scenes, its voice and how it was recorded. */
+export function versionDetail(script: Script, inputs: Settings | null, now: Settings | null): VersionDetail {
+  const s = script.settings ?? {};
+  const voice = (s.voice ?? null) as VoiceSetting | null;
+  const text = (v: unknown): string | null => (typeof v === "string" ? v : null);
+  return {
+    app: text(script.app?.name),
+    url: text(script.url),
+    intro: text(script.intro),
+    outro: text(script.outro),
+    scenes: script.steps ?? [],
+    voice: voice?.provider && voice.provider !== "none" ? voice : null,
+    aspect: text(s.aspect),
+    frame: text(s.frame),
+    voiceOnDisk: !!inputs?.voiceClips && inputs.voiceClips === now?.voiceClips,
+    recordingOnDisk: !!inputs?.recording && inputs.recording === now?.recording,
+  };
 }
 
 /** The note for a new version: what changed since the one before. */

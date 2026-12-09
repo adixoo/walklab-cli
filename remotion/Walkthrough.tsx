@@ -46,7 +46,7 @@ type Timeline = {
 };
 
 // Written by src/engine/render.ts as build/props.json.
-type Props = {
+export type Props = {
   readonly settings: Settings;
   readonly app: App;
   readonly url: string;
@@ -80,7 +80,8 @@ const VOICE_DELAY_MS = 400;
 const DUCK = 0.3; // music level while someone speaks
 const DUCK_RAMP_FRAMES = 8;
 
-const calculateMetadata: CalculateMetadataFunction<Props> = ({ props }) => {
+/** The video's size, frame rate and length from its props. Also used by the dashboard's player. */
+export const videoMetadata = (props: Props) => {
   const [width, height] = layoutFor(props.settings.aspect).canvas;
   const fps = props.settings.fps ?? FPS;
   return {
@@ -90,6 +91,8 @@ const calculateMetadata: CalculateMetadataFunction<Props> = ({ props }) => {
     durationInFrames: Math.max(1, toFrames(props.introMs + props.timeline.durationMs + props.outroMs, fps)),
   };
 };
+
+const calculateMetadata: CalculateMetadataFunction<Props> = ({ props }) => videoMetadata(props);
 
 export const WalkthroughComposition = () => (
   <Composition

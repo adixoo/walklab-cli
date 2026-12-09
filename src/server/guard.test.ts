@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { sameMachine, tokenMatches } from "./guard.js";
+import { fileInside, sameMachine, tokenMatches } from "./guard.js";
 import { loadToken, portsToTry } from "./server.js";
 
 test("sameMachine accepts only this port on loopback names, and only same-origin pages", () => {
@@ -38,4 +38,16 @@ test("the access token is made once and reused after a restart", () => {
   writeFileSync(file, "broken");
   assert.notEqual(loadToken(file), "broken");
   rmSync(dir, { recursive: true, force: true });
+});
+
+test("fileInside keeps requests inside the folder", () => {
+  const root = path.resolve("build");
+  assert.equal(fileInside(root, "voice/intro.wav"), path.join(root, "voice", "intro.wav"));
+  assert.equal(fileInside(root, "fonts%2Finter.woff2"), path.join(root, "fonts", "inter.woff2"));
+  assert.equal(fileInside(root, "../secret.txt"), null);
+  assert.equal(fileInside(root, "..%2F..%2Fsecret.txt"), null);
+  assert.equal(fileInside(root, "voice/../../secret.txt"), null);
+  assert.equal(fileInside(root, path.resolve("elsewhere", "x.wav")), null, "an absolute path");
+  assert.equal(fileInside(root, "%E0%A4%A"), null, "bad encoding");
+  assert.equal(fileInside(root, "."), null, "the folder itself");
 });
